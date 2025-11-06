@@ -1,0 +1,30 @@
+{
+  "title": "Admin GraphQL API: Location",
+  "description": "<p class=\"prose\">Manage physical locations using the GraphQL API for flexible data querying.</p>",
+  "developer_content": {
+    "introduction": "The Location object in GraphQL represents physical places. Query specific fields as needed.",
+    "query_examples": [
+      {
+        "name": "Get Names and IDs of First 5 Locations",
+        "code": "query {\n  locations(first: 5) {\n    edges {\n      node {\n        id\n        name\n      }\n    }\n  }\n}"
+      }
+    ],
+    "mutation_examples": [], 
+    "response_fields": [
+      {"field": "id", "type": "ID!", "description": "A globally-unique identifier."}, 
+      {"field": "name", "type": "String!", "description": "The name of the location."}
+      
+    ],
+    "related_links": []
+  },
+  "owner_content": {
+    "introduction": "GraphQL allows apps to efficiently retrieve details about your store's locations (warehouses, retail spots, etc.) used for inventory and fulfillments.",
+    "use_cases": [
+      "Apps displaying inventory counts per location.",
+      "Integrations managing shipping settings based on location capabilities."
+    ]
+  },
+  "user_content": {
+    "introduction": "The locations set up by the store owner determine where online orders might ship from."
+  }
+} 

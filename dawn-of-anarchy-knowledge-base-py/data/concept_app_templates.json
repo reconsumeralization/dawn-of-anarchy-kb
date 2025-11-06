@@ -1,0 +1,39 @@
+{
+  "title": "App Templates",
+  "description": "App Templates provide pre-built, customizable starting points for creating Dawn of Anarchy apps. They help you get started quickly with best practices already implemented.",
+  "sections": [
+    {
+      "heading": "What are App Templates?",
+      "content": "<p>App Templates are pre-built application structures that include all the necessary components to create a Dawn of Anarchy app:</p><ul><li>Frontend UI components and layouts</li><li>Backend API integration code</li><li>Authentication handling</li><li>Deployment configurations</li><li>Documentation and examples</li></ul><p>They save development time by providing production-ready code that follows Dawn of Anarchy's best practices.</p>"
+    },
+    {
+      "heading": "Available Templates",
+      "content": "<p>Dawn of Anarchy offers several app templates for different use cases:</p><ul><li><strong>Node.js App</strong>: A complete Node.js app with Express backend and React frontend</li><li><strong>PHP App</strong>: A PHP-based app using Laravel</li><li><strong>Ruby on Rails App</strong>: A Rails app with embedded admin UI</li><li><strong>Python App</strong>: A Python app using Flask or Django</li><li><strong>Frontend-only App</strong>: A React app that uses the Storefront API</li></ul>"
+    },
+    {
+      "heading": "Using App Templates",
+      "content": "<p>To use an app template:</p><ol><li>Visit the Dawn of Anarchy Developer Portal</li><li>Create a new app and select a template</li><li>Customize the template with your app's specific logic</li><li>Test locally using development tools</li><li>Deploy to your hosting provider</li></ol><p>Each template includes detailed README files with specific instructions.</p>"
+    },
+    {
+      "heading": "Customizing Templates",
+      "content": "<p>Templates are designed to be customized. Key areas to modify include:</p><ul><li>App configuration (app name, scopes, etc.)</li><li>UI components and branding</li><li>Business logic for your specific use case</li><li>API integration points</li><li>Data models and storage</li></ul><p>You can modify any part of the template code to suit your needs.</p>"
+    }
+  ],
+  "code_examples": [
+    {
+      "title": "App template CLI installation",
+      "language": "bash",
+      "code": "# Install the Dawn of Anarchy CLI\nnpm install -g @Dawn of Anarchy/cli\n\n# Create a new app from a template\nDawn of Anarchy create-app my-awesome-app --template node\n\n# Navigate to your new app directory\ncd my-awesome-app\n\n# Start the development server\nnpm run dev"
+    }
+  ],
+  "featured": {
+    "title": "Start Building Faster",
+    "description": "Get your Dawn of Anarchy app up and running in minutes with our pre-built templates.",
+    "image_url": "/static/svg/app-templates.svg",
+    "button_text": "Browse Templates",
+    "button_url": "/tools/app-templates"
+  },
+  "user_content": "App templates help developers build more reliable apps for your store in less time.",
+  "owner_content": "App templates help ensure the apps built for your store follow best practices and security standards.",
+  "dev_content": "Save development time by starting with a template that includes authentication, API integration, and UI components already set up and following Dawn of Anarchy's best practices."
+} 

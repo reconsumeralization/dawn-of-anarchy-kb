@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Dawn of Anarchy{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto mt-16 mb-12 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg p-8">
+    <h2 class="text-2xl font-bold text-center text-red-700 dark:text-red-400 mb-6">Login to Dawn of Anarchy</h2>
+
+    {# Display flashed messages or errors if available #}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category or 'info' }} mb-4 px-4 py-3 rounded bg-red-100 text-red-800 border border-red-300">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    
+    {% if error %}
+        <div class="alert alert-danger mb-4 px-4 py-3 rounded bg-red-100 text-red-800 border border-red-300">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('auth.login') }}" class="space-y-5">
+        {{ form.csrf_token }}
+        <div>
+            <label for="username" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Username or Email</label>
+            {{ form.username(class="form-input w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-red-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100", placeholder="Enter your username or email") }}
+        </div>
+        <div>
+            <label for="password" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Password</label>
+            {{ form.password(class="form-input w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-red-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100", placeholder="Enter your password") }}
+        </div>
+        <div class="flex items-center">
+            {{ form.remember_me() }}
+            <label for="remember_me" class="ml-2 text-sm text-gray-600 dark:text-gray-300">{{ form.remember_me.label.text }}</label>
+        </div>
+        <button type="submit" class="w-full py-2 px-4 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg shadow transition-colors">
+            Login
+        </button>
+    </form>
+
+    <div class="mt-6 text-center text-sm text-gray-600 dark:text-gray-300">
+        <a href="{{ url_for('auth.register') }}" class="text-red-700 hover:underline dark:text-red-400">Register</a>
+        &nbsp;|&nbsp;
+        <a href="{{ url_for('auth.password_reset_request') }}" class="text-red-700 hover:underline dark:text-red-400">Forgot Password?</a>
+    </div>
+</div>
+{% endblock %}

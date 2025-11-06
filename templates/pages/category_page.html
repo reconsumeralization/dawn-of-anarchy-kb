@@ -1,0 +1,63 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}{{ category_title }} - Dawn of Anarchy Knowledge Base{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold mb-6 text-red-600 dark:text-red-500 animate-bounce-in">{{ category_title }}</h1>
+
+    <div class="bg-white dark:bg-gray-800 shadow-lg rounded-lg p-6 animate-bounce-in" style="animation-delay: 0.1s;">
+        <h2 class="text-xl font-semibold mb-4 text-gray-700 dark:text-gray-300">Articles in this category:</h2>
+        {% if links %}
+            <ul class="list-disc list-inside space-y-2 text-gray-800 dark:text-gray-200">
+                {% for link in links %}
+                    <li class="ml-4">
+                        <a href="{{ link.href }}" class="hover:underline text-violet-600 dark:text-violet-400 hover:text-violet-700 dark:hover:text-violet-300 transition-colors">
+                            {{ link.text }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-gray-600 dark:text-gray-400">No articles found in this category yet.</p>
+        {% endif %}
+    </div>
+
+    <div class="mt-8 text-center animate-bounce-in" style="animation-delay: 0.2s;">
+        <a href="{{ url_for('index') }}" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg shadow transition-colors duration-300 btn-ripple">
+            <i class="fas fa-arrow-left mr-2"></i> Back to Home
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }} {# Include scripts from base.html #}
+<script>
+    // Add ripple effect to button
+    document.querySelectorAll('.btn-ripple').forEach(button => {
+        button.addEventListener('click', function (e) {
+            const rect = button.getBoundingClientRect();
+            const ripple = document.createElement('span');
+
+            ripple.className = 'ripple-effect';
+            ripple.style.left = `${e.clientX - rect.left}px`;
+            ripple.style.top = `${e.clientY - rect.top}px`;
+            ripple.style.width = ripple.style.height = `${Math.max(rect.width, rect.height)}px`;
+
+            // Use a clone to ensure the effect restarts on rapid clicks
+            const currentRipple = button.querySelector('.ripple-effect');
+            if (currentRipple) {
+                currentRipple.remove();
+            }
+            
+            button.appendChild(ripple);
+
+            // Clean up the ripple element after the animation finishes
+            ripple.addEventListener('animationend', () => {
+                ripple.remove();
+            });
+        });
+    });
+</script>
+{% endblock %} 

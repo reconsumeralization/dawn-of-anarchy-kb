@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dawn of Anarchy Knowledge Base{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='svg/logo.svg') }}" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark')
+      } else {
+        document.documentElement.classList.remove('dark')
+      }
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+             // Add custom theme extensions if needed
+          }
+        }
+      }
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      /* Toast Base Styles */
+      .toast {
+          padding: 1rem;
+          margin-bottom: 0.5rem;
+          border-radius: 0.375rem; /* rounded-md */
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
+          transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+          opacity: 0;
+          transform: translateX(100%);
+          max-width: 320px;
+      }
+      .toast.show {
+          opacity: 1;
+          transform: translateX(0);
+      }
+       .toast.fade-out {
+          opacity: 0;
+          transform: translateX(100%);
+      }
+      /* Toast Type Styles */
+      .toast-info {
+          background-color: #eff6ff; /* blue-50 */
+          color: #1e40af; /* blue-800 */
+          border: 1px solid #bfdbfe; /* blue-200 */
+      }
+      .toast-success {
+          background-color: #f0fdf4; /* green-50 */
+          color: #166534; /* green-800 */
+          border: 1px solid #bbf7d0; /* green-200 */
+      }
+      .toast-error {
+          background-color: #fef2f2; /* red-50 */
+          color: #991b1b; /* red-800 */
+          border: 1px solid #fecaca; /* red-200 */
+      }
+      /* Custom scrollbar for sidebar */
+      #sidebar::-webkit-scrollbar {
+        width: 8px;
+      }
+      #sidebar::-webkit-scrollbar-thumb {
+        background: #374151;
+        border-radius: 4px;
+      }
+      /* Ripple effect for sidebar links */
+      .ripple {
+        position: relative;
+        overflow: hidden;
+      }
+      .ripple:after {
+        content: '';
+        display: block;
+        position: absolute;
+        border-radius: 50%;
+        width: 100px;
+        height: 100px;
+        left: 50%;
+        top: 50%;
+        pointer-events: none;
+        background: rgba(59,130,246,0.25);
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+        transition: transform 0.4s, opacity 0.8s;
+      }
+      .ripple:active:after {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+        transition: 0s;
+      }
+      #loading-indicator {
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 9999; /* Ensure it's on top */
+          display: none; /* Hidden by default */
+      }
+      
+      .spinner {
+          position: relative;
+          width: 60px;
+          height: 60px;
+          border-radius: 50%;
+          perspective: 800px;
+      }
+      
+      .spinner:before, .spinner:after {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          border-radius: 50%;
+          animation: pulse 2s linear infinite;
+      }
+      
+      .spinner:before {
+          background: rgba(239, 68, 68, 0.5); /* red-500 with opacity */
+          animation: spin 1.5s linear infinite;
+      }
+      
+      .spinner:after {
+          background: rgba(239, 68, 68, 0.3); /* red-500 with more opacity */
+          animation: spin 1.5s linear reverse infinite;
+          box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+      }
+      
+      @keyframes spin {
+          0% { transform: rotateY(0deg) }
+          100% { transform: rotateY(360deg) }
+      }
+      
+      @keyframes pulse {
+          0%, 100% { transform: scale(0.8); opacity: 0.8; }
+          50% { transform: scale(1.2); opacity: 1; }
+      }
+      
+      /* Fade out effect */
+      #loading-indicator.fade-out {
+          opacity: 0;
+          transition: opacity 0.5s ease-out;
+      }
+
+      /* For dark mode */
+      html.dark .spinner:before {
+          background: rgba(248, 113, 113, 0.5); /* red-400 with opacity */
+      }
+      
+      html.dark .spinner:after {
+          background: rgba(248, 113, 113, 0.3); /* red-400 with more opacity */
+          box-shadow: 0 4px 12px rgba(248, 113, 113, 0.4);
+      }
+
+      /* Active Sidebar Link Underline */
+      .sidebar-link {
+        position: relative; /* Needed for pseudo-element positioning */
+        text-decoration: none;
+        display: block;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.25rem;
+        transition: all 0.3s ease;
+      }
+      
+      .sidebar-link:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        background-color: rgba(239, 68, 68, 0.1); /* Subtle red background */
+      }
+      
+      html.dark .sidebar-link:hover {
+        background-color: rgba(239, 68, 68, 0.2); /* Darker subtle red for dark mode */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      }
+      
+      .sidebar-link::after {
+        content: '';
+        position: absolute;
+        bottom: -2px; /* Adjust position as needed */
+        left: 0;
+        width: 0; /* Start with no width */
+        height: 2px; /* Underline thickness */
+        background-color: #fca5a5; /* red-300, adjust color */
+        transition: width 0.3s ease-out; /* Animation */
+      }
+      .active-sidebar-link::after {
+        width: 100%; /* Expand width for active link */
+        background-color: #ef4444; /* red-500 */
+        animation: underlinePulse 2s ease-in-out infinite;
+      }
+      
+      @keyframes underlinePulse {
+        0% { opacity: 0.7; }
+        50% { opacity: 1; }
+        100% { opacity: 0.7; }
+      }
+
+      /* Bounce-in Animation */
+      @keyframes bounceIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.3) translateY(-30px);
+        }
+        50% {
+          opacity: 0.9;
+          transform: scale(1.05) translateY(0);
+        }
+        70% {
+          opacity: 1;
+          transform: scale(0.95) translateY(-5px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+      .animate-bounce-in {
+        animation: bounceIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        opacity: 0; /* Start hidden */
+      }
+
+      /* Fade-in Up Animation for Code Blocks */
+      @keyframes fadeInUpCode {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-code-block {
+        animation: fadeInUpCode 0.5s ease-out forwards;
+        opacity: 0; /* Start hidden */
+      }
+
+      /* Ensure dark mode uses html.dark selector */
+      /* (Tailwind CDN typically supports class strategy by default) */
+
+      /* Fade-in animation for section cards */
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      .fade-in-section {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        will-change: opacity, transform;
+      }
+      
+      .fade-in-section.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Slide-in animation for sidebar navigation */
+      @keyframes slideInLeft {
+        from {
+          transform: translateX(-20px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+      
+      .animate-slide-in {
+        animation: slideInLeft 0.5s ease-out forwards;
+      }
+      
+      /* Apply staggered animations to sidebar items */
+      #sidebar-nav li {
+        opacity: 0;
+      }
+      
+      #sidebar-nav li:nth-child(1) { animation: slideInLeft 0.3s ease-out 0.1s forwards; }
+      #sidebar-nav li:nth-child(2) { animation: slideInLeft 0.3s ease-out 0.2s forwards; }
+      #sidebar-nav li:nth-child(3) { animation: slideInLeft 0.3s ease-out 0.3s forwards; }
+      #sidebar-nav li:nth-child(4) { animation: slideInLeft 0.3s ease-out 0.4s forwards; }
+      #sidebar-nav li:nth-child(5) { animation: slideInLeft 0.3s ease-out 0.5s forwards; }
+      #sidebar-nav li:nth-child(6) { animation: slideInLeft 0.3s ease-out 0.6s forwards; }
+      #sidebar-nav li:nth-child(7) { animation: slideInLeft 0.3s ease-out 0.7s forwards; }
+      #sidebar-nav li:nth-child(8) { animation: slideInLeft 0.3s ease-out 0.8s forwards; }
+      #sidebar-nav li:nth-child(9) { animation: slideInLeft 0.3s ease-out 0.9s forwards; }
+      #sidebar-nav li:nth-child(10) { animation: slideInLeft 0.3s ease-out 1.0s forwards; }
+
+      /* Button ripple effect */
+      .btn-ripple {
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .ripple-effect {
+        position: absolute;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.7);
+        transform: scale(0);
+        animation: ripple 0.6s linear;
+        pointer-events: none;
+      }
+      
+      @keyframes ripple {
+        to {
+          transform: scale(2.5);
+          opacity: 0;
+        }
+      }
+
+      /* --- Global Content Styling --- */
+      /* Apply base link color within main content */
+      #main-content a:not(.btn):not(.no-style):not(.sidebar-link) {
+          /* Tailwind: text-violet-600 dark:text-violet-400 */
+          color: #7c3aed; 
+          text-decoration: none; /* Removed underline for cleaner look, hover added */
+          transition: color 0.2s;
+      }
+      #main-content a:not(.btn):not(.no-style):not(.sidebar-link):hover {
+           /* Tailwind: hover:text-violet-700 dark:hover:text-violet-300 */
+          color: #6d28d9;
+          text-decoration: underline;
+      }
+      html.dark #main-content a:not(.btn):not(.no-style):not(.sidebar-link) {
+          color: #a78bfa; 
+      }
+      html.dark #main-content a:not(.btn):not(.no-style):not(.sidebar-link):hover {
+          color: #c4b5fd;
+      }
+
+      /* Apply heading colors within main content */
+      /* Targeting specifically to avoid conflicts with header/footer */
+      #main-content h1, 
+      #main-content h2 {
+          /* Tailwind: text-red-600 dark:text-red-500 */
+          color: #dc2626; 
+      }
+      html.dark #main-content h1, 
+      html.dark #main-content h2 {
+          color: #ef4444; 
+      }
+      /* --- End Global Content Styling --- */
+
+      /* Styling for always-visible right sidebar */
+      #right-sidebar {
+          width: 400px; /* Adjust width as needed */
+          transition: width 0.3s ease-in-out, opacity 0.3s ease-in-out, transform 0.3s ease-in-out; /* Added transitions */
+          overflow: hidden; /* Prevent content overflow during transition */
+          flex-shrink: 0; /* Prevent shrinking by flex container */
+          transform: translateX(0); /* Initial state */
+      }
+      
+      #right-sidebar.hidden-sidebar {
+          width: 0; /* Collapse width */
+          opacity: 0; /* Fade out */
+          transform: translateX(100%); /* Slide out */
+          /* Optionally add padding/border removal */
+           padding: 0; 
+           border-left-width: 0;
+      }
+
+      @media (max-width: 1024px) { /* Example breakpoint for smaller screens */
+         #right-sidebar { 
+            /* Maybe hide or make it overlay on smaller screens later */
+            width: 300px; 
+         }
+         #right-sidebar.hidden-sidebar {
+            width: 0; /* Ensure collapse works on smaller screens too */
+         }
+      }
+
+      /* Ensure chat messages scrollbar styling applies here too */
+      #ai-chat-messages::-webkit-scrollbar {
+          width: 8px;
+      }
+      #ai-chat-messages::-webkit-scrollbar-thumb {
+          background: #4b5563; /* gray-600 */
+          border-radius: 4px;
+      }
+      html.dark #ai-chat-messages::-webkit-scrollbar-thumb {
+          background: #6b7280; /* gray-500 */
+      }
+
+      /* Typing indicator should apply within the sidebar */
+      #ai-typing-indicator span {
+        height: 0.5rem;
+        width: 0.5rem;
+        float: left;
+        margin: 0 1px;
+        background-color: #9ca3af; /* gray-400 */
+        display: block;
+        border-radius: 50%;
+        opacity: 0.4;
+      }
+      #ai-typing-indicator span:nth-of-type(1) { animation: 1s blink infinite 0.3333s; }
+      #ai-typing-indicator span:nth-of-type(2) { animation: 1s blink infinite 0.6666s; }
+      #ai-typing-indicator span:nth-of-type(3) { animation: 1s blink infinite 0.9999s; }
+      @keyframes blink { 50% { opacity: 1; } }
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+      /* Style for highlighted search terms */
+      mark {
+        background-color: #fef08a; /* Tailwind yellow-200 */
+        color: #713f12; /* Tailwind yellow-900 */
+        padding: 0.1em 0.2em;
+        border-radius: 0.2em;
+      }
+      html.dark mark {
+        background-color: #facc15; /* Tailwind yellow-500 */
+        color: #1f2937; /* Tailwind gray-800 */
+      }
+
+      /* --- api_detail.html specific styles --- */
+      .api-detail .main-content {
+        display: flex;
+        gap: 1.5rem; /* 24px */
+      }
+      .api-detail .sidebar {
+        width: 250px; /* Adjust as needed */
+        flex-shrink: 0;
+        position: sticky; /* Make TOC sticky */
+        top: 80px; /* Adjust based on header height */
+        align-self: flex-start; /* Prevent stretching */
+        max-height: calc(100vh - 100px); /* Limit height */
+        overflow-y: auto; /* Allow scrolling if needed */
+      }
+      .api-detail .toc-container {
+        padding: 1rem;
+        background-color: #f3f4f6; /* gray-100 */
+        border-radius: 0.5rem; /* rounded-lg */
+        border: 1px solid #e5e7eb; /* gray-200 */
+      }
+      html.dark .api-detail .toc-container {
+        background-color: #374151; /* gray-700 */
+        border-color: #4b5563; /* gray-600 */
+      }
+      .api-detail .toc-container h3 {
+        font-weight: 600; /* semibold */
+        margin-bottom: 0.75rem; /* mb-3 */
+        color: #374151; /* gray-700 */
+      }
+       html.dark .api-detail .toc-container h3 {
+         color: #d1d5db; /* gray-300 */
+      }
+      .api-detail .toc ul {
+        list-style: none;
+        padding-left: 0;
+        margin: 0;
+        font-size: 0.875rem; /* text-sm */
+      }
+      .api-detail .toc ul li a {
+         display: block;
+         padding: 0.3rem 0.5rem;
+         border-radius: 0.25rem; /* rounded */
+         color: #4b5563; /* gray-600 */
+         transition: background-color 0.2s, color 0.2s;
+      }
+      html.dark .api-detail .toc ul li a {
+         color: #9ca3af; /* gray-400 */
+      }
+      .api-detail .toc ul li a:hover {
+         background-color: #e5e7eb; /* gray-200 */
+         color: #1f2937; /* gray-800 */
+      }
+       html.dark .api-detail .toc ul li a:hover {
+         background-color: #4b5563; /* gray-600 */
+         color: #f9fafb; /* gray-50 */
+      }
+       .api-detail .toc ul li a.active-sidebar-link {
+         background-color: #e0e7ff; /* indigo-100 */
+         color: #4338ca; /* indigo-700 */
+         font-weight: 500; /* medium */
+       }
+       html.dark .api-detail .toc ul li a.active-sidebar-link {
+          background-color: #3730a3; /* indigo-800 */
+          color: #e0e7ff; /* indigo-100 */
+       }
+
+      .api-detail .content-container {
+        flex-grow: 1;
+        min-width: 0; /* Prevent overflow issues with flex */
+      }
+      .api-detail .content-section {
+         margin-bottom: 2.5rem; /* mb-10 */
+         border-bottom: 1px solid #e5e7eb; /* gray-200 */
+         padding-bottom: 1.5rem; /* pb-6 */
+      }
+      html.dark .api-detail .content-section {
+          border-bottom-color: #4b5563; /* gray-600 */
+      }
+       .api-detail .content-section:last-child {
+          border-bottom: none;
+          margin-bottom: 0;
+      }
+       .api-detail .content-section h2 {
+         font-size: 1.5rem; /* text-2xl */
+         font-weight: 600; /* semibold */
+         margin-bottom: 1rem; /* mb-4 */
+         /* Color inherited from global h2 style */
+      }
+       .api-detail .section-content p, 
+       .api-detail .section-content ul,
+       .api-detail .section-content ol {
+         margin-bottom: 1rem; 
+      }
+      .api-detail .section-content ul {
+          list-style: disc;
+          padding-left: 1.5rem;
+      }
+       .api-detail .section-content ol {
+          list-style: decimal;
+          padding-left: 1.5rem;
+      }
+      .api-detail .section-content code {
+          /* Basic inline code styling */
+          background-color: #f3f4f6; 
+          padding: 0.1em 0.3em;
+          border-radius: 0.2em;
+          font-size: 0.9em;
+      }
+      html.dark .api-detail .section-content code {
+           background-color: #4b5563; 
+      }
+       /* Style for code blocks within section content (adjust if needed) */
+       .api-detail .section-content pre code {
+          font-size: 0.875rem;
+          /* Inherits prism theme */
+      }
+       /* Role Tabs - Basic Styling */
+        .api-detail .role-tabs {
+            margin-bottom: 1rem;
+        }
+       .api-detail .role-tab {
+           padding: 0.5rem 1rem;
+           margin-right: 0.5rem;
+           border: 1px solid transparent;
+           border-bottom: none;
+           border-radius: 0.375rem 0.375rem 0 0; /* rounded-t-md */
+           background-color: #f3f4f6; /* gray-100 */
+           color: #4b5563; /* gray-600 */
+           cursor: pointer;
+           transition: all 0.2s;
+       }
+       html.dark .api-detail .role-tab {
+           background-color: #4b5563; /* gray-600 */
+           color: #d1d5db; /* gray-300 */
+       }
+       .api-detail .role-tab.active {
+            background-color: #fff; /* white */
+            border-color: #e5e7eb; /* gray-200 */
+            color: #1f2937; /* gray-800 */
+       }
+        html.dark .api-detail .role-tab.active {
+            background-color: #374151; /* gray-700 */
+            border-color: #4b5563; /* gray-600 */
+            color: #f9fafb; /* gray-50 */
+       }
+       .api-detail .role-content {
+            display: none; /* Hidden by default */
+            padding: 1.5rem; /* p-6 */
+            border: 1px solid #e5e7eb; /* gray-200 */
+            border-radius: 0 0.375rem 0.375rem 0.375rem; /* rounded-b-md + top-right */
+            margin-top: -1px; /* Overlap border */
+       }
+       html.dark .api-detail .role-content {
+            border-color: #4b5563; /* gray-600 */
+       }
+       .api-detail .role-content.active {
+           display: block;
+       }
+
+      /* --- End api_detail.html styles --- */
+
+      /* --- Dashboard Widget Drag/Drop Styles --- */
+      .widget-ghost {
+        opacity: 0.4;
+        background: #f8fafc; /* Tailwind slate-50 */
+      }
+      html.dark .widget-ghost {
+         background: #1e293b; /* Tailwind slate-800 */
+      }
+      .widget-chosen {
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* Tailwind shadow-lg */
+        transform: scale(1.02);
+      }
+      .widget-drag {
+         /* Style the element being dragged */
+         z-index: 50;
+         box-shadow: 0 8px 24px 0 rgba(0,0,0,0.25), 0 1.5px 3px 0 rgba(0,0,0,0.10);
+         background: #f1f5f9; /* Tailwind slate-100 */
+         border: 2px solid #6366f1; /* Tailwind indigo-500 */
+         opacity: 0.95;
+         transform: scale(1.04) rotate(-1deg);
+         transition: box-shadow 0.2s, transform 0.2s, opacity 0.2s;
+         html.dark & {
+           background: #1e293b; /* Tailwind slate-800 */
+           border-color: #818cf8; /* Tailwind indigo-400 */
+         }
+      }
+      .widget-handle {
+        cursor: move; 
+      }
+      /* --- End Dashboard Styles --- */
+
+    </style>
+    <!-- Prism CSS (Okaidia Theme) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/themes/prism-okaidia.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-graphql.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/components/prism-markdown.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css" rel="stylesheet" />
+    {% block additional_head %}{% endblock %}
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col">
+    
+    {% include 'partials/_tos_modal.html' %} <!-- Include ToS Modal -->
+
+    <header class="bg-indigo-900 text-white shadow-md z-20 sticky top-0">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <a href="/" class="flex items-center">
+                    <img src="{{ url_for('static', filename='svg/logo.svg') }}" alt="Dawn of Anarchy Logo" class="h-10 w-10">
+                    <span class="ml-3 text-xl font-bold">Dawn of Anarchy</span>
+                </a>
+                <span class="hidden md:inline text-sm bg-indigo-700 px-2 py-1 rounded">Knowledge Base</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <form action="{{ url_for('search') }}" method="get" class="relative hidden md:block">
+                    <input type="text" name="q" placeholder="Search docs..." value="{{ request.args.get('q', '') }}"
+                           class="bg-indigo-800 text-white placeholder-indigo-300 px-3 py-1.5 rounded-md w-64 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <button type="submit" class="absolute right-2 top-1/2 transform -translate-y-1/2">
+                        <i class="fas fa-search text-indigo-300"></i>
+                    </button>
+                </form>
+                <button id="dark-mode-toggle" class="text-indigo-300 hover:text-white" title="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="toggle-ai-sidebar" class="text-indigo-300 hover:text-white" title="Toggle AI Assistant">
+                    <i class="fas fa-comment-dots"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+        <aside id="left-sidebar" class="w-64 bg-indigo-900 text-indigo-100 p-4 overflow-y-auto flex-shrink-0 shadow-lg">
+            <nav id="sidebar-nav">
+                {% if sidebar_structure %}
+                    {% for category_slug, category_data in sidebar_structure.items() %}
+                        {% if category_data.links %}
+                            <a href="{{ url_for('show_category_page', category_slug=category_slug) }}"
+                               class="block text-xs uppercase font-semibold text-indigo-300 mt-4 mb-2 hover:text-white transition-colors">
+                                {{ category_data.title }}
+                            </a>
+                            <ul class="space-y-1 mb-4 text-sm">
+                                {% for link in category_data.links %}
+                                    <li>
+                                        <a href="{{ link.href }}" 
+                                           class="block px-2 py-1 rounded hover:bg-indigo-700 sidebar-link {% if active_page_id == link.content_id %} active-sidebar-link{% endif %}">
+                                           {{ link.text }}
+                                        </a>
+                                    </li>
+                                {% else %}
+                                     <li><a href="#" class="block px-2 py-1 rounded hover:bg-indigo-700 sidebar-link text-indigo-400 italic">No articles yet</a></li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    {% endfor %}
+                {% else %}
+                     <p class="text-indigo-400 text-sm italic">Loading navigation...</p>
+                {% endif %}
+            </nav>
+        </aside>
+
+        <main id="main-content" class="flex-1 overflow-y-auto p-6 bg-white dark:bg-gray-900">
+            {% block content %}{% endblock %}
+        </main>
+
+        <aside id="right-sidebar" class="flex flex-col h-[calc(100vh-var(--header-height,56px))] 
+                   bg-gray-100 dark:bg-gray-800 border-l border-gray-200 dark:border-gray-700 shadow-lg flex-shrink-0">
+            <div class="flex items-center justify-between p-3 border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
+                 <h3 class="text-md font-semibold text-gray-800 dark:text-gray-200">AI Assistant</h3>
+                 <button id="close-ai-sidebar" class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300" title="Close Assistant">
+                     <i class="fas fa-times"></i>
+                 </button>
+            </div>
+            <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-3 space-y-3">
+                 <div class="ai-welcome-message text-center py-4 px-2 text-sm text-gray-500 dark:text-gray-400" id="ai-welcome-message">
+                     <p>Ask questions about DoA here.</p>
+                 </div>
+            </div>
+            <div id="ai-typing-indicator" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-md self-start mx-3 mb-1 hidden shadow-sm flex-shrink-0">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="ai-chat-input p-2 border-t border-gray-200 dark:border-gray-700 flex-shrink-0">
+                <form id="ai-message-form" class="flex items-end space-x-2">
+                    <div class="flex-1">
+                        <textarea id="ai-message-input" 
+                                  class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg resize-none focus:outline-none focus:ring-1 focus:ring-red-500 dark:focus:ring-red-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 text-sm" 
+                                  rows="1" placeholder="Ask AI..." 
+                                  oninput="autoGrowAiInput(this)"
+                                  onkeydown="handleAiInputKeydown(event)"></textarea>
+                    </div>
+                    <button id="ai-send-button" type="submit" class="h-9 px-3 inline-flex items-center justify-center bg-red-600 dark:bg-red-700 hover:bg-red-700 dark:hover:bg-red-600 text-white rounded-lg transition-colors focus:outline-none focus:ring-1 focus:ring-offset-1 focus:ring-red-500 dark:focus:ring-offset-gray-800 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10.894 2.553a1 1 0 00-1.789 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 16.11l1.894-5.397a1 1 0 111.911.676l-1.894 5.397a1 1 0 00.445.445l5 1.429A1 1 0 0017.894 18l-7-14a1 1 0 000-.003z" />
+                          </svg>
+                    </button>
+                </form>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="bg-indigo-900 text-indigo-200 py-4 mt-auto shadow-inner z-10">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <img src="{{ url_for('static', filename='svg/logo.svg') }}" alt="Dawn of Anarchy Logo" class="h-8 w-8 inline-block">
+                    <span class="ml-2 text-white font-bold">Dawn of Anarchy</span>
+                    <p class="text-sm mt-1">Your comprehensive API documentation and knowledge base</p>
+                </div>
+                <div class="flex gap-8">
+                    <div>
+                        <h3 class="font-semibold mb-2 text-white">Resources</h3>
+                        <ul class="text-sm space-y-1">
+                            <li><a href="/" class="hover:text-white transition-colors">API Reference</a></li>
+                            <li><a href="/ai-assistant" class="hover:text-white transition-colors">AI Assistant</a></li>
+                            <li><a href="/search" class="hover:text-white transition-colors">Search</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold mb-2 text-white">Support</h3>
+                        <ul class="text-sm space-y-1">
+                            <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Developer Forum</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-indigo-800 text-center text-sm">
+                &copy; {{ current_year }} Dawn of Anarchy. All rights reserved.
+                <span class="mx-2">|</span> 
+                <button id="feedback-button" class="hover:text-white transition-colors underline">Submit Feedback</button>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast-container" class="fixed top-5 right-5 z-50"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        // --- Toast Notification Function ---
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.textContent = message;
+
+            container.appendChild(toast);
+
+            // Trigger reflow to enable transition
+            toast.offsetHeight; 
+
+            // Add class to show toast
+            toast.classList.add('show');
+
+            // Remove toast after some time
+            setTimeout(() => {
+                 toast.classList.remove('show');
+                 toast.classList.add('fade-out');
+                 // Remove from DOM after fade out completes
+                 toast.addEventListener('transitionend', () => toast.remove());
+            }, 5000); // Display for 5 seconds
+        }
+
+        // --- Dark Mode Toggle --- 
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        const sunIcon = '<i class="fas fa-sun"></i>';
+        const moonIcon = '<i class="fas fa-moon"></i>';
+
+        // Set initial icon
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            if(darkModeToggle) darkModeToggle.innerHTML = sunIcon;
+        } else {
+            if(darkModeToggle) darkModeToggle.innerHTML = moonIcon;
+        }
+
+        if(darkModeToggle) {
+            darkModeToggle.addEventListener('click', () => {
+                // Toggle class on html element
+                document.documentElement.classList.toggle('dark');
+                // Update icon and save preference
+                if (document.documentElement.classList.contains('dark')) {
+                    localStorage.theme = 'dark';
+                    darkModeToggle.innerHTML = sunIcon;
+                } else {
+                    localStorage.theme = 'light';
+                    darkModeToggle.innerHTML = moonIcon;
+                }
+            });
+        }
+
+        // --- AI Chat Sidebar Script ---
+        const aiChatMessages = document.getElementById('ai-chat-messages');
+        const aiMessageForm = document.getElementById('ai-message-form');
+        const aiMessageInput = document.getElementById('ai-message-input');
+        const aiSendButton = document.getElementById('ai-send-button');
+        const aiTypingIndicator = document.getElementById('ai-typing-indicator');
+        const aiWelcomeMessage = document.getElementById('ai-welcome-message');
+        const rightSidebar = document.getElementById('right-sidebar');
+        const toggleAiSidebarButton = document.getElementById('toggle-ai-sidebar');
+        const closeAiSidebarButton = document.getElementById('close-ai-sidebar');
+
+        function toggleAiSidebar() {
+             if(rightSidebar) {
+                 rightSidebar.classList.toggle('hidden-sidebar');
+             }
+        }
+
+        if(toggleAiSidebarButton) {
+             toggleAiSidebarButton.addEventListener('click', toggleAiSidebar);
+        }
+        if(closeAiSidebarButton) {
+             closeAiSidebarButton.addEventListener('click', toggleAiSidebar); 
+        }
+
+        function autoGrowAiInput(element) {
+            element.style.height = "5px";
+            element.style.height = (element.scrollHeight) + "px";
+        }
+
+        function handleAiInputKeydown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                aiMessageForm.requestSubmit();
+            }
+        }
+
+        function addAiChatMessage(sender, text, isHtml = false, citations = []) {
+            if (!aiChatMessages) return;
+            if (aiWelcomeMessage && !aiWelcomeMessage.classList.contains('hidden')) {
+                aiWelcomeMessage.classList.add('hidden');
+            }
+            const messageElement = document.createElement('div');
+            messageElement.style.opacity = '0';
+            messageElement.style.animation = 'fadeIn 0.3s ease-out forwards';
+
+            if (sender === 'user') {
+                messageElement.className = 'message user-message ml-auto p-2 px-3 rounded-lg rounded-br-none bg-red-600 dark:bg-red-700 text-white shadow-sm max-w-[85%] text-sm break-words';
+                messageElement.textContent = text;
+            } else { 
+                messageElement.className = 'message ai-message mr-auto p-2 px-3 rounded-lg rounded-bl-none bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-gray-200 shadow-sm max-w-[85%] text-sm break-words';
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'markdown-content prose prose-sm dark:prose-invert max-w-none';
+                if (isHtml && typeof marked !== 'undefined') {
+                    try {
+                        contentDiv.innerHTML = marked.parse(text);
+                        setTimeout(() => {
+                            contentDiv.querySelectorAll('pre code').forEach((block) => {
+                                if (typeof Prism !== 'undefined' && block.className.startsWith('language-')) {
+                                    Prism.highlightElement(block);
+                                }
+                            });
+                        }, 0);
+                    } catch (e) {
+                        console.error("Markdown parsing error:", e);
+                        contentDiv.textContent = text;
+                    }
+                } else {
+                    contentDiv.textContent = text;
+                }
+                messageElement.appendChild(contentDiv);
+
+                if (citations && citations.length > 0) {
+                    const citationDiv = document.createElement('div');
+                    citationDiv.className = 'mt-2 pt-1 border-t border-gray-300 dark:border-gray-600 text-xs text-gray-500 dark:text-gray-400';
+                    citationDiv.innerHTML = 'Sources: ';
+                    citations.forEach((id, index) => {
+                        const link = document.createElement('a');
+                        link.href = `/api/${id}`;
+                        link.textContent = id.replace(/_/g, ' ');
+                        link.className = 'ml-1 underline text-violet-700 hover:text-violet-900 dark:text-violet-400 dark:hover:text-violet-300';
+                        link.target = '_blank';
+                        citationDiv.appendChild(link);
+                        if (index < citations.length - 1) {
+                            citationDiv.appendChild(document.createTextNode(', '));
+                        }
+                    });
+                    messageElement.appendChild(citationDiv);
+                }
+            }
+            aiChatMessages.appendChild(messageElement);
+            setTimeout(() => { 
+                if (aiChatMessages) aiChatMessages.scrollTop = aiChatMessages.scrollHeight; 
+            }, 50);
+        }
+
+        if(aiMessageForm) {
+            aiMessageForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!aiMessageInput || !aiSendButton || !aiTypingIndicator) return;
+                const query = aiMessageInput.value.trim();
+                if (!query) return;
+                addAiChatMessage('user', query);
+                const currentInputHeight = aiMessageInput.style.height;
+                aiMessageInput.value = '';
+                aiMessageInput.style.height = currentInputHeight;
+                autoGrowAiInput(aiMessageInput);
+                aiSendButton.disabled = true;
+                aiTypingIndicator.style.display = 'flex';
+                if (aiChatMessages) aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+                try {
+                    const response = await fetch('/api/ai-assistant', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', },
+                        body: JSON.stringify({ query: query })
+                    });
+                    const data = await response.json();
+                    if (!response.ok) {
+                        throw new Error(data.error || `HTTP error! status: ${response.status}`);
+                    }
+                    addAiChatMessage('ai', data.response, true, data.citations || []); 
+                } catch (error) {
+                    console.error('Error fetching AI response:', error);
+                    addAiChatMessage('ai', `Sorry, error: ${error.message}`, false);
+                } finally {
+                    if (aiTypingIndicator) aiTypingIndicator.style.display = 'none';
+                    if (aiSendButton) aiSendButton.disabled = false;
+                    if (aiMessageInput) aiMessageInput.focus();
+                }
+            });
+        }
+
+        const feedbackButton = document.getElementById('feedback-button');
+        if(feedbackButton) {
+            feedbackButton.addEventListener('click', () => {
+                const feedbackText = prompt("Please enter your feedback about this page or the KB:");
+                if (feedbackText && feedbackText.trim()) {
+                     const currentQuery = window.location.pathname + window.location.search;
+                     fetch('/api/feedback', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            query: currentQuery,
+                            feedback: feedbackText.trim(),
+                            query_type: 'general_kb'
+                        }),
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if(data.status === 'success') {
+                            showToast('Thank you for your feedback!', 'success');
+                        } else {
+                             throw new Error(data.error || 'Failed to submit feedback.');
+                        }
+                    })
+                    .catch((error) => {
+                        console.error('Feedback submission error:', error);
+                        showToast(`Error: ${error.message}`, 'error');
+                    });
+                } else if (feedbackText !== null) {
+                    showToast('Feedback cannot be empty.', 'info');
+                }
+            });
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof Prism !== 'undefined') {
+                Prism.highlightAll();
+            }
+        });
+    </script>
+    {% block scripts %}{% endblock %}
+
+    <!-- Socket.IO Client Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.2/socket.io.js"></script>
+
+    <!-- Presence Indicator Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Connect to Socket.IO server
+            // Ensure the server address is correct for your setup
+            const socket = io(); 
+
+            const onlineUsersList = document.getElementById('online-users-list');
+            let currentUserId = null;
+
+            socket.on('connect', () => {
+                console.log('Socket.IO connected:', socket.id);
+            });
+
+            socket.on('disconnect', () => {
+                console.log('Socket.IO disconnected');
+                if(onlineUsersList) onlineUsersList.innerHTML = '<span class="italic text-gray-400">Offline</span>';
+            });
+
+            socket.on('connect_error', (err) => {
+                console.error('Socket.IO connection error:', err);
+                 if(onlineUsersList) onlineUsersList.innerHTML = '<span class="italic text-red-400">Connection Error</span>';
+            });
+
+            // Get user info from server on connect
+            socket.on('your_info', (userInfo) => {
+                 console.log('Received user info:', userInfo);
+                 currentUserId = userInfo.id;
+            });
+
+            // Update the user list when the server sends it
+            socket.on('update_user_list', (users) => {
+                console.log('Received user list:', users);
+                if (onlineUsersList) {
+                    onlineUsersList.innerHTML = ''; // Clear current list
+                    if (users && users.length > 0) {
+                        const userCount = users.length;
+                        const displayLimit = 5;
+                        onlineUsersList.innerHTML = `<span class="font-semibold">${userCount} Online:</span> `;
+                        users.slice(0, displayLimit).forEach((user, index) => {
+                            const userSpan = document.createElement('span');
+                            userSpan.textContent = user.name;
+                            // Highlight the current user
+                            if(user.id === currentUserId) {
+                                userSpan.classList.add('font-bold', 'text-red-400');
+                            }
+                            onlineUsersList.appendChild(userSpan);
+                            if (index < Math.min(userCount, displayLimit) - 1) {
+                                onlineUsersList.appendChild(document.createTextNode(', '));
+                            }
+                        });
+                         if (userCount > displayLimit) {
+                             onlineUsersList.appendChild(document.createTextNode(` and ${userCount - displayLimit} more...`));
+                        }
+                    } else {
+                        onlineUsersList.innerHTML = '<span class="italic">No users online.</span>';
+                    }
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Check ToS Acceptance on Load ---
+        function checkTosStatus() {
+            fetch('/api/user_status')
+                .then(response => {
+                     if (!response.ok) {
+                        throw new Error(`HTTP error ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (!data.tos_accepted) {
+                        console.log('User has not accepted ToS. Showing modal.');
+                        const modal = document.getElementById('tos-modal');
+                        if (modal) {
+                             // Use classes to show/animate
+                             modal.classList.add('active'); 
+                        }
+                    } else {
+                        console.log('User has accepted ToS.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error checking ToS status:', error);
+                    // Decide how to handle failure - perhaps allow access but log error?
+                });
+        }
+
+        // Run the check after the rest of the DOM is ready
+        checkTosStatus();
+
+    </script>
+
+</body>
+</html> 

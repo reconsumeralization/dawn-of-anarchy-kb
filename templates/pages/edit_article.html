@@ -1,0 +1,589 @@
+{% extends "base.html" %}
+
+{% block title %}{% if article %}Edit{% else %}Create{% endif %} Article - Dawn of Anarchy Knowledge Base{% endblock %}
+
+{% block content %}
+<div class="editor-container">
+    <div class="editor-header">
+        <h1>{% if article %}Edit{% else %}Create{% endif %} Article</h1>
+        <p class="subtitle">{% if article %}Update existing{% else %}Add new{% endif %} content to the Dawn of Anarchy Knowledge Base</p>
+    </div>
+
+    <form id="article-form" class="editor-form" method="post" action="{{ url_for('save_article', article_id=article.id if article else 'new') }}">
+        <div class="form-sidebar">
+            <div class="sidebar-section">
+                <h3>Article Status</h3>
+                <div class="status-options">
+                    <div class="radio-option">
+                        <input type="radio" id="status-draft" name="status" value="draft" {% if not article or article.status == 'draft' %}checked{% endif %}>
+                        <label for="status-draft">
+                            <span class="status-indicator draft"></span>
+                            Draft
+                        </label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="status-published" name="status" value="published" {% if article and article.status == 'published' %}checked{% endif %}>
+                        <label for="status-published">
+                            <span class="status-indicator published"></span>
+                            Published
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Article Category</h3>
+                <select name="category_id" required>
+                    <option value="" disabled {% if not article %}selected{% endif %}>Select a category</option>
+                    {% for category in categories %}
+                    <option value="{{ category.id }}" {% if article and article.category_id == category.id %}selected{% endif %}>{{ category.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Tags</h3>
+                <div class="tags-input">
+                    <input type="text" id="tag-input" placeholder="Add a tag...">
+                    <button type="button" id="add-tag-btn" class="btn-icon">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="tags-container" id="tags-container">
+                    {% if article and article.tags %}
+                    {% for tag in article.tags %}
+                    <div class="tag-item">
+                        <span class="tag-text">{{ tag }}</span>
+                        <button type="button" class="remove-tag-btn" data-tag="{{ tag }}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <input type="hidden" name="tags[]" value="{{ tag }}">
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Featured Image</h3>
+                <div class="image-upload-container">
+                    <div class="image-preview" id="image-preview">
+                        {% if article and article.featured_image %}
+                        <img src="{{ article.featured_image }}" alt="Featured image">
+                        {% else %}
+                        <div class="no-image">
+                            <i class="fas fa-image"></i>
+                            <span>No image selected</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="image-upload-controls">
+                        <label for="featured-image" class="btn secondary">
+                            <i class="fas fa-upload"></i> Upload Image
+                        </label>
+                        <input type="file" id="featured-image" name="featured_image" accept="image/*" style="display: none;">
+                        {% if article and article.featured_image %}
+                        <button type="button" id="remove-image-btn" class="btn danger">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-section actions">
+                <button type="submit" class="btn primary save-button">
+                    <i class="fas fa-save"></i> {% if article %}Update{% else %}Publish{% endif %} Article
+                </button>
+                <button type="button" id="preview-button" class="btn secondary">
+                    <i class="fas fa-eye"></i> Preview
+                </button>
+                {% if article %}
+                <button type="button" id="delete-button" class="btn danger">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="form-main">
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" value="{{ article.title if article else '' }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="slug">Slug</label>
+                <div class="slug-container">
+                    <input type="text" id="slug" name="slug" value="{{ article.slug if article else '' }}" required>
+                    <button type="button" id="generate-slug-btn" class="btn-icon" title="Generate from title">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <p class="field-hint">The URL-friendly version of the title. Will be used in the article URL.</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="3" required>{{ article.description if article else '' }}</textarea>
+                <p class="field-hint">A brief summary of the article. Will be displayed in search results and category pages.</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="content-editor">Content</label>
+                <div class="editor-toolbar">
+                    <button type="button" data-format="bold" title="Bold"><i class="fas fa-bold"></i></button>
+                    <button type="button" data-format="italic" title="Italic"><i class="fas fa-italic"></i></button>
+                    <button type="button" data-format="heading" title="Heading"><i class="fas fa-heading"></i></button>
+                    <span class="separator"></span>
+                    <button type="button" data-format="link" title="Link"><i class="fas fa-link"></i></button>
+                    <button type="button" data-format="image" title="Image"><i class="fas fa-image"></i></button>
+                    <button type="button" data-format="code" title="Code Block"><i class="fas fa-code"></i></button>
+                    <span class="separator"></span>
+                    <button type="button" data-format="list-ul" title="Bullet List"><i class="fas fa-list-ul"></i></button>
+                    <button type="button" data-format="list-ol" title="Numbered List"><i class="fas fa-list-ol"></i></button>
+                    <span class="separator"></span>
+                    <button type="button" data-format="table" title="Table"><i class="fas fa-table"></i></button>
+                    <button type="button" data-format="quote" title="Blockquote"><i class="fas fa-quote-right"></i></button>
+                </div>
+                <textarea id="content-editor" name="content" rows="20" required>{{ article.content if article else '' }}</textarea>
+            </div>
+            
+            <div class="form-group">
+                <h3>Role-Specific Content</h3>
+                <p class="field-hint">Provide additional information tailored to specific user roles.</p>
+                
+                <div class="role-content-tabs">
+                    <button type="button" class="role-tab active" data-role="user">
+                        <i class="fas fa-user"></i> Users
+                    </button>
+                    <button type="button" class="role-tab" data-role="owner">
+                        <i class="fas fa-store"></i> Store Owners
+                    </button>
+                    <button type="button" class="role-tab" data-role="dev">
+                        <i class="fas fa-code"></i> Developers
+                    </button>
+                </div>
+                
+                <div class="role-content-editors">
+                    <div class="role-editor active" data-role="user">
+                        <textarea name="user_content" rows="5" placeholder="Content for users...">{{ article.user_content if article else '' }}</textarea>
+                    </div>
+                    <div class="role-editor" data-role="owner">
+                        <textarea name="owner_content" rows="5" placeholder="Content for store owners...">{{ article.owner_content if article else '' }}</textarea>
+                    </div>
+                    <div class="role-editor" data-role="dev">
+                        <textarea name="dev_content" rows="5" placeholder="Content for developers...">{{ article.dev_content if article else '' }}</textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <h3>Code Examples</h3>
+                <div id="code-examples-container">
+                    {% if article and article.code_examples %}
+                    {% for example in article.code_examples %}
+                    <div class="code-example-item">
+                        <div class="code-example-header">
+                            <input type="text" name="code_example_titles[]" placeholder="Example Title" value="{{ example.title }}" required>
+                            <select name="code_example_languages[]" required>
+                                <option value="json" {% if example.language == 'json' %}selected{% endif %}>JSON</option>
+                                <option value="python" {% if example.language == 'python' %}selected{% endif %}>Python</option>
+                                <option value="javascript" {% if example.language == 'javascript' %}selected{% endif %}>JavaScript</option>
+                                <option value="graphql" {% if example.language == 'graphql' %}selected{% endif %}>GraphQL</option>
+                                <option value="bash" {% if example.language == 'bash' %}selected{% endif %}>Bash</option>
+                            </select>
+                            <button type="button" class="btn-icon remove-code-example">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <textarea name="code_example_content[]" rows="5" required>{{ example.code }}</textarea>
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                </div>
+                <button type="button" id="add-code-example" class="btn secondary">
+                    <i class="fas fa-plus"></i> Add Code Example
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div id="delete-confirmation-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Delete Article</h2>
+            <button type="button" class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p>Are you sure you want to delete this article? This action cannot be undone.</p>
+            <p class="danger-text">All content, including role-specific information and code examples, will be permanently removed.</p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn secondary close-modal">Cancel</button>
+            <button type="button" id="confirm-delete" class="btn danger">Delete Forever</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Tags functionality
+        const tagInput = document.getElementById('tag-input');
+        const addTagBtn = document.getElementById('add-tag-btn');
+        const tagsContainer = document.getElementById('tags-container');
+        
+        // Add tag
+        function addTag(tagText) {
+            if (!tagText) return;
+            
+            // Check if tag already exists
+            const existingTags = Array.from(tagsContainer.querySelectorAll('.tag-item input')).map(input => input.value);
+            if (existingTags.includes(tagText)) return;
+            
+            const tagItem = document.createElement('div');
+            tagItem.className = 'tag-item';
+            tagItem.innerHTML = `
+                <span class="tag-text">${tagText}</span>
+                <button type="button" class="remove-tag-btn" data-tag="${tagText}">
+                    <i class="fas fa-times"></i>
+                </button>
+                <input type="hidden" name="tags[]" value="${tagText}">
+            `;
+            
+            tagsContainer.appendChild(tagItem);
+            tagInput.value = '';
+            
+            // Add event listener to remove button
+            tagItem.querySelector('.remove-tag-btn').addEventListener('click', function() {
+                this.closest('.tag-item').remove();
+            });
+        }
+        
+        addTagBtn.addEventListener('click', function() {
+            addTag(tagInput.value.trim());
+        });
+        
+        tagInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ',') {
+                e.preventDefault();
+                addTag(this.value.trim());
+            }
+        });
+        
+        // Remove existing tags
+        document.querySelectorAll('.remove-tag-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.tag-item').remove();
+            });
+        });
+        
+        // Featured image handling
+        const featuredImageInput = document.getElementById('featured-image');
+        const imagePreview = document.getElementById('image-preview');
+        const removeImageBtn = document.getElementById('remove-image-btn');
+        
+        featuredImageInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    imagePreview.innerHTML = `<img src="${e.target.result}" alt="Featured image">`;
+                    
+                    // Add remove button if it doesn't exist
+                    if (!document.getElementById('remove-image-btn')) {
+                        const removeBtn = document.createElement('button');
+                        removeBtn.id = 'remove-image-btn';
+                        removeBtn.className = 'btn danger';
+                        removeBtn.innerHTML = '<i class="fas fa-trash"></i> Remove';
+                        removeBtn.addEventListener('click', removeImage);
+                        
+                        document.querySelector('.image-upload-controls').appendChild(removeBtn);
+                    }
+                };
+                
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+        
+        function removeImage() {
+            imagePreview.innerHTML = `
+                <div class="no-image">
+                    <i class="fas fa-image"></i>
+                    <span>No image selected</span>
+                </div>
+            `;
+            featuredImageInput.value = '';
+            
+            // Remove the remove button
+            const removeBtn = document.getElementById('remove-image-btn');
+            if (removeBtn) {
+                removeBtn.remove();
+            }
+        }
+        
+        if (removeImageBtn) {
+            removeImageBtn.addEventListener('click', removeImage);
+        }
+        
+        // Generate slug from title
+        const titleInput = document.getElementById('title');
+        const slugInput = document.getElementById('slug');
+        const generateSlugBtn = document.getElementById('generate-slug-btn');
+        
+        function generateSlug(text) {
+            return text.toLowerCase()
+                .replace(/[^\w\s-]/g, '') // Remove non-word chars
+                .replace(/\s+/g, '-') // Replace spaces with hyphens
+                .replace(/-+/g, '-') // Replace multiple hyphens with single hyphen
+                .trim(); // Trim leading/trailing whitespace
+        }
+        
+        generateSlugBtn.addEventListener('click', function() {
+            slugInput.value = generateSlug(titleInput.value);
+        });
+        
+        // Auto-generate slug on title change if slug is empty
+        titleInput.addEventListener('input', function() {
+            if (!slugInput.value) {
+                slugInput.value = generateSlug(this.value);
+            }
+        });
+        
+        // Role-specific content tabs
+        const roleTabs = document.querySelectorAll('.role-tab');
+        const roleEditors = document.querySelectorAll('.role-editor');
+        
+        roleTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const role = this.getAttribute('data-role');
+                
+                // Update active tab
+                roleTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show selected editor
+                roleEditors.forEach(editor => {
+                    if (editor.getAttribute('data-role') === role) {
+                        editor.classList.add('active');
+                    } else {
+                        editor.classList.remove('active');
+                    }
+                });
+            });
+        });
+        
+        // Code examples
+        const codeExamplesContainer = document.getElementById('code-examples-container');
+        const addCodeExampleBtn = document.getElementById('add-code-example');
+        
+        function createCodeExample(title = '', language = 'json', code = '') {
+            const exampleItem = document.createElement('div');
+            exampleItem.className = 'code-example-item';
+            exampleItem.innerHTML = `
+                <div class="code-example-header">
+                    <input type="text" name="code_example_titles[]" placeholder="Example Title" value="${title}" required>
+                    <select name="code_example_languages[]" required>
+                        <option value="json" ${language === 'json' ? 'selected' : ''}>JSON</option>
+                        <option value="python" ${language === 'python' ? 'selected' : ''}>Python</option>
+                        <option value="javascript" ${language === 'javascript' ? 'selected' : ''}>JavaScript</option>
+                        <option value="graphql" ${language === 'graphql' ? 'selected' : ''}>GraphQL</option>
+                        <option value="bash" ${language === 'bash' ? 'selected' : ''}>Bash</option>
+                    </select>
+                    <button type="button" class="btn-icon remove-code-example">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <textarea name="code_example_content[]" rows="5" required>${code}</textarea>
+            `;
+            
+            codeExamplesContainer.appendChild(exampleItem);
+            
+            // Add event listener to remove button
+            exampleItem.querySelector('.remove-code-example').addEventListener('click', function() {
+                exampleItem.remove();
+            });
+        }
+        
+        addCodeExampleBtn.addEventListener('click', function() {
+            createCodeExample();
+        });
+        
+        // Add event listeners to existing remove buttons
+        document.querySelectorAll('.remove-code-example').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.code-example-item').remove();
+            });
+        });
+        
+        // Preview functionality
+        const previewBtn = document.getElementById('preview-button');
+        if (previewBtn) {
+            previewBtn.addEventListener('click', function() {
+                // Create a temporary form submission for preview
+                const form = document.getElementById('article-form');
+                const formData = new FormData(form);
+                formData.append('preview', 'true');
+                
+                // Open preview in new tab
+                const previewWindow = window.open('', '_blank');
+                
+                // Create a temporary form to submit to the new window
+                const tempForm = document.createElement('form');
+                tempForm.method = 'post';
+                tempForm.action = '/admin/articles/preview';
+                tempForm.target = '_blank';
+                tempForm.style.display = 'none';
+                
+                // Add all form data to the temporary form
+                for (const [key, value] of formData.entries()) {
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = key;
+                    input.value = value;
+                    tempForm.appendChild(input);
+                }
+                
+                // Add the form to the document, submit it, and remove it
+                document.body.appendChild(tempForm);
+                tempForm.submit();
+                document.body.removeChild(tempForm);
+            });
+        }
+        
+        // Delete functionality
+        const deleteBtn = document.getElementById('delete-button');
+        const deleteModal = document.getElementById('delete-confirmation-modal');
+        const confirmDeleteBtn = document.getElementById('confirm-delete');
+        const closeModalBtns = document.querySelectorAll('.close-modal');
+        
+        if (deleteBtn) {
+            deleteBtn.addEventListener('click', function() {
+                deleteModal.style.display = 'flex';
+            });
+            
+            confirmDeleteBtn.addEventListener('click', function() {
+                // Submit delete request
+                const articleId = '{{ article.id if article else "" }}';
+                if (articleId) {
+                    fetch(`/admin/articles/delete/${articleId}`, {
+                        method: 'DELETE',
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            window.location.href = '/admin/articles';
+                        } else {
+                            showToast('Error deleting article', 'error');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        showToast('Error deleting article', 'error');
+                    });
+                }
+            });
+            
+            closeModalBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    deleteModal.style.display = 'none';
+                });
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target === deleteModal) {
+                    deleteModal.style.display = 'none';
+                }
+            });
+        }
+        
+        // Toast notification function
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type} show`;
+            toast.textContent = message;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('fade-out');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 500);
+            }, 3000);
+        }
+        
+        // Simple Markdown editor toolbar
+        const editorToolbar = document.querySelector('.editor-toolbar');
+        const contentEditor = document.getElementById('content-editor');
+        
+        editorToolbar.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function() {
+                const format = this.getAttribute('data-format');
+                const textarea = contentEditor;
+                const selectionStart = textarea.selectionStart;
+                const selectionEnd = textarea.selectionEnd;
+                const selectedText = textarea.value.substring(selectionStart, selectionEnd);
+                
+                let replacement = '';
+                
+                switch (format) {
+                    case 'bold':
+                        replacement = `**${selectedText || 'bold text'}**`;
+                        break;
+                    case 'italic':
+                        replacement = `*${selectedText || 'italic text'}*`;
+                        break;
+                    case 'heading':
+                        replacement = `## ${selectedText || 'Heading'}`;
+                        break;
+                    case 'link':
+                        replacement = selectedText ? `[${selectedText}](url)` : '[link text](url)';
+                        break;
+                    case 'image':
+                        replacement = `![${selectedText || 'alt text'}](image-url)`;
+                        break;
+                    case 'code':
+                        replacement = selectedText ? 
+                            '```\n' + selectedText + '\n```' : 
+                            '```\ncode block\n```';
+                        break;
+                    case 'list-ul':
+                        replacement = selectedText ? 
+                            selectedText.split('\n').map(line => `- ${line}`).join('\n') : 
+                            '- Item 1\n- Item 2\n- Item 3';
+                        break;
+                    case 'list-ol':
+                        replacement = selectedText ? 
+                            selectedText.split('\n').map((line, i) => `${i+1}. ${line}`).join('\n') : 
+                            '1. Item 1\n2. Item 2\n3. Item 3';
+                        break;
+                    case 'table':
+                        replacement = '| Header 1 | Header 2 | Header 3 |\n| --- | --- | --- |\n| Cell 1 | Cell 2 | Cell 3 |\n| Cell 4 | Cell 5 | Cell 6 |';
+                        break;
+                    case 'quote':
+                        replacement = selectedText ? 
+                            selectedText.split('\n').map(line => `> ${line}`).join('\n') : 
+                            '> Blockquote text';
+                        break;
+                }
+                
+                // Insert the formatted text
+                textarea.focus();
+                document.execCommand('insertText', false, replacement);
+                
+                // If no text was selected, place cursor appropriately
+                if (!selectedText) {
+                    const newPosition = selectionStart + replacement.length;
+                    textarea.setSelectionRange(newPosition, newPosition);
+                }
+            });
+        });
+    });
+</script>
+{% endblock %} 

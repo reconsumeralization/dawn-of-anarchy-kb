@@ -1,0 +1,28 @@
+{
+  "title": "Admin REST API: Fulfillment Orders",
+  "description": "The Fulfillment Orders API lets you manage the process of fulfilling items in an order. Fulfillment orders represent a request to fulfill one or more items in an order and track their fulfillment status.",
+  "sections": [
+    {
+      "heading": "Key Concepts",
+      "content": "<p>A fulfillment order is created for each line item destination in an order. It contains information about:</p><ul><li>Which items need to be fulfilled</li><li>Where they need to be shipped</li><li>Which fulfillment service should handle them</li><li>The status of the fulfillment process</li></ul>"
+    },
+    {
+      "heading": "Common Operations",
+      "content": "<ul><li><strong>Retrieve fulfillment orders</strong>: Get details about fulfillment orders for a specific order</li><li><strong>Accept/Reject fulfillment</strong>: Indicate whether a fulfillment service can fulfill an order</li><li><strong>Mark as complete</strong>: Indicate that a fulfillment order has been completed</li><li><strong>Cancel fulfillment order</strong>: Cancel an existing fulfillment order</li></ul>"
+    },
+    {
+      "heading": "Example: Get Fulfillment Orders for an Order",
+      "content": "<pre><code>GET /admin/api/2023-07/orders/{order_id}/fulfillment_orders.json\n\n// Response\n{\n  \"fulfillment_orders\": [\n    {\n      \"id\": 1046000811,\n      \"shop_id\": 548380009,\n      \"order_id\": 450789469,\n      \"assigned_location_id\": 24826418,\n      \"request_status\": \"submitted\",\n      \"status\": \"open\",\n      \"supported_actions\": [\n        \"cancel_fulfillment_order\"\n      ],\n      \"destination\": {\n        \"id\": 1046000798,\n        \"address1\": \"123 Main St\",\n        \"address2\": \"Apt 1\",\n        \"city\": \"Anytown\",\n        \"company\": null,\n        \"country\": \"United States\",\n        \"email\": \"john.doe@example.com\",\n        \"first_name\": \"John\",\n        \"last_name\": \"Doe\",\n        \"phone\": \"555-123-4567\",\n        \"province\": \"CA\",\n        \"zip\": \"12345\"\n      },\n      \"line_items\": [\n        {\n          \"id\": 1058737488,\n          \"shop_id\": 548380009,\n          \"fulfillment_order_id\": 1046000811,\n          \"quantity\": 1,\n          \"line_item_id\": 466157049,\n          \"inventory_item_id\": 808950810,\n          \"variant_id\": 808950810,\n          \"variant_inventory_management\": \"shopify\",\n          \"sku\": \"EXAMPLE-SKU\",\n          \"title\": \"Example Product\",\n          \"vendor\": \"Example Vendor\",\n          \"fulfillment_service\": \"manual\",\n          \"product_id\": 921728736,\n          \"requires_shipping\": true,\n          \"taxable\": true,\n          \"gift_card\": false,\n          \"grams\": 500\n        }\n      ],\n      \"fulfillment_service_handle\": \"mars-fulfillment\",\n      \"assigned_location\": {\n        \"address1\": \"123 Fulfillment St\",\n        \"address2\": null,\n        \"city\": \"Fulfillmentville\",\n        \"country_code\": \"US\",\n        \"province_code\": \"NY\",\n        \"name\": \"Main Warehouse\",\n        \"zip\": \"12345\"\n      },\n      \"merchant_requests\": []\n    }\n  ]\n}</code></pre>"
+    }
+  ],
+  "response_fields": [
+    {"name": "id", "type": "integer", "description": "The unique identifier for the fulfillment order."},
+    {"name": "order_id", "type": "integer", "description": "The ID of the order this fulfillment order belongs to."},
+    {"name": "status", "type": "string", "description": "The current status of the fulfillment order (open, in_progress, scheduled, cancelled, etc.)."},
+    {"name": "request_status", "type": "string", "description": "The request status of the fulfillment order (unsubmitted, submitted, accepted, rejected)."},
+    {"name": "line_items", "type": "array", "description": "The line items to be fulfilled."}
+  ],
+  "dev_content": "Use fulfillment orders when building apps that handle order fulfillment, shipping integrations, or warehouse management systems. They provide the necessary information to process, package, and ship items to customers.",
+  "owner_content": "Fulfillment orders help ensure your products are shipped efficiently by providing clear information to your fulfillment team or service about what needs to be shipped and where.",
+  "user_content": "Fulfillment orders track exactly which items from your order need to be shipped, where they're going, and what stage of the fulfillment process they're in."
+} 

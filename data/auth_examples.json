@@ -1,0 +1,227 @@
+{
+  "oauth2_auth_code_flow": {
+    "description": "Example of OAuth2 Authorization Code Grant Flow",
+    "authorization_request": {
+      "method": "GET",
+      "url": "/api/v1/oauth/authorize?response_type=code&client_id=your_client_id&redirect_uri=your_redirect_uri&scope=openid%20profile%20email%20orders:read&state=random_state_string",
+      "notes": "User is redirected to login, then approves scopes."
+    },
+    "token_request": {
+      "method": "POST",
+      "url": "/api/v1/oauth/token",
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Authorization": "Basic base64(client_id:client_secret)"
+      },
+      "body": "grant_type=authorization_code&code=received_authorization_code&redirect_uri=your_redirect_uri"
+    },
+    "token_response_success": {
+      "status_code": 200,
+      "body": {
+        "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+        "refresh_token": "long_opaque_refresh_token_string...",
+        "token_type": "Bearer",
+        "expires_in": 1800,
+        "scope": "openid profile email orders:read",
+        "id_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+      }
+    },
+    "token_response_error": {
+        "status_code": 400,
+        "body": {
+            "code": "INVALID_GRANT",
+            "message": "Authorization code is invalid or expired.",
+            "details": "The provided authorization code does not match any active grant.",
+            "trace_id": "a1b2c3d4-e5f6-7890-g1h2-i3j4k5l6m7n8",
+            "timestamp": "2023-10-27T10:30:00Z"
+        }
+    }
+  },
+  "api_key_auth": {
+    "description": "Example using an API Key for authentication",
+    "request": {
+        "method": "GET",
+        "url": "/api/v1/products",
+        "headers": {
+            "Authorization": "Bearer YOUR_API_KEY_HERE"
+        }
+    },
+    "response_success": {
+        "status_code": 200,
+        "body": {
+            "items": [ { "id": "prod_123", "name": "Widget" } ],
+            "total": 1, "limit": 10, "offset": 0
+        }
+    },
+    "response_error_invalid_key": {
+        "status_code": 401,
+        "body": {
+            "code": "INVALID_TOKEN",
+            "message": "Authentication credentials were not provided or are invalid.",
+            "details": "Invalid API Key.",
+            "trace_id": "b2c3d4e5-f6g7-8901-h2i3-j4k5l6m7n8o9",
+            "timestamp": "2023-10-27T10:35:00Z"
+        }
+    },
+     "response_error_insufficient_scope": {
+        "status_code": 403,
+        "body": {
+            "code": "INSUFFICIENT_PERMISSIONS",
+            "message": "You do not have permission to perform this action.",
+            "details": "API Key requires 'products:read' scope.",
+            "trace_id": "c3d4e5f6-g7h8-9012-i3j4-k5l6m7n8o9p0",
+            "timestamp": "2023-10-27T10:40:00Z"
+        }
+    }
+  },
+  "rbac_example": {
+      "description": "Example of RBAC preventing an action",
+      "request_update_order": {
+        "method": "PATCH",
+        "url": "/api/v1/orders/order_abc",
+        "headers": { "Authorization": "Bearer user_access_token_without_order_update_perm" },
+        "body": { "status": "shipped" }
+      },
+      "response_forbidden": {
+         "status_code": 403,
+         "body": {
+            "code": "FORBIDDEN",
+            "message": "You do not have permission to perform this action.",
+            "details": "Required permission 'order:update:status' missing.",
+            "trace_id": "d4e5f6g7-h8i9-0123-j4k5-l6m7n8o9p0q1",
+            "timestamp": "2023-10-27T10:45:00Z"
+         }
+      }
+  },
+  "register": {
+    "description": "User registration endpoint examples.",
+    "request": {
+      "success": {
+        "email": "new.user@example.com",
+        "password": "aVeryStrongP@ssw0rd!",
+        "full_name": "New User"
+      },
+      "error_validation": {
+        "email": "invalid-email",
+        "password": "short",
+        "full_name": ""
+      }
+    },
+    "response": {
+      "success_201": {
+        "message": "User registered successfully. Please check your email for verification.",
+        "user_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+      },
+      "error_400_validation": {
+        "detail": [
+          {
+            "loc": ["body", "email"],
+            "msg": "value is not a valid email address",
+            "type": "value_error.email"
+          },
+          {
+            "loc": ["body", "password"],
+            "msg": "ensure this value has at least 12 characters",
+            "type": "value_error.any_str.min_length",
+            "ctx": { "limit_value": 12 }
+          }
+        ]
+      },
+      "error_409_conflict": {
+        "detail": "User with this email already exists."
+      }
+    }
+  },
+  "login": {
+    "description": "User login endpoint examples.",
+    "request": {
+      "success": {
+        "username": "existing.user@example.com", 
+        "password": "correctP@ssw0rd"
+      },
+      "error_invalid_credentials": {
+        "username": "existing.user@example.com",
+        "password": "wrongPassword"
+      }
+    },
+    "response": {
+      "success_200": {
+        "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyLCJleHAiOjE1MTYyNDI2MjIsImF1ZCI6ImFwaS5leGFtcGxlLmNvbSIsImlzcyI6ImF1dGguZXhhbXBsZS5jb20iLCJ0aWQiOiJ0ZW5hbnQtYWJjIn0.some_signature_here",
+        "refresh_token": "def456...refresh_token_opaque_or_jwt...abc789",
+        "token_type": "bearer"
+      },
+      "error_400_validation": {
+        "detail": [
+           {
+            "loc": ["body", "username"],
+            "msg": "field required",
+            "type": "value_error.missing"
+          }
+        ]
+      },
+      "error_401_unauthorized": {
+        "detail": "Incorrect username or password."
+      }
+    }
+  },
+  "refresh": {
+    "description": "Token refresh endpoint examples.",
+    "request": {
+      "success": {
+        "refresh_token": "def456...valid_refresh_token...abc789"
+      }
+    },
+    "response": {
+      "success_200": {
+        "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjQyNzAwLCJleHAiOjE1MTYyNDYzMDAsImF1ZCI6ImFwaS5leGFtcGxlLmNvbSIsImlzcyI6ImF1dGuZXhhbXBsZS5jb20iLCJ0aWQiOiJ0ZW5hbnQtYWJjIn0.another_signature_here",
+        "token_type": "bearer"
+      },
+      "error_401_unauthorized": {
+        "detail": "Invalid or expired refresh token."
+      }
+    }
+  },
+  "get_user_profile": {
+    "description": "Get current user profile endpoint examples.",
+    "request": {
+      "headers": {
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." 
+      }
+    },
+    "response": {
+      "success_200": {
+        "user_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+        "email": "existing.user@example.com",
+        "full_name": "Existing User",
+        "tenant_id": "tenant-abc",
+        "roles": ["user", "editor"],
+        "permissions": ["read:product", "create:product", "edit:product"]
+      },
+      "error_401_unauthorized": {
+        "detail": "Not authenticated"
+      },
+      "error_403_forbidden": {
+          "detail": "Insufficient permissions to access profile (edge case)."
+      }
+    }
+  },
+  "logout": {
+    "description": "User logout endpoint examples (typically involves client-side token removal and possibly server-side refresh token invalidation).",
+     "request": {
+      "success": {
+        "refresh_token": "def456...valid_refresh_token_to_invalidate...abc789" 
+      },
+      "headers": {
+         "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." 
+      }
+    },
+    "response": {
+       "success_200": {
+        "message": "Logout successful."
+      },
+      "error_401_unauthorized": {
+         "detail": "Not authenticated"
+      }
+    }
+  }
+} 

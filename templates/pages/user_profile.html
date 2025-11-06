@@ -1,0 +1,500 @@
+{% extends "base.html" %}
+
+{% block title %}User Profile - Dawn of Anarchy Knowledge Base{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-header">
+        <div class="profile-cover-photo"></div>
+        <div class="profile-info">
+            <div class="profile-avatar">
+                {% if user.avatar_url %}
+                <img src="{{ user.avatar_url }}" alt="{{ user.username }}'s avatar">
+                {% else %}
+                <div class="avatar-placeholder">
+                    <span>{{ user.username[0] | upper }}</span>
+                </div>
+                {% endif %}
+            </div>
+            <div class="profile-name-info">
+                <h1>{{ user.username }}</h1>
+                <p class="user-role">{{ user.role | capitalize }}</p>
+                <p class="member-since">Member since {{ user.created_at | date }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-content">
+        <div class="profile-sidebar">
+            <nav class="profile-nav">
+                <a href="#personal-info" class="profile-nav-link active" data-target="personal-info">
+                    <i class="fas fa-user"></i> Personal Information
+                </a>
+                <a href="#bookmarks" class="profile-nav-link" data-target="bookmarks">
+                    <i class="fas fa-bookmark"></i> Saved Articles
+                </a>
+                <a href="#activity" class="profile-nav-link" data-target="activity">
+                    <i class="fas fa-history"></i> Recent Activity
+                </a>
+                <a href="#api-keys" class="profile-nav-link" data-target="api-keys">
+                    <i class="fas fa-key"></i> API Keys
+                </a>
+                <a href="#notifications" class="profile-nav-link" data-target="notifications">
+                    <i class="fas fa-bell"></i> Notification Settings
+                </a>
+                <a href="#account" class="profile-nav-link" data-target="account">
+                    <i class="fas fa-cog"></i> Account Settings
+                </a>
+            </nav>
+        </div>
+
+        <div class="profile-main">
+            <div id="personal-info" class="profile-section active fade-in-section">
+                <h2>Personal Information</h2>
+                
+                <form class="profile-form" id="personal-info-form">
+                    <div class="form-group">
+                        <label for="display-name">Display Name</label>
+                        <input type="text" id="display-name" name="display_name" value="{{ user.display_name }}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" value="{{ user.email }}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bio">Bio</label>
+                        <textarea id="bio" name="bio" rows="4">{{ user.bio }}</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="company">Company/Organization</label>
+                        <input type="text" id="company" name="company" value="{{ user.company }}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location" value="{{ user.location }}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="website">Website</label>
+                        <input type="url" id="website" name="website" value="{{ user.website }}">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="bookmarks" class="profile-section fade-in-section">
+                <h2>Saved Articles</h2>
+                
+                {% if user.bookmarks %}
+                <div class="bookmark-list">
+                    {% for bookmark in user.bookmarks %}
+                    <div class="bookmark-card">
+                        <div class="bookmark-info">
+                            <h3>
+                                <a href="{{ url_for('api_detail', content_id=bookmark.content_id) }}">
+                                    {{ bookmark.title }}
+                                </a>
+                            </h3>
+                            <p class="bookmark-date">Saved on {{ bookmark.created_at | date }}</p>
+                        </div>
+                        <div class="bookmark-actions">
+                            <button class="btn-icon remove-bookmark" data-id="{{ bookmark.id }}" title="Remove bookmark">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <i class="fas fa-bookmark"></i>
+                    </div>
+                    <h3>No saved articles yet</h3>
+                    <p>Bookmark articles to save them for later reading.</p>
+                    <a href="/" class="btn secondary">Browse Articles</a>
+                </div>
+                {% endif %}
+            </div>
+
+            <div id="activity" class="profile-section fade-in-section">
+                <h2>Recent Activity</h2>
+                
+                {% if user.activity %}
+                <div class="activity-timeline">
+                    {% for activity in user.activity %}
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            {% if activity.type == 'view' %}
+                            <i class="fas fa-eye"></i>
+                            {% elif activity.type == 'bookmark' %}
+                            <i class="fas fa-bookmark"></i>
+                            {% elif activity.type == 'search' %}
+                            <i class="fas fa-search"></i>
+                            {% elif activity.type == 'ai_request' %}
+                            <i class="fas fa-robot"></i>
+                            {% endif %}
+                        </div>
+                        <div class="activity-content">
+                            <p class="activity-text">{{ activity.description }}</p>
+                            <p class="activity-time">{{ activity.created_at | time_ago }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>No recent activity</h3>
+                    <p>Your activity will appear here as you use the knowledge base.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <div id="api-keys" class="profile-section fade-in-section">
+                <h2>API Keys</h2>
+                
+                <div class="api-keys-info">
+                    <p>API keys allow you to access the Dawn of Anarchy Knowledge Base programmatically.</p>
+                </div>
+                
+                {% if user.api_keys %}
+                <div class="api-keys-list">
+                    {% for key in user.api_keys %}
+                    <div class="api-key-card">
+                        <div class="api-key-info">
+                            <h3>{{ key.name }}</h3>
+                            <p class="api-key-created">Created on {{ key.created_at | date }}</p>
+                            <p class="api-key-value">
+                                <code>{{ key.prefix }}•••••••••••••••••••••</code>
+                            </p>
+                        </div>
+                        <div class="api-key-actions">
+                            <button class="btn-icon revoke-key" data-id="{{ key.id }}" title="Revoke key">
+                                <i class="fas fa-times-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h3>No API keys</h3>
+                    <p>You haven't created any API keys yet.</p>
+                </div>
+                {% endif %}
+                
+                <div class="api-key-actions">
+                    <button id="create-api-key" class="btn primary">
+                        <i class="fas fa-plus"></i> Create New API Key
+                    </button>
+                </div>
+            </div>
+
+            <div id="notifications" class="profile-section fade-in-section">
+                <h2>Notification Settings</h2>
+                
+                <form class="notification-form">
+                    <div class="notification-group">
+                        <h3>Email Notifications</h3>
+                        
+                        <div class="notification-option">
+                            <div class="notification-switch">
+                                <input type="checkbox" id="email-updates" name="email_updates" 
+                                       {% if user.notification_settings.email_updates %}checked{% endif %}>
+                                <label for="email-updates"></label>
+                            </div>
+                            <div class="notification-text">
+                                <label for="email-updates">Content Updates</label>
+                                <p>Receive emails when content relevant to your interests is updated.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-option">
+                            <div class="notification-switch">
+                                <input type="checkbox" id="email-newsletter" name="email_newsletter"
+                                       {% if user.notification_settings.email_newsletter %}checked{% endif %}>
+                                <label for="email-newsletter"></label>
+                            </div>
+                            <div class="notification-text">
+                                <label for="email-newsletter">Weekly Newsletter</label>
+                                <p>Receive a weekly digest of new content and updates.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="notification-group">
+                        <h3>System Notifications</h3>
+                        
+                        <div class="notification-option">
+                            <div class="notification-switch">
+                                <input type="checkbox" id="system-updates" name="system_updates"
+                                       {% if user.notification_settings.system_updates %}checked{% endif %}>
+                                <label for="system-updates"></label>
+                            </div>
+                            <div class="notification-text">
+                                <label for="system-updates">Content Updates</label>
+                                <p>Receive in-app notifications for content updates.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary">Save Preferences</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="account" class="profile-section fade-in-section">
+                <h2>Account Settings</h2>
+                
+                <div class="account-section">
+                    <h3>Change Password</h3>
+                    <form class="password-form">
+                        <div class="form-group">
+                            <label for="current-password">Current Password</label>
+                            <input type="password" id="current-password" name="current_password">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="new-password">New Password</label>
+                            <input type="password" id="new-password" name="new_password">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirm-password">Confirm New Password</label>
+                            <input type="password" id="confirm-password" name="confirm_password">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn primary">Change Password</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="account-section">
+                    <h3>Account Data</h3>
+                    <p>You can export your data or delete your account permanently.</p>
+                    
+                    <div class="account-actions">
+                        <button id="export-data" class="btn secondary">
+                            <i class="fas fa-download"></i> Export Account Data
+                        </button>
+                        <button id="delete-account" class="btn danger">
+                            <i class="fas fa-trash"></i> Delete Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Tab navigation
+        const navLinks = document.querySelectorAll('.profile-nav-link');
+        const sections = document.querySelectorAll('.profile-section');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('data-target');
+                
+                // Update active tab
+                navLinks.forEach(link => link.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show active section
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                    section.classList.remove('is-visible');
+                });
+                
+                const targetSection = document.getElementById(targetId);
+                targetSection.classList.add('active');
+                
+                // Trigger fade-in animation
+                setTimeout(() => {
+                    targetSection.classList.add('is-visible');
+                }, 50);
+                
+                // Update URL hash
+                history.pushState(null, null, `#${targetId}`);
+            });
+        });
+        
+        // Handle URL hash on page load
+        if (window.location.hash) {
+            const hash = window.location.hash.substring(1);
+            const targetLink = document.querySelector(`.profile-nav-link[data-target="${hash}"]`);
+            
+            if (targetLink) {
+                targetLink.click();
+            }
+        }
+        
+        // Form submissions
+        const personalInfoForm = document.getElementById('personal-info-form');
+        personalInfoForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            
+            // Submit via fetch
+            fetch('/api/user/profile', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showToast('Profile updated successfully', 'success');
+                } else {
+                    showToast('Error updating profile', 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showToast('Error updating profile', 'error');
+            });
+        });
+        
+        // Bookmark removal
+        const removeBookmarkButtons = document.querySelectorAll('.remove-bookmark');
+        removeBookmarkButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const bookmarkId = this.dataset.id;
+                
+                fetch(`/api/bookmarks/${bookmarkId}`, {
+                    method: 'DELETE'
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        this.closest('.bookmark-card').remove();
+                        showToast('Bookmark removed', 'success');
+                        
+                        // Check if no bookmarks left
+                        if (document.querySelectorAll('.bookmark-card').length === 0) {
+                            const emptyState = `
+                                <div class="empty-state">
+                                    <div class="empty-icon">
+                                        <i class="fas fa-bookmark"></i>
+                                    </div>
+                                    <h3>No saved articles yet</h3>
+                                    <p>Bookmark articles to save them for later reading.</p>
+                                    <a href="/" class="btn secondary">Browse Articles</a>
+                                </div>
+                            `;
+                            document.querySelector('#bookmarks').innerHTML = '<h2>Saved Articles</h2>' + emptyState;
+                        }
+                    } else {
+                        showToast('Error removing bookmark', 'error');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showToast('Error removing bookmark', 'error');
+                });
+            });
+        });
+        
+        // API Key creation
+        const createApiKeyButton = document.getElementById('create-api-key');
+        createApiKeyButton.addEventListener('click', function() {
+            const keyName = prompt('Enter a name for your API key:');
+            
+            if (keyName) {
+                fetch('/api/user/api-keys', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ name: keyName })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        showToast('API key created successfully', 'success');
+                        // Reload page to show new key
+                        window.location.reload();
+                    } else {
+                        showToast('Error creating API key', 'error');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showToast('Error creating API key', 'error');
+                });
+            }
+        });
+        
+        // Account deletion confirmation
+        const deleteAccountButton = document.getElementById('delete-account');
+        deleteAccountButton.addEventListener('click', function() {
+            if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+                const password = prompt('Please enter your password to confirm:');
+                
+                if (password) {
+                    fetch('/api/user/account', {
+                        method: 'DELETE',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ password: password })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            showToast('Account deleted successfully', 'success');
+                            // Redirect to home page after account deletion
+                            setTimeout(() => {
+                                window.location.href = '/';
+                            }, 2000);
+                        } else {
+                            showToast(data.message || 'Error deleting account', 'error');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        showToast('Error deleting account', 'error');
+                    });
+                }
+            }
+        });
+        
+        // Toast notification function
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type} show`;
+            toast.textContent = message;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('fade-out');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 500);
+            }, 3000);
+        }
+    });
+</script>
+{% endblock %} 

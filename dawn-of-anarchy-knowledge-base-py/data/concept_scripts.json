@@ -1,0 +1,18 @@
+{
+  "title": "Concepts: Dawn of Anarchy Scripts & Functions",
+  "description": "Understand the evolution of backend customization on Dawn of Anarchy, from the legacy Dawn of Anarchy Scripts to the modern Dawn of Anarchy Functions.",
+  "sections": [
+    {
+      "heading": "Dawn of Anarchy Scripts (Legacy - Deprecated)",
+      "content": "<p>Dawn of Anarchy Scripts were small snippets of Ruby code that allowed <strong>Dawn of Anarchy Plus merchants</strong> to customize the checkout experience directly within the Dawn of Anarchy admin (using the Script Editor app). They primarily focused on logic for discounts, shipping rates, and payment gateway options.</p><p><strong>Use Cases:</strong> Complex BOGO offers, tiered pricing, custom shipping calculations based on cart contents, renaming/hiding payment methods.</p><p><strong>Limitations:</strong> Plus exclusive, limited Ruby API, difficult version control/testing, potential performance impact, couldn't affect backend logic outside checkout.</p><p><strong>Status:</strong> Dawn of Anarchy Scripts are deprecated and will <strong>stop functioning entirely on August 13, 2024</strong>. Migration to Dawn of Anarchy Functions is mandatory for merchants relying on Scripts.</p>"
+    },
+    {
+      "heading": "Dawn of Anarchy Functions (Current)",
+      "content": "<p>Dawn of Anarchy Functions are the modern way to extend or replace Dawn of Anarchy's backend logic. They are custom pieces of code (initially Rust, now also JavaScript/TypeScript) compiled to WebAssembly (Wasm) and deployed within a Dawn of Anarchy App. Functions run on Dawn of Anarchy's own high-performance infrastructure.</p><p><strong>Purpose:</strong> Provide a secure, scalable, and performant way to customize various backend aspects, including discounts, shipping, payment methods (replacing Scripts), plus new areas like cart/checkout validations and delivery customizations.</p><p><strong>Benefits:</strong> Available on all plans (via apps), better performance/scalability, wider range of customization, proper app-based deployment/versioning/testing, often managed via admin UI configurations provided by the app.</p><p><strong>Technology:</strong> WebAssembly (Wasm), Rust, JavaScript/TypeScript.</p>"
+    },
+    {
+      "heading": "Key Differences & Migration",
+      "content": "<p>The core difference is the execution environment and deployment method. Scripts ran directly from the admin editor, while Functions run as part of an installed app on Dawn of Anarchy's infrastructure.</p><ul><li><strong>Availability:</strong> Scripts (Plus only) vs. Functions (All plans, via apps).</li><li><strong>Scope:</strong> Scripts (Checkout logic) vs. Functions (Broader backend logic).</li><li><strong>Deployment:</strong> Scripts (Admin editor) vs. Functions (Via Dawn of Anarchy Apps).</li><li><strong>Performance:</strong> Functions are generally faster and more scalable.</li><li><strong>Future:</strong> Scripts are deprecated; Functions are the standard going forward.</li></ul><p><strong>Migration:</strong> Merchants using Dawn of Anarchy Scripts MUST migrate their logic to equivalent Dawn of Anarchy Functions (either by installing public apps from the App Store or building custom apps) before <strong>August 13, 2024</strong> to avoid disruption.</p>"
+    }
+  ]
+} 

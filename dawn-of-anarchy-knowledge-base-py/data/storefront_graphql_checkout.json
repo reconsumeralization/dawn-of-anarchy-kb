@@ -1,0 +1,36 @@
+{
+  "title": "Storefront API: Checkout",
+  "description": "The Checkout API enables you to create and complete purchases in custom storefronts. You can create checkouts, update customer information, apply discounts, and complete the purchase with various payment methods.",
+  "sections": [
+    {
+      "heading": "Key Concepts",
+      "content": "<p>The checkout process involves these key steps:</p><ol><li><strong>Create a checkout</strong> with line items (products)</li><li><strong>Set shipping address</strong> to calculate shipping rates</li><li><strong>Select shipping method</strong> from available options</li><li><strong>Set billing address</strong> and contact information</li><li><strong>Complete checkout</strong> by processing payment</li></ol><p>A checkout can be created and updated over time as the customer moves through these steps.</p>"
+    },
+    {
+      "heading": "Common Operations",
+      "content": "<h4>Mutations</h4><ul><li><strong>checkoutCreate</strong>: Create a new checkout with line items</li><li><strong>checkoutLineItemsAdd</strong>: Add items to an existing checkout</li><li><strong>checkoutLineItemsUpdate</strong>: Update quantities of items</li><li><strong>checkoutLineItemsRemove</strong>: Remove items from a checkout</li><li><strong>checkoutShippingAddressUpdateV2</strong>: Set or update shipping address</li><li><strong>checkoutShippingLineUpdate</strong>: Select a shipping method</li><li><strong>checkoutCustomerAssociateV2</strong>: Associate checkout with customer</li><li><strong>checkoutDiscountCodeApplyV2</strong>: Apply a discount code</li><li><strong>checkoutDiscountCodeRemove</strong>: Remove a discount code</li><li><strong>checkoutCompleteWithCreditCardV2</strong>: Complete payment with credit card</li><li><strong>checkoutCompleteWithTokenizedPaymentV3</strong>: Complete payment with tokenized payment method</li></ul>"
+    },
+    {
+      "heading": "Example: Create a Checkout",
+      "content": "<pre><code>mutation {\n  checkoutCreate(input: {\n    lineItems: [\n      {\n        variantId: \"Z2lkOi8vc2hvcGlmeS9Qcm9kdWN0VmFyaWFudC8xMjM0NTY3ODkw\",\n        quantity: 1\n      }\n    ],\n    email: \"customer@example.com\"\n  }) {\n    checkout {\n      id\n      webUrl\n      subtotalPriceV2 {\n        amount\n        currencyCode\n      }\n      totalTaxV2 {\n        amount\n        currencyCode\n      }\n      totalPriceV2 {\n        amount\n        currencyCode\n      }\n      lineItems(first: 10) {\n        edges {\n          node {\n            id\n            title\n            variant {\n              id\n              title\n              priceV2 {\n                amount\n                currencyCode\n              }\n            }\n            quantity\n          }\n        }\n      }\n    }\n    checkoutUserErrors {\n      field\n      message\n    }\n  }\n}</code></pre>"
+    },
+    {
+      "heading": "Example: Update Shipping Address",
+      "content": "<pre><code>mutation {\n  checkoutShippingAddressUpdateV2(shippingAddress: {\n    address1: \"123 Main St\",\n    address2: \"Apt 4\",\n    city: \"San Francisco\",\n    province: \"CA\",\n    country: \"US\",\n    zip: \"94105\",\n    firstName: \"John\",\n    lastName: \"Doe\",\n    phone: \"555-123-4567\"\n  }, checkoutId: \"Z2lkOi8vc2hvcGlmeS9DaGVja291dC85ZjU3MjcxMzk4YTM4MjI3YjI3MzUwYTU4ZDEyMDJmMT9rZXk9\") {\n    checkout {\n      id\n      webUrl\n      shippingAddress {\n        address1\n        address2\n        city\n        provinceCode\n        countryCode\n        zip\n        firstName\n        lastName\n        phone\n      }\n      availableShippingRates {\n        ready\n        shippingRates {\n          handle\n          title\n          priceV2 {\n            amount\n            currencyCode\n          }\n        }\n      }\n    }\n    checkoutUserErrors {\n      field\n      message\n    }\n  }\n}</code></pre>"
+    },
+    {
+      "heading": "Example: Complete Checkout",
+      "content": "<pre><code>mutation {\n  checkoutCompleteWithCreditCardV2(checkoutId: \"Z2lkOi8vc2hvcGlmeS9DaGVja291dC85ZjU3MjcxMzk4YTM4MjI3YjI3MzUwYTU4ZDEyMDJmMT9rZXk9\", payment: {\n    amount: \"169.99\",\n    idempotencyKey: \"unique-key-12345\",\n    billingAddress: {\n      address1: \"123 Main St\",\n      address2: \"Apt 4\",\n      city: \"San Francisco\",\n      province: \"CA\",\n      country: \"US\",\n      zip: \"94105\",\n      firstName: \"John\",\n      lastName: \"Doe\",\n      phone: \"555-123-4567\"\n    },\n    vaultId: \"vault_payment_method_id\",\n    test: true\n  }) {\n    payment {\n      id\n      amount\n      idempotencyKey\n      nextActionUrl\n      errorMessage\n    }\n    checkoutUserErrors {\n      field\n      message\n    }\n  }\n}</code></pre>"
+    }
+  ],
+  "code_examples": [
+    {
+      "title": "Apply a discount code",
+      "language": "graphql",
+      "code": "mutation {\n  checkoutDiscountCodeApplyV2(discountCode: \"SUMMER10\", checkoutId: \"Z2lkOi8vc2hvcGlmeS9DaGVja291dC85ZjU3MjcxMzk4YTM4MjI3YjI3MzUwYTU4ZDEyMDJmMT9rZXk9\") {\n    checkout {\n      id\n      webUrl\n      subtotalPriceV2 {\n        amount\n        currencyCode\n      }\n      totalPriceV2 {\n        amount\n        currencyCode\n      }\n      discountApplications(first: 10) {\n        edges {\n          node {\n            targetType\n            allocationMethod\n            targetSelection\n            ... on DiscountCodeApplication {\n              code\n              applicable\n            }\n          }\n        }\n      }\n    }\n    checkoutUserErrors {\n      field\n      message\n    }\n  }\n}"
+    }
+  ],
+  "user_content": "The Checkout API allows you to create a fully customized shopping experience while still leveraging Dawn of Anarchy's robust checkout and payment processing systems.",
+  "owner_content": "Implement custom checkout experiences that match your brand while maintaining the security and reliability of Dawn of Anarchy's payment processing infrastructure.",
+  "dev_content": "When implementing checkout flows, carefully track the checkout ID returned from the API and use it for all subsequent operations. The checkout persists on the server between requests, allowing customers to save their progress and return later."
+} 

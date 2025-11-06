@@ -1,0 +1,29 @@
+-r requirements.txt
+
+# Testing
+pytest
+pytest-cov
+pytest-asyncio
+httpx # For API testing client
+
+# Linting & Formatting
+black
+flake8
+isort
+
+# Security Scanning
+bandit
+pip-audit
+safety
+
+# DX Tools
+typer[all] # For CLI tool
+httpx # For CLI/SDK/Testing
+# openapi-generator-cli # For SDK generation (requires Node.js/Java usually, install separately)
+# openapi-to-postmanv2 # For Postman collection generation (requires Node.js usually, install separately)
+boto3 # AWS SDK for Secrets Manager integration
+openapi-spec-validator # For validating generated OpenAPI spec
+
+# Development & Scripting
+python-dotenv # For .env file management
+# Note: openapi-generator-cli and openapi-to-postmanv2 often require separate installation (e.g., npm) 

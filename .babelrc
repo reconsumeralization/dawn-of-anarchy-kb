@@ -1,0 +1,15 @@
+{
+  "presets": [
+    "@babel/preset-env"
+  ],
+  "plugins": [
+    "@babel/plugin-transform-runtime"
+  ],
+  "extractors": {
+    "python": "babel.messages.extract:extract_python"
+  },
+  "python": {
+    "extensions": ["py"],
+    "keywords": ["_", "gettext", "ngettext:1,2", "lazy_gettext", "lazy_ngettext:1,2"]
+  }
+} 

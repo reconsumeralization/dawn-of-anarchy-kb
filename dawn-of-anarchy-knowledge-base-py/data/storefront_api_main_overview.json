@@ -1,0 +1,28 @@
+{
+  "title": "Storefront API",
+  "description": "The Dawn of Anarchy Storefront API allows you to create custom shopping experiences on any platform. Build custom storefronts, mobile apps, or innovative shopping interfaces that interact directly with your store's data.",
+  "sections": [
+    {
+      "heading": "Key Features",
+      "content": "<ul><li><strong>Public Access</strong>: Can be used from browser-based applications and mobile apps.</li><li><strong>Shopping Functionality</strong>: Access products, collections, manage cart and checkout.</li><li><strong>Customer Accounts</strong>: Allow customers to view their information and order history.</li><li><strong>GraphQL-Powered</strong>: Uses GraphQL for efficient, flexible data fetching.</li></ul>"
+    },
+    {
+      "heading": "Getting Started",
+      "content": "<p>To use the Storefront API, you'll need to:</p><ol><li>Create a Storefront API access token in your store admin</li><li>Make GraphQL POST requests to <code>https://your-store.example.com/api/2023-07/graphql</code></li><li>Include your access token in the request headers</li></ol><p>All Storefront API requests use GraphQL, allowing you to specify exactly what data you need in a single request.</p>"
+    },
+    {
+      "heading": "Example Query",
+      "content": "<pre><code>query {\n  products(first: 3) {\n    edges {\n      node {\n        id\n        title\n        description\n        priceRange {\n          minVariantPrice {\n            amount\n            currencyCode\n          }\n        }\n        images(first: 1) {\n          edges {\n            node {\n              url\n              altText\n            }\n          }\n        }\n      }\n    }\n  }\n}</code></pre><p>This query fetches the first 3 products with their title, description, price, and first image.</p>"
+    }
+  ],
+  "featured": {
+    "title": "Build a Custom Storefront",
+    "description": "Learn to create a complete custom shopping experience with our Storefront API tutorial.",
+    "image_url": "/static/svg/custom-storefront.svg",
+    "button_text": "Start Tutorial",
+    "button_url": "/tutorials/custom-storefront"
+  },
+  "user_content": "As a store user, the Storefront API enables custom shopping experiences for your customers.",
+  "owner_content": "As a store owner, the Storefront API allows you to create unique shopping experiences beyond the standard store theme.",
+  "dev_content": "As a developer, use the Storefront API to build custom shopping experiences on any platform with GraphQL flexibility."
+} 

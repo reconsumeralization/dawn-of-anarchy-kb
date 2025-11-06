@@ -1,0 +1,10 @@
+<div class="video-card bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden animate-fadeIn">
+  <video class="w-full h-48 object-cover" controls poster="{{ poster_url|default('') }}">
+    <source src="/data/media/videos/{{ video.filename }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <div class="p-4">
+    <h2 class="text-lg font-semibold mb-2">{{ video.title }}</h2>
+    <p class="text-gray-500 dark:text-gray-400 text-sm">{{ video.description }}</p>
+  </div>
+</div> 

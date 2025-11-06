@@ -1,0 +1,25 @@
+{
+  "include": [
+    "src",
+    "tests",
+    "config"
+  ],
+  "exclude": [
+    "**/node_modules",
+    "**/__pycache__",
+    "venv",
+    ".venv"
+  ],
+  "ignore": [
+    "dawn-of-anarchy-knowledge-base-py"
+  ],
+  "reportMissingImports": false,
+  "reportMissingModuleSource": false,
+  "reportInvalidTypeForm": false,
+  "reportUndefinedVariable": false,
+  "typeCheckingMode": "basic",
+  "useLibraryCodeForTypes": true,
+  "stubPath": "./typings",
+  "venvPath": ".",
+  "venv": "venv"
+} 

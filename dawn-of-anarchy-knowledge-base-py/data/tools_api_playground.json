@@ -1,0 +1,32 @@
+{
+  "title": "API Playground",
+  "description": "The API Playground is an interactive environment for testing Dawn of Anarchy API calls with your own store data. Experiment with queries, explore the schema, and generate code snippets for your applications.",
+  "sections": [
+    {
+      "heading": "Features",
+      "content": "<ul><li><strong>Interactive Query Builder</strong>: Construct and run API queries directly in your browser</li><li><strong>Real Store Data</strong>: Test with your actual store data using your API credentials</li><li><strong>Code Generation</strong>: Export working code snippets in multiple languages</li><li><strong>GraphQL Schema Explorer</strong>: Browse available fields, types, and operations</li><li><strong>Response Formatting</strong>: Nicely formatted JSON responses with syntax highlighting</li></ul>"
+    },
+    {
+      "heading": "Getting Started",
+      "content": "<ol><li><strong>Authentication</strong>: Enter your store URL and access token in the settings panel</li><li><strong>Select API Type</strong>: Choose between Admin GraphQL, Admin REST, or Storefront API</li><li><strong>Build Your Query</strong>: Use the query editor or schema explorer to construct your request</li><li><strong>Execute</strong>: Run your query and view the formatted response</li><li><strong>Export</strong>: Generate code in your preferred language to use in your application</li></ol>"
+    },
+    {
+      "heading": "Example: GraphQL Product Query",
+      "content": "<pre><code># GraphQL query to get product information\nquery {\n  products(first: 5) {\n    edges {\n      node {\n        id\n        title\n        description\n        variants(first: 3) {\n          edges {\n            node {\n              id\n              title\n              price\n            }\n          }\n        }\n      }\n    }\n  }\n}</code></pre>"
+    },
+    {
+      "heading": "Example: REST Product Request",
+      "content": "<pre><code>// REST request to get products\nGET /admin/api/2023-07/products.json?limit=5\n\n// Response\n{\n  \"products\": [\n    {\n      \"id\": 632910392,\n      \"title\": \"Example Product\",\n      \"variants\": [\n        {\n          \"id\": 808950810,\n          \"price\": \"19.99\"\n        }\n      ]\n    },\n    // Additional products...\n  ]\n}</code></pre>"
+    }
+  ],
+  "featured": {
+    "title": "Launch API Playground",
+    "description": "Start experimenting with API calls using your own store data right now.",
+    "image_url": "/static/svg/api-playground.svg",
+    "button_text": "Open API Playground",
+    "button_url": "/tools/api-playground/launch"
+  },
+  "user_content": "The API Playground helps developers build better integrations for your store by testing API calls directly.",
+  "owner_content": "Direct your developers to the API Playground to speed up development of custom features for your store.",
+  "dev_content": "Use the API Playground to quickly test queries, explore available fields, and generate starter code for your applications."
+} 

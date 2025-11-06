@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Model Playground - Dawn of Anarchy KB{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto mt-10 mb-16 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 p-8">
+    <h1 class="text-3xl font-extrabold mb-6 text-red-700 dark:text-red-400 tracking-tight drop-shadow animate-bounce-in">Dawn of Anarchy Model Playground</h1>
+    <p class="text-gray-700 dark:text-gray-300 mb-8 text-lg">
+        Experiment with AI models and see how they can help you build, analyze, and automate Dawn of Anarchy workflows. Enter a prompt below and interact with the model in real time.
+    </p>
+
+    <form id="model-form" class="mb-8">
+        <label for="model-prompt" class="block text-lg font-medium text-gray-800 dark:text-gray-200 mb-2">Your Prompt</label>
+        <textarea id="model-prompt" name="prompt" rows="4" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-md p-3 text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-red-500 mb-4" placeholder="Ask the AI model anything about Dawn of Anarchy, code, or automation..."></textarea>
+        <div class="flex items-center space-x-4">
+            <select id="model-select" name="model" class="bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-md p-2 text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-red-500">
+                <option value="gpt-4">GPT-4 (General)</option>
+                <option value="Dawn of Anarchy-expert">Dawn of Anarchy Expert Model</option>
+                <option value="code-gen">Code Generation Model</option>
+            </select>
+            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-6 rounded-md shadow-md transition-all transform hover:scale-105 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+                Run Model
+            </button>
+        </div>
+    </form>
+
+    <div id="model-response-container" class="bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg p-6 min-h-[120px] transition-all">
+        <div id="model-loading" class="hidden flex items-center space-x-2 text-red-600 dark:text-red-400">
+            <svg class="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+            </svg>
+            <span>Thinking...</span>
+        </div>
+        <div id="model-response" class="prose prose-sm max-w-none prose-invert dark:prose-invert text-gray-800 dark:text-gray-100"></div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('model-form');
+    const promptInput = document.getElementById('model-prompt');
+    const modelSelect = document.getElementById('model-select');
+    const responseContainer = document.getElementById('model-response');
+    const loadingIndicator = document.getElementById('model-loading');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const prompt = promptInput.value.trim();
+        const model = modelSelect.value;
+
+        if (!prompt) {
+            responseContainer.innerHTML = '<span class="text-red-500">Please enter a prompt.</span>';
+            return;
+        }
+
+        responseContainer.innerHTML = '';
+        loadingIndicator.classList.remove('hidden');
+
+        fetch('/model-playground/ask', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ prompt, model })
+        })
+        .then(res => res.json())
+        .then(data => {
+            loadingIndicator.classList.add('hidden');
+            if (data && data.response) {
+                responseContainer.innerHTML = data.response;
+                // Optional: highlight code blocks if Prism.js is loaded
+                if (typeof Prism !== 'undefined') {
+                    Prism.highlightAllUnder(responseContainer);
+                }
+            } else {
+                responseContainer.innerHTML = '<span class="text-red-500">No response from model.</span>';
+            }
+        })
+        .catch(err => {
+            loadingIndicator.classList.add('hidden');
+            responseContainer.innerHTML = '<span class="text-red-500">Error: ' + (err.message || 'Could not reach model API') + '</span>';
+        });
+    });
+});
+</script>

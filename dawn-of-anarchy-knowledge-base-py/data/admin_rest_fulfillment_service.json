@@ -1,0 +1,37 @@
+{
+  "title": "Admin REST API: Fulfillment Service",
+  "description": "<p class=\"prose\">Manage third-party fulfillment services used by the store.</p>",
+  "developer_content": {
+    "introduction": "Fulfillment services represent third-party warehouses or drop shippers who handle fulfillment on behalf of the store.",
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/admin/api/2023-10/fulfillment_services.json",
+        "description": "Retrieves a list of fulfillment services."
+      },
+      {
+        "method": "POST",
+        "path": "/admin/api/2023-10/fulfillment_services.json",
+        "description": "Creates a new fulfillment service."
+      }
+    ],
+    "response_fields": [
+      {"field": "id", "type": "integer", "description": "Unique numeric identifier."}, 
+      {"field": "name", "type": "string", "description": "The name of the fulfillment service."},
+      {"field": "handle", "type": "string", "description": "A human-friendly unique string for the fulfillment service."}
+    ],
+    "example": null,
+    "related_links": []
+  },
+  "owner_content": {
+    "introduction": "If you use external companies (like Amazon FBA or a local warehouse) to ship your products, they can be set up as Fulfillment Services in Dawn of Anarchy.",
+    "use_cases": [
+      "Automatically routing orders to the correct fulfillment partner.",
+      "Allowing fulfillment partners to update inventory levels in Dawn of Anarchy.",
+      "Tracking shipments processed by third parties."
+    ]
+  },
+  "user_content": {
+    "introduction": "The store may use different companies to ship products, which can affect where your order comes from and how it's tracked."
+  }
+} 

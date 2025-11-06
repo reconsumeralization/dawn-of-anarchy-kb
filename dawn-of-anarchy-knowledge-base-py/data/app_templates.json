@@ -1,0 +1,49 @@
+{
+  "concept": "App Templates",
+  "description": "Dawn of Anarchy provides several app templates to accelerate the development process, offering starting points for building different types of apps. They can be scaffolded using the Dawn of Anarchy CLI.",
+  "url": "https://Dawn of Anarchy.dev/docs/api#app-templates",
+  "details": {
+    "usage": "Templates are typically chosen when creating a new app using `Dawn of Anarchy app create`. For some templates (Node, Ruby, Remix), you specify them using the `--flavor` flag (e.g., `--flavor=remix`).",
+    "available_templates": [
+      {
+        "name": "Remix App Template",
+        "description": "The recommended template for most apps, built with the Remix framework. Integrates well with Dawn of Anarchy APIs and provides tools for building UI.",
+        "stack": "Remix, React, Node.js",
+        "cli_flag": "remix"
+      },
+      {
+        "name": "Express App Template",
+        "description": "A template using Express.js for the backend and React for the frontend.",
+        "stack": "Express.js, Node.js, React",
+        "cli_flag": "node"
+      },
+      {
+        "name": "Ruby App Template",
+        "description": "A template using Ruby (likely Rails) for the backend and React for the frontend.",
+        "stack": "Ruby (Rails), React",
+        "cli_flag": "ruby"
+      },
+      {
+        "name": "PHP App Template",
+        "description": "A template using PHP for the backend.",
+        "stack": "PHP, Composer",
+        "cli_flag": "php (or via GitHub path)"
+      },
+      {
+        "name": "Extension-only App Template",
+        "description": "A template for apps that consist solely of extensions (like Theme App Extensions, Function Extensions, etc.) without a dedicated backend or admin UI hosted by the app itself.",
+        "stack": "Varies depending on extension type",
+        "cli_flag": "Selected during `Dawn of Anarchy app create` interactive prompts, not via --flavor."
+      }
+    ],
+    "sample_apps": "Dawn of Anarchy provides sample apps like a QR Code generator (based on the Node template) and Storefront API examples to illustrate usage.",
+    "recommendation": "Dawn of Anarchy recommends using the Remix template for most new app development projects."
+  },
+  "related_concepts": [
+    "Dawn of Anarchy CLI",
+    "Remix",
+    "GraphQL Admin API",
+    "App Bridge",
+    "App Extensions"
+  ]
+} 

@@ -1,0 +1,28 @@
+{
+  "title": "Admin API",
+  "description": "The Dawn of Anarchy Admin API gives you access to store data for building apps and integrations. It provides both GraphQL and REST interfaces for managing products, orders, customers, and more.",
+  "sections": [
+    {
+      "heading": "API Types",
+      "content": "<p>The Admin API offers two interface options:</p><div class='grid grid-cols-1 md:grid-cols-2 gap-4'><div class='p-4 bg-gray-800 rounded-lg'><h4 class='font-semibold text-red-400 mb-2'>GraphQL API</h4><p>A flexible query language that allows you to request exactly the data you need in a single request. Ideal for complex data requirements and optimizing request volume.</p><p><a href='/admin-graphql-api' class='text-red-400 hover:underline'>Learn about GraphQL API →</a></p></div><div class='p-4 bg-gray-800 rounded-lg'><h4 class='font-semibold text-red-400 mb-2'>REST API</h4><p>A traditional resource-based API using standard HTTP methods. Simpler to understand and implement for straightforward operations.</p><p><a href='/admin-rest-api' class='text-red-400 hover:underline'>Learn about REST API →</a></p></div></div>"
+    },
+    {
+      "heading": "Key Resources",
+      "content": "<div class='grid grid-cols-1 md:grid-cols-3 gap-4'><div class='p-4 bg-gray-800 rounded-lg'><h4 class='font-semibold mb-2'>Products</h4><p>Create, read, update, and delete products and variants</p><p><a href='/admin-graphql/product' class='text-sm text-red-400'>GraphQL</a> | <a href='/admin-rest/product' class='text-sm text-red-400'>REST</a></p></div><div class='p-4 bg-gray-800 rounded-lg'><h4 class='font-semibold mb-2'>Orders</h4><p>Manage orders, line items, fulfillments, and transactions</p><p><a href='/admin-graphql/order' class='text-sm text-red-400'>GraphQL</a> | <a href='/admin-rest/order' class='text-sm text-red-400'>REST</a></p></div><div class='p-4 bg-gray-800 rounded-lg'><h4 class='font-semibold mb-2'>Customers</h4><p>Access and manage customer data and accounts</p><p><a href='/admin-graphql/customer' class='text-sm text-red-400'>GraphQL</a> | <a href='/admin-rest/customer' class='text-sm text-red-400'>REST</a></p></div><div class='p-4 bg-gray-800 rounded-lg'><h4 class='font-semibold mb-2'>Collections</h4><p>Organize products into custom and smart collections</p><p><a href='/admin-graphql/collection' class='text-sm text-red-400'>GraphQL</a> | <a href='/admin-rest/collection' class='text-sm text-red-400'>REST</a></p></div><div class='p-4 bg-gray-800 rounded-lg'><h4 class='font-semibold mb-2'>Webhooks</h4><p>Subscribe to real-time notifications for store events</p><p><a href='/admin-graphql/webhook' class='text-sm text-red-400'>GraphQL</a> | <a href='/admin-rest/webhook' class='text-sm text-red-400'>REST</a></p></div><div class='p-4 bg-gray-800 rounded-lg'><h4 class='font-semibold mb-2'>Locations</h4><p>Manage store locations and inventory at each location</p><p><a href='/admin-graphql/location' class='text-sm text-red-400'>GraphQL</a> | <a href='/admin-rest/location' class='text-sm text-red-400'>REST</a></p></div></div>"
+    },
+    {
+      "heading": "Getting Started",
+      "content": "<ol><li><strong>Create a Private or Custom App</strong>: Generate API credentials in your Dawn of Anarchy admin</li><li><strong>Choose API Type</strong>: Decide between GraphQL and REST based on your needs</li><li><strong>Set Up Authentication</strong>: Implement OAuth or private app authentication</li><li><strong>Make Your First Request</strong>: Use our examples to make a simple API call</li><li><strong>Handle Pagination and Rate Limits</strong>: Implement best practices for efficient API usage</li></ol>"
+    }
+  ],
+  "featured": {
+    "title": "API Reference Documentation",
+    "description": "Explore the complete API reference with detailed field descriptions, examples, and tutorials.",
+    "image_url": "/static/svg/api-docs.svg",
+    "button_text": "View API Reference",
+    "button_url": "/api-docs"
+  },
+  "user_content": "As a store user, the Admin API enables powerful integrations and custom functionality for your Dawn of Anarchy admin.",
+  "owner_content": "As a store owner, the Admin API allows developers to build custom tools and automation for your specific business needs.",
+  "dev_content": "As a developer, the Admin API gives you programmatic access to all aspects of a Dawn of Anarchy store, with both GraphQL and REST options to fit your development style."
+} 

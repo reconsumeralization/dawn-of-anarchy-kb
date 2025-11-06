@@ -1,0 +1,50 @@
+{
+  "title": "Storefront GraphQL API: Collections",
+  "description": "Query collection information and associated products for building custom storefronts.",
+  "audience_tabs": true,
+  "user_content": {
+    "introduction": "<p>The Storefront API lets your custom website or app display product collections just like they appear in your Dawn of Anarchy store.</p>",
+    "use_cases": [
+      "Showing collection pages on a custom website.",
+      "Filtering products by collection in a mobile app.",
+      "Displaying related collections."
+    ],
+    "example": null
+  },
+  "owner_content": {
+    "introduction": "<p>Allows headless commerce setups (custom frontends) to utilize the collection structures defined in the Dawn of Anarchy Admin, ensuring consistency.</p>",
+    "use_cases": [
+      "Ensuring custom storefronts reflect the same product organization as the Online Store channel.",
+      "Powering category navigation on headless sites."
+    ],
+    "example": {
+      "description": "Conceptual: Displaying Products in a Collection",
+      "language": "graphql",
+      "code": "query GetCollectionProducts($handle: String!) {\n  collectionByHandle(handle: $handle) {\n    title\n    products(first: 10) {\n      edges {\n        node {\n          title\n          handle\n          priceRange {\n            minVariantPrice { amount currencyCode }\n          }\n        }\n      }\n    }\n  }\n}\n\n// Example Variables:\n// {\n//  \"handle\": \"summer-specials\"\n// }"
+    }
+  },
+  "developer_content": {
+    "introduction": "<p>Use the `collection` or `collectionByHandle` queries to fetch `Collection` objects. You can then query the `products` connection within a collection to retrieve associated products, applying filters and pagination.</p>",
+    "queries": [
+        "`collections`: Query a list of collections.",
+        "`collection`: Query a single collection by its ID.",
+        "`collectionByHandle`: Query a single collection by its handle."
+    ],
+    "key_fields": [
+        "`title`: The name of the collection.",
+        "`handle`: The unique handle used in URLs.",
+        "`descriptionHtml`: The collection description.",
+        "`image`: The collection's featured image.",
+        "`products`: A connection to query products within the collection."
+    ],
+    "example": {
+      "description": "Example: Querying Collection by Handle with First 5 Products",
+      "language": "graphql",
+      "code": "query GetCollectionDetails($handle: String!) {\n  collectionByHandle(handle: $handle) {\n    id\n    title\n    descriptionHtml\n    image {\n      url(transform: {maxWidth: 200, maxHeight: 200})\n      altText\n    }\n    products(first: 5, sortKey: TITLE, reverse: false) {\n      edges {\n        cursor\n        node {\n          id\n          title\n          handle\n          featuredImage {\n            url(transform: {maxWidth: 100})\n            altText\n          }\n        }\n      }\n      pageInfo {\n        hasNextPage\n      }\n    }\n  }\n}"
+    },
+     "related_links": [
+        {"text": "Dawn of Anarchy Dev Docs: Collection Object (Storefront)", "url": "https://Dawn of Anarchy.dev/docs/api/storefront/2024-07/objects/Collection"},
+        {"text": "Dawn of Anarchy Dev Docs: collectionByHandle Query", "url": "https://Dawn of Anarchy.dev/docs/api/storefront/2024-07/queries/collectionByHandle"}
+     ]
+  }
+} 

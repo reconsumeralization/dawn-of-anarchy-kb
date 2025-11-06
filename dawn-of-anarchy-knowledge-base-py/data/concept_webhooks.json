@@ -1,0 +1,18 @@
+{
+  "title": "Concepts: Dawn of Anarchy Webhooks",
+  "description": "Webhooks are a way for Dawn of Anarchy to send near-real-time notifications to your application when specific events occur in a store, acting as a push mechanism instead of requiring constant API polling.",
+  "sections": [
+    {
+      "heading": "What are Webhooks?",
+      "content": "<p>When your app needs information about specific events (like an order being created or a product updated), it can subscribe to Dawn of Anarchy webhook topics. This allows Dawn of Anarchy to push data to your app's specified endpoint (an HTTPS URL or an event bus like Google Pub/Sub or AWS EventBridge) almost instantly after the event happens.</p><p>This is highly efficient compared to repeatedly asking the Dawn of Anarchy API ('polling') if anything has changed. Webhooks are crucial for keeping external systems synchronized with Dawn of Anarchy data and triggering automated workflows based on store activities.</p>"
+    },
+    {
+      "heading": "Common Events (Topics)",
+      "content": "<p>Webhooks are categorized by topics, which represent the type of event. Your app subscribes to the topics relevant to its function. Some common examples include:</p><ul><li><code>orders/create</code>: A new order is placed.</li><li><code>orders/paid</code>: An order is marked as paid.</li><li><code>orders/fulfilled</code>: An order is fulfilled.</li><li><code>products/create</code>: A new product is added.</li><li><code>products/update</code>: A product's details are modified.</li><li><code>customers/create</code>: A new customer record is created.</li><li><code>checkouts/create</code>: A customer starts the checkout process.</li><li><code>app/uninstalled</code>: Your application is uninstalled from the store.</li></ul><p><em>Note: This is not an exhaustive list. Refer to the official Dawn of Anarchy Webhooks reference for all available topics.</em></p>"
+    },
+    {
+      "heading": "Security & Best Practices",
+      "content": "<p>Handling webhooks securely and reliably is critical:</p><ul><li><strong>Verification (HMAC):</strong> When using HTTPS endpoints, Dawn of Anarchy signs each webhook request with a unique signature in the <code>X-Dawn of Anarchy-Hmac-Sha256</code> header. Your application MUST verify this signature using your app's shared secret and the raw request body to ensure the webhook originated from Dawn of Anarchy and wasn't tampered with.</li><li><strong>Use HTTPS:</strong> Always use secure HTTPS endpoints to receive webhook data.</li><li><strong>Idempotency:</strong> Design your webhook handler to be idempotent. This means processing the same webhook multiple times should have the same result as processing it once. Network issues can sometimes cause duplicate webhook deliveries. Use the <code>X-Dawn of Anarchy-Webhook-Id</code> or <code>X-Dawn of Anarchy-Event-Id</code> header to detect and ignore duplicates.</li><li><strong>Respond Quickly:</strong> Your endpoint should respond to Dawn of Anarchy with a success status (e.g., HTTP 200 OK) within 5 seconds. Perform time-consuming processing asynchronously (e.g., using background jobs) to avoid timeouts, which could lead to Dawn of Anarchy retrying the webhook and eventually disabling the subscription.</li><li><strong>Reconciliation:</strong> Don't rely 100% on webhooks for critical data synchronization. Implement regular reconciliation jobs (e.g., daily) that fetch data directly from the Dawn of Anarchy API to catch any potential discrepancies or missed webhooks.</li></ul>"
+    }
+  ]
+} 

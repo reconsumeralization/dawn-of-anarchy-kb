@@ -1,0 +1,339 @@
+{% extends "base.html" %}
+
+{% block title %}API Documentation - Knowledge Base{% endblock %}
+
+{% block content %}
+<div class="flex flex-1 justify-center px-4 sm:px-6 lg:px-8 py-8">
+    <main class="flex-1 max-w-4xl bg-gray-800 p-6 sm:p-8 rounded-lg shadow-lg border border-gray-700 relative text-gray-200">
+        <h1 class="text-3xl font-extrabold mb-4 text-red-400 tracking-tight animate-bounce-in">API Documentation</h1>
+        
+        <p class="mb-6 text-gray-300">This page provides comprehensive documentation for the Knowledge Base API. Use these endpoints to programmatically access and manage your knowledge base content.</p>
+        
+        <!-- Authentication Section -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold mb-3 text-red-300 border-b border-gray-700 pb-2">Authentication</h2>
+            <p class="mb-4 text-gray-300">All write operations (POST, PUT, DELETE) require authentication via an API key. Include this key in your requests using the <code class="bg-gray-700 px-2 py-1 rounded text-red-300">X-API-Key</code> header.</p>
+            
+            <div class="bg-gray-700 p-4 rounded-lg border border-gray-600 mb-4">
+                <h3 class="text-lg font-semibold text-gray-200 mb-2">Example Authentication</h3>
+                <pre class="bg-gray-800 text-gray-200 p-3 rounded-md overflow-x-auto text-sm font-mono">
+curl -H "X-API-Key: your-api-key-here" https://your-domain.com/api/v1/topics
+</pre>
+            </div>
+        </section>
+        
+        <!-- Endpoints Section -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold mb-3 text-red-300 border-b border-gray-700 pb-2">Available Endpoints</h2>
+            
+            <!-- Get All Endpoints -->
+            <div class="mb-6 bg-gray-700 p-4 rounded-lg border border-gray-600">
+                <div class="flex items-center mb-2">
+                    <span class="px-2 py-1 bg-green-800 text-green-200 rounded-md text-xs font-bold mr-2">GET</span>
+                    <h3 class="text-lg font-semibold text-gray-200">/api/v1/endpoints</h3>
+                </div>
+                <p class="text-gray-300 mb-3">Returns a list of all available API endpoints.</p>
+                
+                <h4 class="text-md font-semibold text-gray-300 mb-2">Response Example</h4>
+                <pre class="bg-gray-800 text-gray-200 p-3 rounded-md overflow-x-auto text-sm font-mono">
+{
+  "endpoints": "/api/v1/endpoints",
+  "topics": "/api/v1/topics",
+  "topic": "/api/v1/topics/&lt;topic_key&gt;",
+  "search": "/api/v1/search?q=&lt;query&gt;"
+}
+</pre>
+            </div>
+            
+            <!-- Get All Topics -->
+            <div class="mb-6 bg-gray-700 p-4 rounded-lg border border-gray-600">
+                <div class="flex items-center mb-2">
+                    <span class="px-2 py-1 bg-green-800 text-green-200 rounded-md text-xs font-bold mr-2">GET</span>
+                    <h3 class="text-lg font-semibold text-gray-200">/api/v1/topics</h3>
+                </div>
+                <p class="text-gray-300 mb-3">Returns a list of all topics in the knowledge base.</p>
+                
+                <h4 class="text-md font-semibold text-gray-300 mb-2">Response Example</h4>
+                <pre class="bg-gray-800 text-gray-200 p-3 rounded-md overflow-x-auto text-sm font-mono">
+{
+  "topics": [
+    {
+      "key": "Product API",
+      "title": "Product API",
+      "type": "api_reference",
+      "url": "/api/v1/topics/Product API"
+    },
+    {
+      "key": "Authentication",
+      "title": "Authentication",
+      "type": "concept",
+      "url": "/api/v1/topics/Authentication"
+    }
+  ],
+  "count": 2
+}
+</pre>
+            </div>
+            
+            <!-- Get Single Topic -->
+            <div class="mb-6 bg-gray-700 p-4 rounded-lg border border-gray-600">
+                <div class="flex items-center mb-2">
+                    <span class="px-2 py-1 bg-green-800 text-green-200 rounded-md text-xs font-bold mr-2">GET</span>
+                    <h3 class="text-lg font-semibold text-gray-200">/api/v1/topics/&lt;topic_key&gt;</h3>
+                </div>
+                <p class="text-gray-300 mb-3">Returns details for a specific topic.</p>
+                
+                <h4 class="text-md font-semibold text-gray-300 mb-2">Parameters</h4>
+                <ul class="list-disc list-inside mb-3 text-gray-300">
+                    <li><strong>topic_key</strong>: The key or title of the topic to retrieve</li>
+                </ul>
+                
+                <h4 class="text-md font-semibold text-gray-300 mb-2">Response Example</h4>
+                <pre class="bg-gray-800 text-gray-200 p-3 rounded-md overflow-x-auto text-sm font-mono">
+{
+  "title": "Product API",
+  "description": "Create, read, update, and delete products in your catalog.",
+  "developer_content": {
+    "introduction": "The Product API allows you to manage your product catalog...",
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/v1/products",
+        "description": "List all products"
+      }
+    ]
+  }
+}
+</pre>
+            </div>
+            
+            <!-- Search -->
+            <div class="mb-6 bg-gray-700 p-4 rounded-lg border border-gray-600">
+                <div class="flex items-center mb-2">
+                    <span class="px-2 py-1 bg-green-800 text-green-200 rounded-md text-xs font-bold mr-2">GET</span>
+                    <h3 class="text-lg font-semibold text-gray-200">/api/v1/search?q=&lt;query&gt;</h3>
+                </div>
+                <p class="text-gray-300 mb-3">Search the knowledge base for specific content.</p>
+                
+                <h4 class="text-md font-semibold text-gray-300 mb-2">Parameters</h4>
+                <ul class="list-disc list-inside mb-3 text-gray-300">
+                    <li><strong>q</strong>: The search query</li>
+                </ul>
+                
+                <h4 class="text-md font-semibold text-gray-300 mb-2">Response Example</h4>
+                <pre class="bg-gray-800 text-gray-200 p-3 rounded-md overflow-x-auto text-sm font-mono">
+{
+  "query": "product creation",
+  "results": [
+    {
+      "content": "**Found in: Product API**\n\n### Creating Products\nTo create a product, send a POST request to the /api/v1/products endpoint...",
+      "query": "product creation"
+    }
+  ],
+  "count": 1
+}
+</pre>
+            </div>
+            
+            <!-- Add/Update Topic -->
+            <div class="mb-6 bg-gray-700 p-4 rounded-lg border border-gray-600">
+                <div class="flex items-center mb-2">
+                    <span class="px-2 py-1 bg-blue-800 text-blue-200 rounded-md text-xs font-bold mr-2">POST</span>
+                    <h3 class="text-lg font-semibold text-gray-200">/api/v1/topics</h3>
+                </div>
+                <p class="text-gray-300 mb-3">Add or update a topic in the knowledge base. Requires authentication.</p>
+                
+                <h4 class="text-md font-semibold text-gray-300 mb-2">Request Body</h4>
+                <pre class="bg-gray-800 text-gray-200 p-3 rounded-md overflow-x-auto text-sm font-mono">
+{
+  "title": "Order API",
+  "description": "Manage orders in your system",
+  "sections": [
+    {
+      "heading": "Overview",
+      "content": "The Order API provides endpoints for creating and managing orders..."
+    }
+  ],
+  "developer_content": {
+    "introduction": "Technical details about the Order API...",
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/v1/orders",
+        "description": "List all orders"
+      }
+    ]
+  }
+}
+</pre>
+                
+                <h4 class="text-md font-semibold text-gray-300 mb-2">Response Example</h4>
+                <pre class="bg-gray-800 text-gray-200 p-3 rounded-md overflow-x-auto text-sm font-mono">
+{
+  "message": "Topic added/updated successfully",
+  "topic_key": "Order API",
+  "filename": "order_api.json"
+}
+</pre>
+            </div>
+            
+            <!-- Delete Topic -->
+            <div class="mb-6 bg-gray-700 p-4 rounded-lg border border-gray-600">
+                <div class="flex items-center mb-2">
+                    <span class="px-2 py-1 bg-red-800 text-red-200 rounded-md text-xs font-bold mr-2">DELETE</span>
+                    <h3 class="text-lg font-semibold text-gray-200">/api/v1/topics/&lt;topic_key&gt;</h3>
+                </div>
+                <p class="text-gray-300 mb-3">Delete a topic from the knowledge base. Requires authentication.</p>
+                
+                <h4 class="text-md font-semibold text-gray-300 mb-2">Parameters</h4>
+                <ul class="list-disc list-inside mb-3 text-gray-300">
+                    <li><strong>topic_key</strong>: The key or title of the topic to delete</li>
+                </ul>
+                
+                <h4 class="text-md font-semibold text-gray-300 mb-2">Response Example</h4>
+                <pre class="bg-gray-800 text-gray-200 p-3 rounded-md overflow-x-auto text-sm font-mono">
+{
+  "message": "Topic 'Order API' deleted successfully"
+}
+</pre>
+            </div>
+        </section>
+        
+        <!-- Error Handling Section -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold mb-3 text-red-300 border-b border-gray-700 pb-2">Error Handling</h2>
+            <p class="mb-4 text-gray-300">The API returns standard HTTP status codes and JSON error responses.</p>
+            
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-600 border border-gray-600 rounded-md shadow-sm">
+                    <thead class="bg-gray-700">
+                        <tr>
+                            <th scope="col" class="px-4 py-2 text-left text-xs font-medium text-red-300 uppercase tracking-wider">Status Code</th>
+                            <th scope="col" class="px-4 py-2 text-left text-xs font-medium text-red-300 uppercase tracking-wider">Description</th>
+                            <th scope="col" class="px-4 py-2 text-left text-xs font-medium text-red-300 uppercase tracking-wider">Example</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-gray-800 divide-y divide-gray-700">
+                        <tr class="hover:bg-gray-700">
+                            <td class="px-4 py-2 whitespace-nowrap text-sm font-mono text-gray-300">200</td>
+                            <td class="px-4 py-2 text-sm text-gray-400">Request succeeded</td>
+                            <td class="px-4 py-2 text-sm font-mono text-gray-400">{"message": "Success"}</td>
+                        </tr>
+                        <tr class="hover:bg-gray-700">
+                            <td class="px-4 py-2 whitespace-nowrap text-sm font-mono text-gray-300">400</td>
+                            <td class="px-4 py-2 text-sm text-gray-400">Bad request</td>
+                            <td class="px-4 py-2 text-sm font-mono text-gray-400">{"error": "Missing required fields"}</td>
+                        </tr>
+                        <tr class="hover:bg-gray-700">
+                            <td class="px-4 py-2 whitespace-nowrap text-sm font-mono text-gray-300">401</td>
+                            <td class="px-4 py-2 text-sm text-gray-400">Unauthorized</td>
+                            <td class="px-4 py-2 text-sm font-mono text-gray-400">{"error": "Invalid API key"}</td>
+                        </tr>
+                        <tr class="hover:bg-gray-700">
+                            <td class="px-4 py-2 whitespace-nowrap text-sm font-mono text-gray-300">404</td>
+                            <td class="px-4 py-2 text-sm text-gray-400">Not found</td>
+                            <td class="px-4 py-2 text-sm font-mono text-gray-400">{"error": "Topic not found"}</td>
+                        </tr>
+                        <tr class="hover:bg-gray-700">
+                            <td class="px-4 py-2 whitespace-nowrap text-sm font-mono text-gray-300">500</td>
+                            <td class="px-4 py-2 text-sm text-gray-400">Server error</td>
+                            <td class="px-4 py-2 text-sm font-mono text-gray-400">{"error": "Server error details"}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Client Libraries Section -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold mb-3 text-red-300 border-b border-gray-700 pb-2">Client Examples</h2>
+            
+            <!-- Python Example -->
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold text-gray-200 mb-2">Python</h3>
+                <pre class="bg-gray-800 text-gray-200 p-3 rounded-md overflow-x-auto text-sm font-mono">
+import requests
+
+API_URL = "https://your-domain.com/api/v1"
+API_KEY = "your-api-key-here"
+
+# Get all topics
+response = requests.get(f"{API_URL}/topics")
+topics = response.json()
+print(f"Found {topics['count']} topics")
+
+# Search the knowledge base
+query = "authentication"
+response = requests.get(f"{API_URL}/search", params={"q": query})
+results = response.json()
+print(f"Found {results['count']} results for '{query}'")
+
+# Add a new topic (requires authentication)
+new_topic = {
+    "title": "New API Endpoint",
+    "description": "Documentation for a new API endpoint",
+    "sections": [
+        {
+            "heading": "Overview",
+            "content": "This API endpoint allows you to..."
+        }
+    ]
+}
+headers = {"X-API-Key": API_KEY}
+response = requests.post(f"{API_URL}/topics", json=new_topic, headers=headers)
+print(response.json()["message"])
+</pre>
+            </div>
+            
+            <!-- JavaScript Example -->
+            <div class="mb-6">
+                <h3 class="text-xl font-semibold text-gray-200 mb-2">JavaScript</h3>
+                <pre class="bg-gray-800 text-gray-200 p-3 rounded-md overflow-x-auto text-sm font-mono">
+const API_URL = 'https://your-domain.com/api/v1';
+const API_KEY = 'your-api-key-here';
+
+// Get all topics
+fetch(`${API_URL}/topics`)
+  .then(response => response.json())
+  .then(data => {
+    console.log(`Found ${data.count} topics`);
+  });
+
+// Search the knowledge base
+const query = 'authentication';
+fetch(`${API_URL}/search?q=${encodeURIComponent(query)}`)
+  .then(response => response.json())
+  .then(data => {
+    console.log(`Found ${data.count} results for '${query}'`);
+  });
+
+// Add a new topic (requires authentication)
+const newTopic = {
+  title: 'New API Endpoint',
+  description: 'Documentation for a new API endpoint',
+  sections: [
+    {
+      heading: 'Overview',
+      content: 'This API endpoint allows you to...'
+    }
+  ]
+};
+
+fetch(`${API_URL}/topics`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'X-API-Key': API_KEY
+  },
+  body: JSON.stringify(newTopic)
+})
+  .then(response => response.json())
+  .then(data => {
+    console.log(data.message);
+  });
+</pre>
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %} 

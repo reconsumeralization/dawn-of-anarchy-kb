@@ -1,0 +1,23 @@
+{
+  "title": "Factions Overview",
+  "description": "An introduction to the major factions vying for control and influence in the harsh world of Dawn of Anarchy.",
+  "tags": ["factions", "lore", "groups", "reputation"],
+  "sections": [
+    {
+      "heading": "Introduction to Factions",
+      "content": "<p>Factions represent the organized groups and power structures that have emerged from the ashes. Aligning with a faction can provide significant benefits, including access to unique resources, safe zones, quests, and traders. However, joining one faction may make you an enemy of others.</p><p>Choosing your allies carefully is crucial for survival and advancement.</p>"
+    },
+    {
+      "heading": "Major Factions",
+      "content": "<ul><li><strong>The Reclaimers:</strong> Focused on rebuilding society and reclaiming pre-collapse technology. Often seen as idealistic but sometimes naive.</li><li><strong>The Iron Collective:</strong> A militaristic group prioritizing order and strength above all else. They control key industrial zones.</li><li><strong>Children of the Bloom:</strong> A nature-worshipping faction adapting to the changed environment. Masters of survival and guerilla tactics.</li><li><strong>The Syndicate:</strong> A shadowy network of traders, smugglers, and information brokers operating in the grey areas of the new world.</li><li><strong>Scavenger Clans:</strong> Loosely affiliated groups focused purely on survival and scavenging, often territorial and distrustful of outsiders.</li></ul><p>More details on each faction's specific beliefs, territories, and benefits can be found on their individual pages (coming soon).</p>"
+    },
+    {
+      "heading": "Joining a Faction",
+      "content": "<p>Most factions require prospective members to prove their loyalty and worth through a series of tasks or trials. Initial interactions often involve building trust through quests or contributing resources. Speak to faction representatives in their controlled settlements or outposts to learn more about their recruitment process.</p>"
+    },
+    {
+      "heading": "Faction Reputation",
+      "content": "<p>Your actions directly impact your standing with each faction. Completing quests for a faction increases your reputation with them, unlocking new opportunities and rewards. Conversely, actions that harm a faction or aid their enemies will decrease your reputation, potentially leading to hostility.</p><p>Reputation is a critical mechanic, influencing trade prices, dialogue options, and faction-specific perks.</p>"
+    }
+  ]
+} 

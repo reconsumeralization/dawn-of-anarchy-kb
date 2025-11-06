@@ -1,0 +1,47 @@
+{
+  "title": "Admin REST API: Fulfillments",
+  "description": "Manage the fulfillment process for order line items.",
+  "audience_tabs": true,
+  "user_content": {
+    "introduction": "<p>Fulfillment is the process of preparing and shipping an order to the customer. This involves tracking which items have been sent and with which shipping carrier.</p>",
+    "use_cases": [
+      "Seeing if an order has shipped.",
+      "Finding the tracking number for a package."
+    ]
+  },
+  "owner_content": {
+    "introduction": "<p>Use the API to automate fulfillment workflows, especially when using third-party logistics (3PL) providers or custom shipping solutions. Mark items as fulfilled and provide tracking information.</p>",
+    "use_cases": [
+      "Creating fulfillments automatically when a 3PL ships an order.",
+      "Updating tracking numbers received from a shipping carrier.",
+      "Partially fulfilling orders (shipping items separately).",
+      "Canceling fulfillments."
+    ]
+  },
+  "developer_content": {
+    "introduction": "<p>Fulfillments are typically created for a specific `order_id`. You can fulfill entire orders or specific `line_items`. The API allows creating, updating (e.g., adding tracking info), and canceling fulfillments.</p>",
+    "endpoint": "`GET /admin/api/2024-07/orders/{order_id}/fulfillments.json` (List/Create)\n`GET /admin/api/2024-07/orders/{order_id}/fulfillments/{fulfillment_id}.json` (Retrieve)\n`POST /admin/api/2024-07/fulfillments/{fulfillment_id}/update_tracking.json` (Update Tracking)\n`POST /admin/api/2024-07/fulfillments/{fulfillment_id}/cancel.json` (Cancel)",
+    "response_fields": [
+        "`id` (Number): Fulfillment ID.",
+        "`order_id` (Number): The associated order ID.",
+        "`status` (String): Fulfillment status (e.g., 'pending', 'success', 'cancelled', 'error', 'failure').",
+        "`created_at` (String): Timestamp created.",
+        "`updated_at` (String): Timestamp updated.",
+        "`tracking_company` (String): Name of the shipping carrier.",
+        "`tracking_number` (String): The tracking number.",
+        "`tracking_url` (String): URL to track the shipment.",
+        "`line_items` (Array): List of line items included in this fulfillment."
+    ],
+    "response_example": {
+      "description": "Example JSON Response (Single Fulfillment)",
+      "language": "json",
+      "code": "{\n  \"fulfillment\": {\n    \"id\": 255858046,\n    \"order_id\": 450789469,\n    \"status\": \"success\",\n    \"created_at\": \"2024-01-10T11:10:00-05:00\",\n    \"service\": \"manual\",\n    \"updated_at\": \"2024-01-10T11:10:00-05:00\",\n    \"tracking_company\": \"FedEx\",\n    \"shipment_status\": null,\n    \"location_id\": 905684977,\n    \"origin_address\": null,\n    \"email\": \"bob.norman@hostmail.com\",\n    \"destination\": {\n      \"first_name\": \"Bob\",\n      \"address1\": \"Chestnut Street 92\",\n      \"phone\": \"555-625-1199\",\n      \"city\": \"Louisville\",\n      \"zip\": \"40202\",\n      \"province\": \"Kentucky\",\n      \"country\": \"United States\",\n      \"last_name\": \"Norman\",\n      \"address2\": null,\n      \"company\": null,\n      \"latitude\": 45.41634,\n      \"longitude\": -75.6868,
+      \"name\": \"Bob Norman\",\n      \"country_code\": \"US\",\n      \"province_code\": \"KY\"\n    },\n    \"tracking_number\": \"123456789\",\n    \"tracking_numbers\": [\n      \"123456789\"\n    ],\n    \"tracking_url\": \"https://www.fedex.com/apps/fedextrack/?action=track&tracknumbers=123456789\",\n    \"tracking_urls\": [\n      \"https://www.fedex.com/apps/fedextrack/?action=track&tracknumbers=123456789\"\n    ],\n    \"receipt\": {},\n    \"name\": \"#1001.1\",\n    \"admin_graphql_api_id\": \"gid://Dawn of Anarchy/Fulfillment/255858046\",\n    \"line_items\": [\n      {\n        \"id\": 466157049,\n        \"variant_id\": 39072856,
+        \"title\": \"IPod Nano - 8gb\",\n        // ... other line item fields ...\n        \"quantity\": 1
+      }\n    ]\n  }\n}"
+    },
+    "related_links": [
+        {"text": "Dawn of Anarchy Dev Docs: Fulfillment REST", "url": "https://Dawn of Anarchy.dev/docs/api/admin-rest/2024-07/resources/fulfillment"}
+     ]
+  }
+} 

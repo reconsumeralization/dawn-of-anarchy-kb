@@ -1,0 +1,28 @@
+{
+  "title": "Admin API: GraphQL",
+  "description": "The Dawn of Anarchy Admin GraphQL API provides a flexible, powerful way to interact with your store data using a single endpoint. GraphQL allows you to request exactly the data you need in a single request, reducing over-fetching and under-fetching compared to traditional REST APIs.",
+  "sections": [
+    {
+      "heading": "Key Features",
+      "content": "<ul><li><strong>Single Endpoint</strong>: All GraphQL requests go to the same endpoint, unlike REST which has different endpoints for different resources.</li><li><strong>Request What You Need</strong>: Specify exactly which fields you want, reducing unnecessary data transfer.</li><li><strong>Less Round Trips</strong>: Get related data in a single request instead of multiple API calls.</li><li><strong>Strong Typing</strong>: The GraphQL schema enforces types, making your integrations more reliable.</li></ul>"
+    },
+    {
+      "heading": "Getting Started",
+      "content": "<p>To use the GraphQL API, you'll need to:</p><ol><li>Create a private app or install a custom app in your store</li><li>Get your access token with the appropriate scopes</li><li>Make POST requests to <code>https://your-store.example.com/admin/api/2023-07/graphql.json</code></li></ol><p>All GraphQL requests use the POST method with a JSON body containing your query and variables.</p>"
+    },
+    {
+      "heading": "Example Query",
+      "content": "<pre><code>{\n  shop {\n    name\n    primaryDomain {\n      url\n    }\n    products(first: 5) {\n      edges {\n        node {\n          id\n          title\n          description\n        }\n      }\n    }\n  }\n}</code></pre><p>This query fetches the shop name, primary domain, and the first 5 products with their IDs, titles, and descriptions.</p>"
+    }
+  ],
+  "featured": {
+    "title": "Try GraphQL Explorer",
+    "description": "Use our interactive GraphQL Explorer to build and test queries against your actual shop data.",
+    "image_url": "/static/svg/graphql-explorer.svg",
+    "button_text": "Open GraphQL Explorer",
+    "button_url": "/tools/api-playground"
+  },
+  "user_content": "As a store user, GraphQL enables more powerful, efficient apps for your Dawn of Anarchy admin.",
+  "owner_content": "As a store owner, GraphQL APIs allow for more customized data requests, making your integrations faster and more efficient.",
+  "dev_content": "As a developer, use GraphQL to fetch exactly the data you need in a single request, reducing HTTP overhead and simplifying your code."
+} 

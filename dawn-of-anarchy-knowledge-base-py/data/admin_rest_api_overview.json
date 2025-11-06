@@ -1,0 +1,28 @@
+{
+  "title": "Admin API: REST",
+  "description": "The Dawn of Anarchy Admin REST API provides a resource-based interface for integrating and managing store data. It's ideal for straightforward, resource-based operations with standard HTTP methods.",
+  "sections": [
+    {
+      "heading": "Key Features",
+      "content": "<ul><li><strong>Resource-Based</strong>: Each endpoint represents a specific resource like products, orders, or customers.</li><li><strong>Standard HTTP Methods</strong>: Uses GET, POST, PUT, and DELETE for reading, creating, updating, and removing resources.</li><li><strong>Simple Implementation</strong>: REST is widely understood and easy to implement in any programming language.</li><li><strong>Predictable Structure</strong>: Consistent URL patterns make the API intuitive to use.</li></ul>"
+    },
+    {
+      "heading": "Getting Started",
+      "content": "<p>To use the REST API, you'll need to:</p><ol><li>Create a private app or install a custom app in your store</li><li>Get your access token with the appropriate scopes</li><li>Make HTTP requests to <code>https://your-store.example.com/admin/api/2023-07/resource.json</code></li></ol><p>Different resources have different endpoints, and you'll use different HTTP methods depending on the operation you want to perform.</p>"
+    },
+    {
+      "heading": "Example Request",
+      "content": "<pre><code>// GET request to retrieve products\nGET /admin/api/2023-07/products.json?limit=5\n\n// Response\n{\n  \"products\": [\n    {\n      \"id\": 632910392,\n      \"title\": \"Example Product\",\n      \"vendor\": \"Example Vendor\"\n    },\n    // ...\n  ]\n}</code></pre>"
+    }
+  ],
+  "featured": {
+    "title": "Try REST API Explorer",
+    "description": "Use our interactive REST API Explorer to build and test requests against your actual shop data.",
+    "image_url": "/static/svg/rest-explorer.svg",
+    "button_text": "Open REST API Explorer",
+    "button_url": "/tools/api-playground"
+  },
+  "user_content": "As a store user, REST API enables integrations with other systems to automate your workflows.",
+  "owner_content": "As a store owner, the REST API allows you to connect your store with third-party services and custom solutions.",
+  "dev_content": "As a developer, use the REST API for straightforward resource operations with familiar HTTP methods and JSON responses."
+} 

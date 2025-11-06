@@ -1,0 +1,109 @@
+<!-- Toast Notification Component -->
+<div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 items-end pointer-events-none">
+  <!-- Toasts will be dynamically inserted here -->
+</div>
+
+<style>
+  #toast-container .toast {
+    min-width: 260px;
+    max-width: 350px;
+    background: #fff;
+    color: #1e293b;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 24px 0 rgba(30, 41, 59, 0.12), 0 1.5px 4px 0 rgba(30, 41, 59, 0.08);
+    padding: 1rem 1.5rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1rem;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: toast-in 0.35s cubic-bezier(.4,2,.6,1) forwards;
+    pointer-events: auto;
+    position: relative;
+  }
+  #toast-container .toast.success { border-left: 4px solid #22c55e; }
+  #toast-container .toast.error { border-left: 4px solid #ef4444; }
+  #toast-container .toast.info { border-left: 4px solid #3b82f6; }
+  #toast-container .toast .toast-close {
+    background: none;
+    border: none;
+    color: #64748b;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-left: auto;
+    padding: 0 0.25rem;
+    transition: color 0.15s;
+  }
+  #toast-container .toast .toast-close:hover { color: #ef4444; }
+  @keyframes toast-in {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes toast-out {
+    to {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+  }
+  .dark #toast-container .toast {
+    background: #1e293b;
+    color: #f1f5f9;
+    box-shadow: 0 4px 24px 0 rgba(15,23,42,0.25), 0 1.5px 4px 0 rgba(15,23,42,0.12);
+  }
+</style>
+
+<script>
+/**
+ * Show a toast notification.
+ * @param {string} message - The message to display.
+ * @param {string} [type] - 'success', 'error', 'info'
+ * @param {number} [duration] - Duration in ms (default: 3500)
+ */
+function showToast(message, type = 'info', duration = 3500) {
+  const container = document.getElementById('toast-container');
+  if (!container) return;
+
+  // Create toast element
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.setAttribute('role', 'alert');
+  toast.innerHTML = `
+    ${type === 'success' ? '<i class="fa-solid fa-circle-check text-green-500"></i>' : ''}
+    ${type === 'error' ? '<i class="fa-solid fa-circle-xmark text-red-500"></i>' : ''}
+    ${type === 'info' ? '<i class="fa-solid fa-circle-info text-blue-500"></i>' : ''}
+    <span>${message}</span>
+    <button class="toast-close" aria-label="Close">&times;</button>
+  `;
+
+  // Close button handler
+  toast.querySelector('.toast-close').onclick = function(e) {
+    e.stopPropagation();
+    hideToast(toast);
+  };
+
+  // Auto-dismiss after duration
+  const timeout = setTimeout(() => hideToast(toast), duration);
+
+  // Remove timeout if manually closed
+  toast.addEventListener('click', () => {
+    clearTimeout(timeout);
+    hideToast(toast);
+  });
+
+  container.appendChild(toast);
+}
+
+function hideToast(toast) {
+  toast.style.animation = 'toast-out 0.25s forwards';
+  toast.addEventListener('animationend', () => {
+    toast.remove();
+  });
+}
+
+// Optional: Expose globally for use in other scripts
+window.showToast = showToast;
+</script>

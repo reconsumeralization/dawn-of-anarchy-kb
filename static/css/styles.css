@@ -1,0 +1,131 @@
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.animate-fadeIn { animation: fadeIn 0.8s ease-in; }
+
+@keyframes bounceIn { 0% { transform: scale(0.7); opacity: 0; } 60% { transform: scale(1.1); opacity: 1; } 80% { transform: scale(0.95); } 100% { transform: scale(1); } }
+.animate-bounceIn { animation: bounceIn 0.7s cubic-bezier(.68,-0.55,.27,1.55); }
+
+@keyframes slideInLeft { from { transform: translateX(-100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+.animate-slideInLeft { animation: slideInLeft 0.7s cubic-bezier(.68,-0.55,.27,1.55); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fadeUp { animation: fadeUp 0.7s ease; }
+
+/* Animated underline for active sidebar link */
+.sidebar-link.active {
+  position: relative;
+}
+.sidebar-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1, #818cf8);
+  border-radius: 2px;
+  transition: width 0.3s cubic-bezier(.4,0,.2,1);
+  width: 100%;
+  opacity: 1;
+}
+.sidebar-link::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1, #818cf8);
+  border-radius: 2px;
+  width: 0;
+  opacity: 0;
+  transition: width 0.3s, opacity 0.3s;
+}
+.sidebar-link:hover::after {
+  width: 100%;
+  opacity: 1;
+}
+
+/* Spinner */
+.spinner {
+  border: 4px solid #e5e7eb;
+  border-top: 4px solid #6366f1;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  animation: spin 1s linear infinite;
+  margin: auto;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* FAB pop-in */
+@keyframes popIn { 0% { transform: scale(0); opacity: 0; } 80% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); } }
+.animate-popIn { animation: popIn 0.5s cubic-bezier(.68,-0.55,.27,1.55); }
+
+/* Ripple effect */
+.btn-ripple { position: relative; overflow: hidden; }
+.btn-ripple .ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 0.6s linear;
+  background: rgba(99,102,241,0.3);
+  pointer-events: none;
+}
+@keyframes ripple {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* Highlight animation for new changelog entries */
+@keyframes highlightFade {
+  0% { background: #fef9c3; }
+  100% { background: inherit; }
+}
+.highlight-animate {
+  animation: highlightFade 2s ease-in-out;
+}
+
+/* Card flip for team/about page */
+.card-flip .relative {
+  perspective: 1000px;
+}
+.card-flip .absolute {
+  backface-visibility: hidden;
+  transition: transform 0.5s;
+}
+.card-flip .absolute.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+.card-flip:hover .absolute:first-child {
+  transform: rotateY(180deg);
+}
+.card-flip:hover .absolute:last-child {
+  transform: rotateY(0deg);
+}
+.card-flip .absolute:last-child {
+  transform: rotateY(180deg);
+}
+
+/* Shimmer effect for loading cards */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* Bouncing logo for 404 page */
+@keyframes bounceLogo {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+.bounce-logo {
+  animation: bounceLogo 1.2s infinite;
+}
+
+/* Video card hover effect */
+.video-card {
+  transition: transform 0.2s cubic-bezier(.4,0,.2,1), box-shadow 0.2s cubic-bezier(.4,0,.2,1);
+}
+.video-card:hover {
+  transform: scale(1.03) translateY(-4px);
+  box-shadow: 0 8px 32px 0 rgba(99,102,241,0.15);
+} 

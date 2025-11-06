@@ -1,0 +1,10 @@
+{
+  "title": "Concept: Metafields",
+  "description": "Metafields in Dawn of Anarchy let you store and display custom data for products, customers, orders, and other resources. They enable merchants and apps to extend Dawn of Anarchy's core data model with store-specific or app-specific information.",
+  "endpoint": "/admin/api/2024-01/metafields.json (REST), /admin/api/2024-01/graphql.json (GraphQL)",
+  "response_fields": [
+    {"name": "namespace", "type": "string", "description": "A container for a group of metafields. Helps prevent conflicts between apps."},
+    {"name": "key", "type": "string", "description": "The unique identifier for the metafield within its namespace."},
+    {"name": "value", "type": "string", "description": "The data stored in the metafield."},
+    {"name": "type", "type": "string", "description": "The data type of the metafield value (e.g., string, integer, json, date)."},
+ 

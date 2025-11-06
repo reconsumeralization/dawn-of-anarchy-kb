@@ -1,0 +1,17 @@
+<button id="fab-scroll-top" class="fixed bottom-8 right-8 z-50 bg-indigo-600 text-white rounded-full shadow-lg w-14 h-14 flex items-center justify-center text-2xl animate-popIn transition-transform duration-300 hover:scale-110 focus:outline-none" style="display:none;">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" /></svg>
+</button>
+<script>
+// FAB show/hide and scroll to top
+window.addEventListener('scroll', function() {
+  const fab = document.getElementById('fab-scroll-top');
+  if (window.scrollY > 200) {
+    fab.style.display = 'flex';
+  } else {
+    fab.style.display = 'none';
+  }
+});
+document.getElementById('fab-scroll-top').onclick = function() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+</script> 

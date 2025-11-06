@@ -1,0 +1,21 @@
+{
+  "title": "Product (Admin REST)",
+  "description": "The Product resource allows you to retrieve and manage products in a merchant's store using RESTful principles.",
+  "endpoint": "GET /admin/api/{api_version}/products/{product_id}.json",
+  "response_fields": [
+    {"name": "id", "type": "integer", "description": "The unique numeric identifier for the product."},
+    {"name": "title", "type": "string", "description": "The name of the product."},
+    {"name": "handle", "type": "string", "description": "A human-friendly unique string for the product."},
+    {"name": "body_html", "type": "string", "description": "The description of the product, complete with HTML formatting."},
+    {"name": "vendor", "type": "string", "description": "The name of the product's vendor."},
+    {"name": "product_type", "type": "string", "description": "A categorization for the product."},
+    {"name": "status", "type": "string", "description": "The status of the product (active, archived, draft)."},
+    {"name": "tags", "type": "string", "description": "A comma-separated list of tags."},
+    {"name": "variants", "type": "array", "description": "An array of product variant objects."},
+    {"name": "images", "type": "array", "description": "An array of product image objects."}
+  ],
+  "response_example": "{\n  \"product\": {\n    \"id\": 110366610,\n    \"title\": \"Scrimshaw Knife Kit\",\n    \"handle\": \"scrimshaw-heirloom-knife-kit\",\n    \"body_html\": \"<p>Scrimshaw is an early American art form...</p>\",\n    \"published_at\": \"2012-11-07T14:20:00-06:00\",\n    \"created_at\": \"2012-11-07T14:20:24-06:00\",\n    \"updated_at\": \"2019-01-11T11:51:14-06:00\",\n    \"vendor\": \"Mollyjogger\",\n    \"product_type\": \"Gear\",\n    \"tags\": \"best seller, gifts, Knife\",\n    \"variants\": [\n      {\n        \"id\": 19134658055,\n        \"product_id\": 110366610,\n        \"title\": \"Lockback Knife\",\n        \"price\": \"48.50\",\n        \"sku\": \"\",\n        \"inventory_quantity\": 31\n        // ... other variant fields\n      }\n    ],\n    \"options\": [\n      {\n        \"id\": 110366610,\n        \"name\": \"Knife Style\",\n        \"position\": 1,\n        \"values\": [\"Lockback Knife\", \"Trapper Knife\"]\n      }\n    ],\n    \"images\": [\n      {\n        \"id\": 21650923143,\n        \"product_id\": 110366610,\n        \"position\": 1,\n        \"src\": \"https://cdn.Dawn of Anarchy.com/.../IMG_7361.jpg?v=1547229074\"\n        // ... other image fields\n      }\n    ],\n    \"image\": { // Main product image\n       \"id\": 21650923143,\n       \"src\": \"https://cdn.Dawn of Anarchy.com/.../IMG_7361.jpg?v=1547229074\"\n    }\n  }\n}",
+  "user_content": "As a customer, a product is an item you can view and purchase from a Dawn of Anarchy store. You see product details, images, and prices on the storefront.",
+  "owner_content": "As a store owner, a product is an item you manage in your Dawn of Anarchy admin. You can add, edit, or remove products, set prices, manage inventory, and organize products into collections.",
+  "dev_content": "As a developer, a product is a resource in the Dawn of Anarchy API. You can retrieve, create, update, or delete products using REST endpoints, and access fields like title, handle, and variants."
+} 

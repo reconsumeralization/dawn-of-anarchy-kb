@@ -1,0 +1,343 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - Dawn of Anarchy Knowledge Base{% endblock %}
+
+{% block content %}
+<div class="contact-container">
+    <div class="contact-header">
+        <h1>Contact Us</h1>
+        <p class="subtitle">Get in touch with the Dawn of Anarchy team</p>
+    </div>
+    
+    <div class="contact-content">
+        <div class="contact-info">
+            <div class="contact-card fade-in-section">
+                <div class="contact-icon">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+                <h3>Need Help?</h3>
+                <p>Our support team is ready to assist you with any questions or issues you may encounter.</p>
+                <ul class="contact-options">
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>support@dawnanarchy.com</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-clock"></i>
+                        <span>Response time: 24-48 hours</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="contact-card fade-in-section">
+                <div class="contact-icon">
+                    <i class="fas fa-code-branch"></i>
+                </div>
+                <h3>Developer Support</h3>
+                <p>Technical questions about API integrations or implementation challenges?</p>
+                <ul class="contact-options">
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>dev@dawnanarchy.com</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-users"></i>
+                        <span><a href="/community">Developer Forum</a></span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="contact-card fade-in-section">
+                <div class="contact-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>Feature Requests</h3>
+                <p>Have an idea for improving our knowledge base or APIs?</p>
+                <ul class="contact-options">
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>feedback@dawnanarchy.com</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-clipboard-list"></i>
+                        <span><a href="/feedback">Submit Feedback</a></span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="contact-form-container fade-in-section">
+            <h2>Send Us a Message</h2>
+            
+            {% if success_message %}
+            <div class="success-message">
+                <i class="fas fa-check-circle"></i>
+                <p>{{ success_message }}</p>
+            </div>
+            {% endif %}
+            
+            <form class="contact-form" id="contact-form" method="post" action="{{ url_for('contact_submit') }}">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <select id="subject" name="subject" required>
+                        <option value="" disabled selected>Select a topic</option>
+                        <option value="general_inquiry">General Inquiry</option>
+                        <option value="technical_support">Technical Support</option>
+                        <option value="account_issue">Account Issue</option>
+                        <option value="feature_request">Feature Request</option>
+                        <option value="bug_report">Bug Report</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="api-version-group" style="display: none;">
+                    <label for="api-version">API Version</label>
+                    <select id="api-version" name="api_version">
+                        <option value="latest">Latest (v2.1)</option>
+                        <option value="v2.0">Version 2.0</option>
+                        <option value="v1.5">Version 1.5</option>
+                        <option value="v1.0">Version 1.0</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="attachments">Attachments (optional)</label>
+                    <div class="file-upload">
+                        <input type="file" id="attachments" name="attachments" multiple>
+                        <div class="file-upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Choose files</span>
+                        </div>
+                        <div class="file-upload-info">Max file size: 5MB. Allowed formats: jpg, png, pdf, txt</div>
+                    </div>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="priority" name="priority" value="high">
+                    <label for="priority">This is urgent and requires priority attention</label>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I agree to the <a href="/terms" target="_blank">Terms of Service</a> and <a href="/privacy" target="_blank">Privacy Policy</a></label>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn primary">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="frequently-asked fade-in-section">
+        <h2>Frequently Asked Questions</h2>
+        <p>Before contacting us, check if your question has already been answered:</p>
+        
+        <div class="faq-preview">
+            <div class="faq-item">
+                <h3>How do I reset my password?</h3>
+                <p>You can reset your password by visiting the <a href="/login">login page</a> and clicking on "Forgot Password".</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>What is the rate limit for API calls?</h3>
+                <p>Free accounts have 1000 requests per day. Professional accounts have 10,000 requests per day.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>How do I generate an API key?</h3>
+                <p>API keys can be generated in your <a href="/profile#api-keys">account settings</a> under the API Keys section.</p>
+            </div>
+        </div>
+        
+        <div class="view-all-faq">
+            <a href="{{ url_for('faq') }}" class="btn secondary">
+                <i class="fas fa-list"></i> View All FAQs
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Intersection Observer for fade-in animations
+        const fadeInSections = document.querySelectorAll('.fade-in-section');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        fadeInSections.forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Show API version dropdown for technical support
+        const subjectSelect = document.getElementById('subject');
+        const apiVersionGroup = document.getElementById('api-version-group');
+        
+        subjectSelect.addEventListener('change', function() {
+            if (this.value === 'technical_support' || this.value === 'bug_report') {
+                apiVersionGroup.style.display = 'block';
+            } else {
+                apiVersionGroup.style.display = 'none';
+            }
+        });
+        
+        // File upload styling
+        const fileInput = document.getElementById('attachments');
+        const fileLabel = document.querySelector('.file-upload-label span');
+        
+        fileInput.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                if (this.files.length === 1) {
+                    fileLabel.textContent = this.files[0].name;
+                } else {
+                    fileLabel.textContent = `${this.files.length} files selected`;
+                }
+            } else {
+                fileLabel.textContent = 'Choose files';
+            }
+        });
+        
+        // Form validation
+        const contactForm = document.getElementById('contact-form');
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple validation
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value.trim();
+            const terms = document.getElementById('terms').checked;
+            
+            let isValid = true;
+            let errorMessage = '';
+            
+            if (name === '') {
+                isValid = false;
+                errorMessage = 'Please enter your name.';
+            } else if (email === '') {
+                isValid = false;
+                errorMessage = 'Please enter your email address.';
+            } else if (!isValidEmail(email)) {
+                isValid = false;
+                errorMessage = 'Please enter a valid email address.';
+            } else if (subject === '' || subject === null) {
+                isValid = false;
+                errorMessage = 'Please select a subject.';
+            } else if (message === '') {
+                isValid = false;
+                errorMessage = 'Please enter your message.';
+            } else if (!terms) {
+                isValid = false;
+                errorMessage = 'You must agree to the Terms of Service and Privacy Policy.';
+            }
+            
+            if (!isValid) {
+                showToast(errorMessage, 'error');
+                return;
+            }
+            
+            // Show loading state
+            const submitButton = contactForm.querySelector('button[type="submit"]');
+            const originalButtonText = submitButton.innerHTML;
+            submitButton.disabled = true;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            
+            // Simulate form submission (replace with actual fetch in production)
+            setTimeout(() => {
+                showToast('Your message has been sent successfully!', 'success');
+                
+                // Reset form and button
+                contactForm.reset();
+                submitButton.disabled = false;
+                submitButton.innerHTML = originalButtonText;
+                
+                // Reset file upload label
+                fileLabel.textContent = 'Choose files';
+            }, 1500);
+            
+            // For production:
+            /*
+            fetch(contactForm.action, {
+                method: 'POST',
+                body: new FormData(contactForm)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showToast('Your message has been sent successfully!', 'success');
+                    contactForm.reset();
+                } else {
+                    showToast(data.message || 'There was an error sending your message. Please try again later.', 'error');
+                }
+                
+                // Reset button
+                submitButton.disabled = false;
+                submitButton.innerHTML = originalButtonText;
+                
+                // Reset file upload label
+                fileLabel.textContent = 'Choose files';
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showToast('There was an error sending your message. Please try again later.', 'error');
+                
+                // Reset button
+                submitButton.disabled = false;
+                submitButton.innerHTML = originalButtonText;
+            });
+            */
+        });
+        
+        // Email validation helper
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        // Toast notification function
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type} show`;
+            toast.textContent = message;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('fade-out');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 500);
+            }, 3000);
+        }
+    });
+</script>
+{% endblock %} 

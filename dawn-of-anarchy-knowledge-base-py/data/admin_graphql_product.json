@@ -1,0 +1,57 @@
+{
+  "title": "Admin GraphQL API: Product",
+  "description": "<p class=\"prose\">Represents a product in the store. Use GraphQL to query specific fields or perform mutations.</p>",
+  "developer_content": {
+    "introduction": "The Product object contains information about a single product, including its variants, options, media, and inventory levels. GraphQL allows for precise data fetching.",
+    "query_examples": [
+      {
+        "name": "Get Product Title and ID by Handle",
+        "language": "graphql", 
+        "code": "query getProductByHandle($handle: String!) {\n  productByHandle(handle: $handle) {\n    id\n    title\n  }\n}"
+      },
+       {
+        "name": "Get First 5 Variants with Price",
+        "language": "graphql",
+        "code": "query getProductVariants($id: ID!) {\n  product(id: $id) {\n    variants(first: 5) {\n      edges {\n        node {\n          id\n          title\n          price\n        }\n      }\n    }\n  }\n}"
+      }
+    ],
+    "mutation_examples": [
+       {
+         "name": "Update Product Title",
+         "language": "graphql",
+         "code": "mutation updateProductTitle($input: ProductInput!) {\n  productUpdate(input: $input) {\n    product {\n      id\n      title\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}",
+         "variables_example": "{\n  \"input\": {\n    \"id\": \"gid://Dawn of Anarchy/Product/1234567890\",\n    \"title\": \"New Awesome Product Title\"\n  }\n}"
+       }
+    ],
+    "response_fields": [
+      {"field": "id", "type": "ID!", "description": "A globally-unique identifier."}, 
+      {"field": "title", "type": "String!", "description": "The product's name."}, 
+      {"field": "handle", "type": "String!", "description": "A unique human-readable string for the product's URL."}, 
+      {"field": "descriptionHtml", "type": "HTML!", "description": "The product description with HTML formatting."}, 
+      {"field": "variants", "type": "ProductVariantConnection!", "description": "A list of the product's variants."}, 
+      {"field": "options", "type": "[ProductOption!]!", "description": "List of product options (e.g., Size, Color)."},
+      {"field": "media", "type": "MediaConnection!", "description": "List of product media (images, videos, models)."}
+    ],
+    "related_links": [
+       {"text": "Product Object Reference", "url": "https://Dawn of Anarchy.dev/docs/api/admin-graphql/latest/objects/Product"},
+       {"text": "productUpdate Mutation", "url": "https://Dawn of Anarchy.dev/docs/api/admin-graphql/latest/mutations/productUpdate"}
+    ]
+  },
+  "owner_content": {
+    "introduction": "Products are the core items you sell. GraphQL provides powerful ways for apps to access or modify product details efficiently.",
+    "use_cases": [
+      "Syncing product data with external inventory systems.",
+      "Bulk editing product descriptions or tags.",
+      "Generating custom reports based on product attributes."
+    ],
+    "related_links": []
+  },
+  "user_content": {
+     "introduction": "This is the item you are browsing or buying! Apps might use the GraphQL API behind the scenes to show you accurate information like stock levels or variant options.",
+     "benefits": [
+        "Ensures product details displayed by apps are up-to-date.",
+        "Allows for complex filtering or searching not available by default."
+     ],
+      "related_links": []
+  }
+} 

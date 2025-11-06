@@ -1,0 +1,40 @@
+{
+  "title": "Admin REST API: Discounts",
+  "description": "Discounts in Dawn of Anarchy allow you to create price reductions for specific products, collections, or entire orders. The Discount API lets you create and manage automatic discounts programmatically.",
+  "sections": [
+    {
+      "heading": "Key Concepts",
+      "content": "<p>There are several types of discounts in Dawn of Anarchy:</p><ul><li><strong>Automatic discounts</strong>: Apply automatically when conditions are met</li><li><strong>Discount codes</strong>: Entered manually by customers at checkout</li><li><strong>Sale prices</strong>: Set directly on individual products</li></ul><p>This documentation focuses on automatic discounts that can be managed via the API.</p>"
+    },
+    {
+      "heading": "Discount Types",
+      "content": "<ul><li><strong>Percentage discounts</strong>: Reduce the price by a percentage (e.g., 20% off)</li><li><strong>Fixed amount discounts</strong>: Reduce the price by a specific amount (e.g., $10 off)</li><li><strong>Free shipping discounts</strong>: Remove shipping costs</li><li><strong>Buy X Get Y discounts</strong>: Customers buy specific items and get others free or discounted</li></ul>"
+    },
+    {
+      "heading": "Example: Create a Percentage Discount",
+      "content": "<pre><code>POST /admin/api/2023-07/price_rules.json\n\n// Request body\n{\n  \"price_rule\": {\n    \"title\": \"Summer Sale\",\n    \"target_type\": \"line_item\",\n    \"target_selection\": \"all\",\n    \"allocation_method\": \"across\",\n    \"value_type\": \"percentage\",\n    \"value\": \"-20.0\",\n    \"customer_selection\": \"all\",\n    \"starts_at\": \"2023-06-01T00:00:00Z\",\n    \"ends_at\": \"2023-08-31T23:59:59Z\"\n  }\n}\n\n// Response\n{\n  \"price_rule\": {\n    \"id\": 507328175,\n    \"title\": \"Summer Sale\",\n    \"target_type\": \"line_item\",\n    \"target_selection\": \"all\",\n    \"allocation_method\": \"across\",\n    \"value_type\": \"percentage\",\n    \"value\": \"-20.0\",\n    \"customer_selection\": \"all\",\n    \"prerequisite_quantity_range\": null,\n    \"prerequisite_shipping_price_range\": null,\n    \"prerequisite_subtotal_range\": null,\n    \"prerequisite_saved_search_ids\": [],\n    \"prerequisite_customer_ids\": [],\n    \"prerequisite_product_ids\": [],\n    \"prerequisite_variant_ids\": [],\n    \"prerequisite_collection_ids\": [],\n    \"entitled_product_ids\": [],\n    \"entitled_variant_ids\": [],\n    \"entitled_collection_ids\": [],\n    \"entitled_country_ids\": [],\n    \"starts_at\": \"2023-06-01T00:00:00Z\",\n    \"ends_at\": \"2023-08-31T23:59:59Z\",\n    \"created_at\": \"2023-05-15T10:00:00-04:00\",\n    \"updated_at\": \"2023-05-15T10:00:00-04:00\",\n    \"admin_graphql_api_id\": \"gid://Dawn of Anarchy/PriceRule/507328175\"\n  }\n}</code></pre>"
+    },
+    {
+      "heading": "Example: Create a Product-Specific Discount",
+      "content": "<pre><code>POST /admin/api/2023-07/price_rules.json\n\n// Request body\n{\n  \"price_rule\": {\n    \"title\": \"10% off selected shirts\",\n    \"target_type\": \"line_item\",\n    \"target_selection\": \"entitled\",\n    \"allocation_method\": \"each\",\n    \"value_type\": \"percentage\",\n    \"value\": \"-10.0\",\n    \"customer_selection\": \"all\",\n    \"entitled_product_ids\": [921728736, 921728737, 921728738],\n    \"starts_at\": \"2023-06-01T00:00:00Z\"\n  }\n}\n\n// Response contains the created price rule with all fields</code></pre>"
+    },
+    {
+      "heading": "Common Operations",
+      "content": "<ul><li><strong>Get all price rules</strong>: <code>GET /admin/api/2023-07/price_rules.json</code></li><li><strong>Get a specific price rule</strong>: <code>GET /admin/api/2023-07/price_rules/{price_rule_id}.json</code></li><li><strong>Create a price rule</strong>: <code>POST /admin/api/2023-07/price_rules.json</code></li><li><strong>Update a price rule</strong>: <code>PUT /admin/api/2023-07/price_rules/{price_rule_id}.json</code></li><li><strong>Delete a price rule</strong>: <code>DELETE /admin/api/2023-07/price_rules/{price_rule_id}.json</code></li></ul>"
+    }
+  ],
+  "response_fields": [
+    {"name": "id", "type": "integer", "description": "The unique identifier for the price rule."},
+    {"name": "title", "type": "string", "description": "The title of the price rule."},
+    {"name": "target_type", "type": "string", "description": "The type of object the price rule targets (line_item or shipping_line)."},
+    {"name": "target_selection", "type": "string", "description": "How products are selected for the discount (all, entitled)."},
+    {"name": "allocation_method", "type": "string", "description": "How the discount is allocated (each, across)."},
+    {"name": "value_type", "type": "string", "description": "The type of value (percentage, fixed_amount, etc.)."},
+    {"name": "value", "type": "string", "description": "The discount value as a negative number."},
+    {"name": "starts_at", "type": "string", "description": "The date and time when the price rule starts."},
+    {"name": "ends_at", "type": "string", "description": "The date and time when the price rule ends (optional)."}
+  ],
+  "user_content": "Discounts help you create sales events, clear inventory, or reward customers with special pricing and promotions.",
+  "owner_content": "Use the Discount API to create strategic promotions, seasonal sales, or loyalty rewards that drive revenue while maintaining profitability.",
+  "dev_content": "When implementing discounts via the API, pay special attention to the combination of target_type, target_selection, and allocation_method as these determine how the discount is applied to eligible products."
+} 

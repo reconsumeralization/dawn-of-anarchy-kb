@@ -1,0 +1,467 @@
+{% extends "base.html" %}
+
+{% block title %}AI-Powered Dawn of Anarchy Assistant{% endblock %}
+
+{% block content %}
+<div class="flex flex-1 justify-center px-4 sm:px-6 lg:px-8 py-8">
+    <main class="flex-1 max-w-4xl bg-gray-800 p-6 sm:p-8 rounded-lg shadow-lg border border-gray-700 relative text-gray-200">
+        <h1 class="text-3xl font-extrabold mb-2 text-red-400 tracking-tight animate-bounce-in">AI-Powered Dawn of Anarchy Assistant</h1>
+        
+        <p class="mb-6 text-gray-300">
+            Welcome! If you have any questions about Dawn of Anarchy APIs, development, or integration, I'm here to help. My goal is to make things clear and easy for you, so feel free to ask anything—no question is too small or too big. Let's figure it out together!
+        </p>
+        
+        <!-- Chat Interface -->
+        <div class="flex flex-col h-[600px] bg-gray-900 rounded-lg border border-gray-700 overflow-hidden">
+            <!-- Chat Messages -->
+            <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4">
+                <!-- Welcome Message -->
+                <div class="flex items-start mb-4">
+                    <div class="flex-shrink-0 mr-3">
+                        <div class="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center text-white font-bold">
+                            AI
+                        </div>
+                    </div>
+                    <div class="bg-gray-700 rounded-lg p-3 max-w-[80%]">
+                        <p class="text-gray-200">
+                            Hi there! 😊 I'm your friendly Dawn of Anarchy Assistant. Whether you're just getting started or working on something advanced, I'm here to support you every step of the way. Just let me know what you're working on or what you're curious about, and I'll do my best to guide you!
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chat Input -->
+            <div class="border-t border-gray-700 p-4 bg-gray-800">
+                <form id="chat-form" class="flex">
+                    <input type="text" id="user-input" placeholder="What can I help you with today?" 
+                           class="flex-1 bg-gray-700 border border-gray-600 rounded-l-md py-3 px-4 text-gray-200 focus:outline-none focus:ring-2 focus:ring-red-500">
+                    <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-medium py-3 px-6 rounded-r-md transition-colors flex items-center">
+                        <span>Send</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Features Section -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-gray-700 p-4 rounded-lg border border-gray-600">
+                <div class="text-red-400 mb-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-100">Knowledge Base Enhanced</h3>
+                <p class="text-gray-300 text-sm mt-2">I combine our curated Dawn of Anarchy API knowledge base with AI-powered insights, so you get answers that are both accurate and easy to understand.</p>
+            </div>
+            
+            <div class="bg-gray-700 p-4 rounded-lg border border-gray-600">
+                <div class="text-red-400 mb-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-100">Code Examples</h3>
+                <p class="text-gray-300 text-sm mt-2">Need a code example? Just ask! I can share working examples for REST and GraphQL APIs, webhooks, and more—tailored to your needs.</p>
+            </div>
+            
+            <div class="bg-gray-700 p-4 rounded-lg border border-gray-600">
+                <div class="text-red-400 mb-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-100">Powered by Phi-4</h3>
+                <p class="text-gray-300 text-sm mt-2">Your questions are processed locally with Microsoft's Phi-4 model, so you get fast, reliable, and secure responses—always with your privacy in mind.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Suggestion Box -->
+    <div id="suggestions-box" class="absolute z-10 w-full max-w-2xl mt-1 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-lg hidden"></div>
+
+    {% include 'partials/_fab.html' %}
+    {% include 'partials/_keyboard_shortcuts_modal.html' %}
+</div>
+
+<style>
+    /* Add feedback component styles */
+    .feedback-controls {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 4px;
+        opacity: 0.5;
+        transition: opacity 0.2s ease;
+    }
+    
+    .bot-message:hover .feedback-controls {
+        opacity: 1;
+    }
+    
+    .feedback-btn {
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 12px;
+        margin-left: 6px;
+        cursor: pointer;
+        background: none;
+        border: 1px solid #ccc;
+        transition: all 0.2s ease;
+    }
+    
+    .feedback-btn:hover {
+        transform: scale(1.05);
+    }
+    
+    .feedback-btn.positive {
+        border-color: #22c55e;
+        color: #22c55e;
+    }
+    
+    .feedback-btn.positive:hover {
+        background: rgba(34, 197, 94, 0.1);
+    }
+    
+    .feedback-btn.negative {
+        border-color: #ef4444;
+        color: #ef4444;
+    }
+    
+    .feedback-btn.negative:hover {
+        background: rgba(239, 68, 68, 0.1);
+    }
+    
+    .feedback-comment {
+        display: none;
+        margin-top: 4px;
+    }
+    
+    .feedback-comment.active {
+        display: flex;
+    }
+    
+    .feedback-comment input {
+        flex-grow: 1;
+        padding: 4px 8px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        font-size: 12px;
+    }
+    
+    .feedback-comment button {
+        margin-left: 4px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        background-color: #3b82f6;
+        color: white;
+        font-size: 12px;
+        border: none;
+        cursor: pointer;
+    }
+    
+    .feedback-comment button:hover {
+        background-color: #2563eb;
+    }
+    
+    html.dark .feedback-comment input {
+        background-color: #374151;
+        border-color: #4b5563;
+        color: #e5e7eb;
+    }
+    
+    .feedback-thanks {
+        font-size: 12px;
+        color: #6b7280;
+        text-align: right;
+        margin-top: 4px;
+        display: none;
+    }
+    
+    html.dark .feedback-thanks {
+        color: #9ca3af;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('user-input');
+        const chatMessages = document.getElementById('chat-messages');
+        const thinkingIndicator = document.getElementById('thinking-indicator');
+        const suggestionsBox = document.getElementById('suggestions-box');
+        let suggestionTimeout;
+
+        // Track conversation history for context
+        let conversationHistory = [];
+        // Track latest query for feedback
+        let latestQuery = '';
+
+        // --- Suggestion Logic ---
+        chatInput.addEventListener('input', () => {
+            const query = chatInput.value.trim();
+
+            // Clear existing timeout
+            clearTimeout(suggestionTimeout);
+
+            if (query.length < 2) {
+                suggestionsBox.innerHTML = '';
+                suggestionsBox.classList.add('hidden');
+                return;
+            }
+
+            // Debounce API call
+            suggestionTimeout = setTimeout(() => {
+                fetch(`/api/ai-suggestions?query=${encodeURIComponent(query)}`)
+                    .then(response => response.json())
+                    .then(suggestions => {
+                        displaySuggestions(suggestions);
+                    })
+                    .catch(error => {
+                        console.error('Error fetching suggestions:', error);
+                        suggestionsBox.innerHTML = '';
+                        suggestionsBox.classList.add('hidden');
+                    });
+            }, 300); // 300ms delay
+        });
+
+        function displaySuggestions(suggestions) {
+            if (!suggestions || suggestions.length === 0) {
+                suggestionsBox.innerHTML = '';
+                suggestionsBox.classList.add('hidden');
+                return;
+            }
+
+            suggestionsBox.innerHTML = ''; // Clear previous suggestions
+            suggestions.forEach(suggestion => {
+                const div = document.createElement('div');
+                div.textContent = suggestion.text;
+                div.className = 'p-2 hover:bg-gray-100 dark:hover:bg-gray-600 cursor-pointer';
+                div.onclick = () => {
+                    chatInput.value = suggestion.text; // Populate input with suggestion
+                    suggestionsBox.innerHTML = '';
+                    suggestionsBox.classList.add('hidden');
+                    chatInput.focus(); // Keep focus on input
+                    // User can now press Enter or click Send
+                };
+                suggestionsBox.appendChild(div);
+            });
+
+            // Position the suggestions box below the input
+            const inputRect = chatInput.getBoundingClientRect();
+            // Adjust positioning to be relative to the container or use absolute positioning carefully
+            // This might need fine-tuning depending on layout specifics
+            suggestionsBox.style.top = `${inputRect.bottom + window.scrollY}px`;
+            suggestionsBox.style.left = `${inputRect.left + window.scrollX}px`;
+            suggestionsBox.style.width = `${inputRect.width}px`; 
+
+            suggestionsBox.classList.remove('hidden');
+        }
+
+        // Hide suggestions when clicking outside input or suggestions box
+        document.addEventListener('click', (event) => {
+            if (!chatInput.contains(event.target) && !suggestionsBox.contains(event.target)) {
+                suggestionsBox.classList.add('hidden');
+            }
+        });
+        // --- End Suggestion Logic ---
+
+        // Function to add a message to the chat display
+        function addMessage(message, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${isUser ? 'user-message' : 'bot-message'} mb-4 p-3 rounded-lg max-w-3/4 ${isUser ? 'ml-auto bg-blue-100 dark:bg-blue-900 text-blue-900 dark:text-blue-100' : 'mr-auto bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100'}`;
+            
+            // Create proper message content (handle HTML if needed)
+            if (isUser) {
+                messageDiv.textContent = message;
+                latestQuery = message;
+                // Add to history
+                conversationHistory.push({
+                    user: message
+                });
+            } else {
+                // Create message container
+                const messageContainer = document.createElement('div');
+                messageContainer.innerHTML = message;
+                messageDiv.appendChild(messageContainer);
+                
+                // Create feedback controls for bot messages only
+                if (!isUser) {
+                    const feedbackControls = document.createElement('div');
+                    feedbackControls.className = 'feedback-controls';
+                    feedbackControls.innerHTML = `
+                        <span class="text-xs text-gray-500 dark:text-gray-400">Did this answer help you?</span>
+                        <button class="feedback-btn positive" data-value="positive" title="This was helpful!">👍</button>
+                        <button class="feedback-btn negative" data-value="negative" title="This could be improved">👎</button>
+                    `;
+                    
+                    // Add feedback comment form (hidden initially)
+                    const feedbackComment = document.createElement('div');
+                    feedbackComment.className = 'feedback-comment';
+                    feedbackComment.innerHTML = `
+                        <input type="text" placeholder="Any thoughts? Your feedback helps me improve." class="feedback-input">
+                        <button class="feedback-submit">Send</button>
+                    `;
+                    
+                    // Add thank you message (hidden initially)
+                    const feedbackThanks = document.createElement('div');
+                    feedbackThanks.className = 'feedback-thanks';
+                    feedbackThanks.textContent = 'Thank you for sharing your feedback! I appreciate it.';
+
+                    // Add event listeners to feedback buttons
+                    feedbackControls.querySelectorAll('.feedback-btn').forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            const feedbackType = this.dataset.value;
+                            const allButtons = feedbackControls.querySelectorAll('.feedback-btn');
+                            
+                            // Highlight selected button
+                            allButtons.forEach(b => b.classList.remove('font-bold'));
+                            this.classList.add('font-bold');
+                            
+                            // Show comment form
+                            feedbackComment.classList.add('active');
+                            
+                            // Submit button handler
+                            const submitBtn = feedbackComment.querySelector('.feedback-submit');
+                            submitBtn.onclick = function() {
+                                const commentInput = feedbackComment.querySelector('.feedback-input');
+                                const comment = commentInput.value.trim();
+                                
+                                // Send feedback to server
+                                fetch('/ai-chat/feedback', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                    },
+                                    body: JSON.stringify({
+                                        query: latestQuery,
+                                        feedback: feedbackType,
+                                        comment: comment
+                                    })
+                                })
+                                .then(response => response.json())
+                                .then(data => {
+                                    // Hide comment form and show thanks
+                                    feedbackComment.classList.remove('active');
+                                    feedbackControls.style.display = 'none';
+                                    feedbackThanks.style.display = 'block';
+                                })
+                                .catch(error => {
+                                    console.error('Feedback error:', error);
+                                });
+                            };
+                        });
+                    });
+                    
+                    messageDiv.appendChild(feedbackControls);
+                    messageDiv.appendChild(feedbackComment);
+                    messageDiv.appendChild(feedbackThanks);
+                }
+                
+                // Add to history (strip HTML tags for history)
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = message;
+                conversationHistory.push({
+                    assistant: tempDiv.textContent
+                });
+                
+                // Keep history manageable
+                if (conversationHistory.length > 20) {
+                    conversationHistory = conversationHistory.slice(-20);
+                }
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            return messageDiv;
+        }
+        
+        // Detect user intent and adapt UI elements
+        function adaptUiToIntent(intent) {
+            // Reset all special UI classes
+            chatForm.classList.remove('technical-mode', 'conceptual-mode', 'conversational-mode');
+            
+            // Add appropriate class based on detected intent
+            if (intent.includes('technical')) {
+                chatForm.classList.add('technical-mode');
+                // Could change input placeholder, add code formatting buttons, etc.
+            } else if (intent.includes('explanatory')) {
+                chatForm.classList.add('conceptual-mode');
+                // Could adjust UI for learning context
+            } else {
+                chatForm.classList.add('conversational-mode');
+                // Could make UI more casual/friendly
+            }
+        }
+        
+        // Handle form submission
+        chatForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const message = chatInput.value.trim();
+            if (!message) return;
+            
+            // Add user message to chat
+            addMessage(message, true);
+            chatInput.value = '';
+            
+            // Show thinking indicator
+            if (thinkingIndicator) thinkingIndicator.classList.remove('hidden');
+            
+            // Send to backend with conversation history
+            fetch('/ai-chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    message: message,
+                    history: conversationHistory.slice(-10) // Send last 10 exchanges
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Hide thinking indicator
+                if (thinkingIndicator) thinkingIndicator.classList.add('hidden');
+                
+                // Add bot response to chat, with a supportive/natural voice
+                let answer = data.answer;
+                // Optionally, you could add a little supportive sign-off if not present
+                if (typeof answer === 'string' && !answer.match(/(let me know|feel free|happy to help|anything else)/i)) {
+                    answer += "<br><span class='text-sm text-gray-500 dark:text-gray-400'>If you have any more questions, just let me know—I'm here to help!</span>";
+                }
+                const botMessageDiv = addMessage(answer);
+                
+                // Adapt UI based on detected intent
+                if (data.intent) {
+                    adaptUiToIntent(data.intent);
+                }
+                
+                // Apply syntax highlighting if code blocks exist
+                setTimeout(() => {
+                    if (typeof Prism !== 'undefined') {
+                        Prism.highlightAll();
+                    }
+                }, 100);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                if (thinkingIndicator) thinkingIndicator.classList.add('hidden');
+                addMessage("I'm sorry, something went wrong on my end. If you try again, I'll do my best to help you out!");
+            });
+        });
+        
+        // Auto-resize textarea as user types
+        chatInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+        
+        // Friendly, supportive welcome message
+        addMessage("Hey there! 👋 I'm your Dawn of Anarchy API assistant. Whatever you're working on, I'm here to support you. Ask me anything about the API, documentation, or even just concepts—let's make progress together!");
+    });
+</script>
+{% endblock %} 

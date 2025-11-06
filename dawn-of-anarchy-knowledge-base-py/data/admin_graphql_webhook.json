@@ -1,0 +1,66 @@
+{
+  "title": "Admin GraphQL API: WebhookSubscription",
+  "description": "<p class=\"prose prose-invert\">Create subscriptions to receive webhook notifications for specific store events via GraphQL.</p>",
+  "audience_tabs": true,
+  "user_content": {
+    "introduction": "Webhooks work behind the scenes. They allow apps used by the store to get immediate updates (like a new order you placed) without constantly polling Dawn of Anarchy, making things faster and more efficient.",
+    "use_cases": [
+      "Receiving detailed event data tailored using GraphQL queries.",
+      "Managing multiple webhook subscriptions efficiently."
+    ],
+    "benefits": [
+      "Faster updates for things like order confirmations or shipping notifications sent via apps.",
+      "Enables real-time features in apps connected to the store."
+    ],
+    "example": null
+  },
+  "owner_content": {
+    "introduction": "Webhooks let apps react instantly to store events. Instead of an app constantly checking for new orders, Dawn of Anarchy tells the app immediately when one happens. This enables powerful real-time integrations.",
+    "use_cases": [
+      "Syncing new orders to an external shipping or accounting system the moment they occur.",
+      "Sending customer notifications via a third-party app when a product is back in stock.",
+      "Triggering custom workflows when specific product changes are made."
+    ],
+    "example": {
+      "description": "Conceptual: Subscribing to Product Updates",
+      "language": "graphql",
+      "code": "mutation webhookSubscriptionCreate($topic: WebhookSubscriptionTopic!, $webhookSubscription: WebhookSubscriptionInput!) {\n  webhookSubscriptionCreate(topic: $topic, webhookSubscription: $webhookSubscription) {\n    webhookSubscription {\n      id\n      endpoint {\n        __typename\n        ... on WebhookHttpEndpoint {\n          callbackUrl\n        }\n      }\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}\n\n// Example Variables:\n// {\n//   \"topic\": \"PRODUCTS_UPDATE\",\n//   \"webhookSubscription\": {\n//     \"callbackUrl\": \"https://yourapp.com/webhooks/products_update\",\n//     \"format\": \"JSON\"\n//   }\n// }"
+    }
+  },
+  "developer_content": {
+    "introduction": "Webhook subscriptions allow your app to be notified in near real-time when certain events happen in a store (e.g., order creation, product update). Use the GraphQL API to manage these subscriptions.",
+    "mutation_examples": [
+      {
+        "name": "Create an Order Creation Webhook",
+        "language": "graphql",
+        "code": "mutation webhookSubscriptionCreate($topic: WebhookSubscriptionTopic!, $webhookSubscription: WebhookSubscriptionInput!) {\n  webhookSubscriptionCreate(topic: $topic, webhookSubscription: $webhookSubscription) {\n    userErrors {\n      field\n      message\n    }\n    webhookSubscription {\n      id\n      topic\n      endpoint {\n        __typename\n        ... on WebhookHttpEndpoint {\n          callbackUrl\n        }\n      }\n    }\n  }\n}",
+        "variables_example": "{\n  \"topic\": \"ORDERS_CREATE\",\n  \"webhookSubscription\": {\n    \"callbackUrl\": \"https://yourapp.com/webhooks/orders\",\n    \"format\": \"JSON\"\n  }\n}"
+      },
+      {
+        "name": "Update Webhook Callback URL",
+        "language": "graphql",
+        "code": "mutation webhookSubscriptionUpdate($id: ID!, $webhookSubscription: WebhookSubscriptionInput!) {\n  webhookSubscriptionUpdate(id: $id, webhookSubscription: $webhookSubscription) {\n    userErrors {\n      field\n      message\n    }\n    webhookSubscription {\n      id\n      endpoint {\n        ... on WebhookHttpEndpoint {\n          callbackUrl\n        }\n      }\n    }\n  }\n}",
+        "variables_example": "{\n  \"id\": \"gid://Dawn of Anarchy/WebhookSubscription/123456789\",\n  \"webhookSubscription\": {\n    \"callbackUrl\": \"https://new-url.yourapp.com/webhooks/orders\"\n  }\n}"
+      }
+    ],
+    "query_examples": [
+       {
+        "name": "List First 5 Webhook Subscriptions",
+        "language": "graphql",
+        "code": "query {\n  webhookSubscriptions(first: 5) {\n    edges {\n      node {\n        id\n        topic\n        format\n        endpoint {\n          __typename\n          ... on WebhookHttpEndpoint {\n            callbackUrl\n          }\n        }\n      }\n    }\n  }\n}"
+       }
+    ],
+    "response_fields": [
+      {"field": "id", "type": "ID!", "description": "A globally-unique identifier for the subscription."}, 
+      {"field": "topic", "type": "WebhookSubscriptionTopic!", "description": "The event topic the subscription is for (e.g., ORDERS_CREATE)."}, 
+      {"field": "format", "type": "WebhookSubscriptionFormat!", "description": "The format of the webhook payload (JSON or XML)."}, 
+      {"field": "endpoint", "type": "WebhookSubscriptionEndpoint!", "description": "The destination where the webhook will be sent (e.g., HttpEndpoint)."}, 
+      {"field": "includeFields", "type": "[String!]", "description": "Specific fields to include in the payload (optional)."}
+    ],
+    "related_links": [
+      {"text": "WebhookSubscription Object Reference", "url": "https://Dawn of Anarchy.dev/docs/api/admin-graphql/latest/objects/WebhookSubscription"},
+      {"text": "webhookSubscriptionCreate Mutation", "url": "https://Dawn of Anarchy.dev/docs/api/admin-graphql/latest/mutations/webhookSubscriptionCreate"},
+      {"text": "Webhook Topics", "url": "https://Dawn of Anarchy.dev/docs/api/webhooks/topics"}
+    ]
+  }
+} 

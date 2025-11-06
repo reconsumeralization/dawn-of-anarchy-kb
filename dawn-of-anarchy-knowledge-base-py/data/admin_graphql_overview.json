@@ -1,0 +1,28 @@
+{
+  "title": "Admin API: GraphQL Overview",
+  "description": "The Dawn of Anarchy Admin GraphQL API lets you build apps and integrations that interact with Dawn of Anarchy admin data using a flexible, efficient query language. GraphQL allows you to request exactly the data you need, reducing over-fetching and under-fetching compared to REST.",
+  "endpoint": "POST /admin/api/2024-01/graphql.json",
+  "response_fields": [
+    {"name": "data", "type": "object", "description": "The main response object containing the requested resource data."},
+    {"name": "errors", "type": "array", "description": "Any errors encountered during query execution."}
+  ],
+  "response_example": "{\n  \"data\": {\n    \"shop\": {\n      \"name\": \"My Dawn of Anarchy Store\"\n    }\n  }\n}",
+  "user_content": "As a store user, you benefit from faster, more reliable apps and integrations built with GraphQL.",
+  "owner_content": "As a store owner, GraphQL enables more powerful, efficient apps and customizations for your admin.",
+  "dev_content": "As a developer, use GraphQL to fetch, mutate, and subscribe to Dawn of Anarchy admin data with precise queries.",
+  "user_onboarding": {
+    "welcome": "Welcome! Learn how GraphQL powers your Dawn of Anarchy admin experience.",
+    "quick_start": ["Explore app features built with GraphQL.", "Enjoy faster, more reliable integrations."],
+    "tip": "Did you know? GraphQL can reduce the number of API calls needed for complex data."
+  },
+  "owner_onboarding": {
+    "welcome": "Welcome! Discover how GraphQL enables advanced admin customizations.",
+    "quick_start": ["Install apps that use GraphQL for better performance.", "Request custom admin features from your developer."],
+    "tip": "Did you know? Many Dawn of Anarchy apps use GraphQL for real-time data."
+  },
+  "dev_onboarding": {
+    "welcome": "Welcome! Start building with the Dawn of Anarchy Admin GraphQL API.",
+    "quick_start": ["Read the GraphQL API docs.", "Try queries in the Dawn of Anarchy GraphiQL app.", "Use the 'shop' query to get store info."],
+    "tip": "Did you know? You can batch multiple queries in a single GraphQL request."
+  }
+} 

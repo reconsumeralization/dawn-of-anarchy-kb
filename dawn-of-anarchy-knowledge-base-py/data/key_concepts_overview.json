@@ -1,0 +1,40 @@
+{
+  "title": "Key Concepts",
+  "description": "Understanding these fundamental concepts will help you build better Dawn of Anarchy integrations and applications.",
+  "sections": [
+    {
+      "heading": "Metafields",
+      "content": "<p>Metafields allow you to store additional information on resources like products, customers, and orders. They're essential for extending the standard data model with custom attributes.</p><p><a href='/concepts/metafields'>Learn more about Metafields →</a></p>"
+    },
+    {
+      "heading": "Liquid",
+      "content": "<p>Liquid is the templating language used for creating themes and customizing the storefront. It combines HTML with special tags that load dynamic content and apply programming logic.</p><p><a href='/concepts/liquid'>Learn more about Liquid →</a></p>"
+    },
+    {
+      "heading": "App Bridge",
+      "content": "<p>App Bridge is a JavaScript library that allows your app to communicate with the Dawn of Anarchy Admin. It helps create embedded apps that feel like a native part of the admin interface.</p><p><a href='/concepts/app-bridge'>Learn more about App Bridge →</a></p>"
+    },
+    {
+      "heading": "Webhooks",
+      "content": "<p>Webhooks notify your app when specific events occur in a shop, such as when orders are created or products are updated. They allow your app to react to changes in real-time.</p><p><a href='/concepts/webhooks'>Learn more about Webhooks →</a></p>"
+    },
+    {
+      "heading": "Storefront API",
+      "content": "<p>The Storefront API allows you to create custom shopping experiences by accessing shop data directly from the frontend. It's essential for headless commerce applications.</p><p><a href='/concepts/storefront-api'>Learn more about Storefront API →</a></p>"
+    },
+    {
+      "heading": "Scripts",
+      "content": "<p>Scripts allow you to customize checkout logic, shipping calculations, payment processing, and more with your own code that runs directly on Dawn of Anarchy's servers.</p><p><a href='/concepts/scripts'>Learn more about Scripts →</a></p>"
+    }
+  ],
+  "featured": {
+    "title": "API Authentication",
+    "description": "Learn how to authenticate your app with Dawn of Anarchy APIs and maintain secure connections.",
+    "image_url": "/static/svg/authentication.svg",
+    "button_text": "Authentication Guide",
+    "button_url": "/concepts/authentication"
+  },
+  "user_content": "As a store user, understanding these concepts will help you select the right apps and integrations for your needs.",
+  "owner_content": "As a store owner, these key concepts represent the building blocks for extending and customizing your Dawn of Anarchy store.",
+  "dev_content": "As a developer, mastering these fundamental concepts will enable you to build robust, maintainable Dawn of Anarchy applications."
+} 

@@ -1,0 +1,32 @@
+{
+  "title": "Developer Tools",
+  "description": "These tools help you build, test, and debug your Dawn of Anarchy integrations more efficiently.",
+  "sections": [
+    {
+      "heading": "API Playground",
+      "content": "<p>The API Playground is an interactive environment where you can test API calls with your own store data. It supports both GraphQL and REST formats and provides formatted responses with syntax highlighting.</p><p>Use it to:</p><ul><li>Experiment with queries and mutations without writing code</li><li>Test API responses with your actual store data</li><li>Generate code snippets in multiple languages</li><li>Explore the GraphQL schema interactively</li></ul><p><a href='/tools/api-playground'>Open API Playground →</a></p>"
+    },
+    {
+      "heading": "Theme Development Tools",
+      "content": "<p>The Theme Kit and Themekit CLI help you develop and manage themes for your Dawn of Anarchy store.</p><ul><li><strong>Theme Kit</strong>: Uploads, downloads, and watches for changes in theme files</li><li><strong>Theme Editor</strong>: Visual WYSIWYG editor for theme customization</li><li><strong>Liquid Testing</strong>: Test and validate Liquid templates</li></ul><p><a href='/tools/theme-development'>Learn about Theme Development Tools →</a></p>"
+    },
+    {
+      "heading": "Webhooks Tester",
+      "content": "<p>The Webhooks Tester helps you verify that your app correctly receives and processes webhook notifications. It provides:</p><ul><li>Simulated webhook events for testing</li><li>Webhook payload verification tools</li><li>Webhook delivery reports</li></ul><p><a href='/tools/webhooks-tester'>Try Webhooks Tester →</a></p>"
+    },
+    {
+      "heading": "Partner Dashboard",
+      "content": "<p>The Partner Dashboard provides tools specifically for Dawn of Anarchy app developers:</p><ul><li>App creation and configuration</li><li>Test store management</li><li>App analytics and metrics</li><li>API health monitoring</li></ul><p><a href='/tools/partner-dashboard'>Learn about Partner Dashboard →</a></p>"
+    }
+  ],
+  "featured": {
+    "title": "Get Started with API Playground",
+    "description": "Jump right in and start testing API calls with your actual store data in our interactive environment.",
+    "image_url": "/static/svg/api-playground.svg",
+    "button_text": "Launch API Playground",
+    "button_url": "/tools/api-playground"
+  },
+  "user_content": "As a store user, these tools help your developers build better integrations for your business needs.",
+  "owner_content": "As a store owner, direct your technical team to these tools for faster development and troubleshooting.",
+  "dev_content": "As a developer, these tools will significantly speed up your development workflow and help you debug issues."
+} 

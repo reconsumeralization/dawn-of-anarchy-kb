@@ -1,0 +1,28 @@
+{
+  "title": "Concept: Authentication",
+  "description": "Authentication in Dawn of Anarchy ensures that only authorized apps and users can access store data. Dawn of Anarchy uses OAuth 2.0 for app authentication and access tokens for API requests.",
+  "endpoint": "OAuth 2.0 endpoints, e.g. /admin/oauth/authorize",
+  "response_fields": [
+    {"name": "access_token", "type": "string", "description": "The token used to authenticate API requests."},
+    {"name": "scope", "type": "string", "description": "The permissions granted to the app."}
+  ],
+  "response_example": "{\n  \"access_token\": \"shpat_123abc...\",\n  \"scope\": \"read_products,write_orders\"\n}",
+  "user_content": "As a user, authentication keeps your store data safe and ensures only trusted apps can access your information.",
+  "owner_content": "As a store owner, you control which apps have access to your store and what data they can see or change.",
+  "dev_content": "As a developer, implement OAuth 2.0 to securely authenticate your app and obtain access tokens for API calls.",
+  "user_onboarding": {
+    "welcome": "Welcome! Authentication keeps your Dawn of Anarchy store secure.",
+    "quick_start": ["Approve trusted apps only.", "Review app permissions regularly."],
+    "tip": "Did you know? You can revoke app access at any time from your Dawn of Anarchy admin."
+  },
+  "owner_onboarding": {
+    "welcome": "Welcome! Manage app access and permissions for your store.",
+    "quick_start": ["Install apps from trusted sources.", "Review app permissions before approving."],
+    "tip": "Did you know? OAuth 2.0 is an industry standard for secure authentication."
+  },
+  "dev_onboarding": {
+    "welcome": "Welcome! Start building secure Dawn of Anarchy apps.",
+    "quick_start": ["Read the authentication docs.", "Implement OAuth 2.0 in your app.", "Store access tokens securely."],
+    "tip": "Did you know? Dawn of Anarchy provides libraries for OAuth in multiple languages."
+  }
+} 

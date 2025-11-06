@@ -1,0 +1,36 @@
+{
+  "title": "Admin GraphQL API: Discounts",
+  "description": "The Dawn of Anarchy GraphQL API allows you to create and manage discounts, including automatic discounts, discount codes, and sales. Use these to offer price reductions, free shipping, or BOGO (buy one, get one) promotions.",
+  "sections": [
+    {
+      "heading": "Key Concepts",
+      "content": "<p>In the GraphQL API, discounts are represented by different object types:</p><ul><li><strong>DiscountAutomaticNode</strong>: Automatic discounts that apply without customer input</li><li><strong>DiscountCodeNode</strong>: Discount codes that customers enter at checkout</li><li><strong>DiscountNode</strong>: Base interface for all discount types</li></ul><p>Each discount has specific conditions (prerequisites) and effects (values, targets).</p>"
+    },
+    {
+      "heading": "Common Operations",
+      "content": "<h4>Queries</h4><ul><li><strong>discountNodes</strong>: Retrieve all discounts (automatic discounts and discount codes)</li><li><strong>discountNode</strong>: Retrieve a specific discount by ID</li><li><strong>codeDiscountNodes</strong>: Retrieve discount codes specifically</li><li><strong>automaticDiscountNodes</strong>: Retrieve automatic discounts specifically</li></ul><h4>Mutations</h4><ul><li><strong>discountAutomaticCreate</strong>: Create a new automatic discount</li><li><strong>discountAutomaticUpdate</strong>: Update an existing automatic discount</li><li><strong>discountAutomaticDelete</strong>: Delete an automatic discount</li><li><strong>discountCodeCreate</strong>: Create a new discount code</li><li><strong>discountCodeUpdate</strong>: Update an existing discount code</li><li><strong>discountCodeDelete</strong>: Delete a discount code</li></ul>"
+    },
+    {
+      "heading": "Example: Query Discounts",
+      "content": "<pre><code>query {\n  discountNodes(first: 5) {\n    edges {\n      node {\n        id\n        discount {\n          ... on DiscountAutomaticNode {\n            title\n            status\n            startsAt\n            endsAt\n            minimumRequirement {\n              ... on DiscountMinimumSubtotal {\n                greaterThanOrEqualToSubtotal {\n                  amount\n                  currencyCode\n                }\n              }\n            }\n            customerGets {\n              value {\n                ... on DiscountPercentage {\n                  percentage\n                }\n              }\n              items {\n                ... on DiscountProducts {\n                  products(first: 3) {\n                    edges {\n                      node {\n                        id\n                        title\n                      }\n                    }\n                  }\n                }\n              }\n            }\n          }\n          ... on DiscountCodeNode {\n            title\n            status\n            code\n            usageLimit\n          }\n        }\n      }\n    }\n  }\n}</code></pre>"
+    },
+    {
+      "heading": "Example: Create an Automatic Discount",
+      "content": "<pre><code>mutation {\n  discountAutomaticCreate(automaticDiscount: {\n    title: \"Summer Sale\"\n    startsAt: \"2023-06-01T00:00:00Z\"\n    endsAt: \"2023-08-31T23:59:59Z\"\n    customerGets: {\n      value: {\n        percentage: 20\n      }\n      items: {\n        all: true\n      }\n    }\n    minimumRequirement: {\n      subtotal: {\n        greaterThanOrEqualToSubtotal: \"50.00\"\n      }\n    }\n  }) {\n    automaticDiscountNode {\n      id\n      title\n      status\n      startsAt\n      endsAt\n      customerGets {\n        value {\n          ... on DiscountPercentage {\n            percentage\n          }\n        }\n      }\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}</code></pre>"
+    },
+    {
+      "heading": "Example: Create a Discount Code",
+      "content": "<pre><code>mutation {\n  discountCodeCreate(codeDiscount: {\n    title: \"WELCOME10\"\n    code: \"WELCOME10\"\n    startsAt: \"2023-05-01T00:00:00Z\"\n    customerGets: {\n      value: {\n        percentage: 10\n      }\n      items: {\n        all: true\n      }\n    }\n    customerSelection: {\n      all: true\n    }\n    usageLimit: 1\n    appliesOncePerCustomer: true\n  }) {\n    codeDiscountNode {\n      id\n      title\n      code\n      status\n      usageLimit\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}</code></pre>"
+    }
+  ],
+  "code_examples": [
+    {
+      "title": "Create a BOGO Discount",
+      "language": "graphql",
+      "code": "mutation {\n  discountAutomaticCreate(automaticDiscount: {\n    title: \"Buy One Get One 50% Off\"\n    startsAt: \"2023-06-01T00:00:00Z\"\n    customerBuys: {\n      items: {\n        products: {\n          productIds: [\"gid://Dawn of Anarchy/Product/123456789\"]\n        }\n      }\n      quantity: {\n        greaterThanOrEqualToQuantity: 1\n      }\n    }\n    customerGets: {\n      value: {\n        percentage: 50\n      }\n      items: {\n        products: {\n          productIds: [\"gid://Dawn of Anarchy/Product/123456789\"]\n        }\n      }\n      quantity: {\n        equalToQuantity: 1\n      }\n    }\n  }) {\n    automaticDiscountNode {\n      id\n      title\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}"
+    }
+  ],
+  "user_content": "With GraphQL discounts, you can create sophisticated promotions to drive sales, including percentage discounts, fixed amounts, free shipping, and buy-one-get-one offers.",
+  "owner_content": "Use the GraphQL discount API to create targeted promotions with specific conditions and requirements, helping you boost sales while maintaining control over margins.",
+  "dev_content": "The GraphQL Discount API provides a more structured and type-safe way to create complex discount rules compared to the REST API, with clear separation of prerequisites and benefits."
+} 

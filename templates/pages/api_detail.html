@@ -1,0 +1,238 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ content.title }} - Dawn of Anarchy Knowledge Base{% endblock %}
+
+{% block additional_head %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/json.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/graphql.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('pre code').forEach((el) => {
+            hljs.highlightElement(el);
+        });
+    });
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="api-detail">
+    <div class="api-header">
+        <h1>{{ content.title }}</h1>
+        <p class="api-description">{{ content.description }}</p>
+    </div>
+
+    <div class="main-content">
+        <aside class="sidebar">
+            <div class="toc-container">
+                <h3>On This Page</h3>
+                <nav class="toc">
+                    <ul>
+                        {% for section in content.sections %}
+                        <li>
+                            <a href="#section-{{ loop.index }}" class="sidebar-link">{{ section.heading }}</a>
+                        </li>
+                        {% endfor %}
+                        
+                        {% if content.code_examples %}
+                        <li>
+                            <a href="#code-examples" class="sidebar-link">Code Examples</a>
+                        </li>
+                        {% endif %}
+                        
+                        {% if content.response_fields %}
+                        <li>
+                            <a href="#response-fields" class="sidebar-link">Response Fields</a>
+                        </li>
+                        {% endif %}
+                        
+                        {% if content.user_content or content.owner_content or content.dev_content %}
+                        <li>
+                            <a href="#user-roles" class="sidebar-link">Role-Specific Info</a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <div class="content-container">
+            <div class="sections">
+                {% for section in content.sections %}
+                <section id="section-{{ loop.index }}" class="content-section fade-in-section">
+                    <h2>{{ section.heading }}</h2>
+                    <div class="section-content">
+                        {{ section.content|safe }}
+                    </div>
+                </section>
+                {% endfor %}
+                
+                {% if content.code_examples %}
+                <section id="code-examples" class="content-section fade-in-section">
+                    <h2>Code Examples</h2>
+                    <div class="code-examples">
+                        {% for example in content.code_examples %}
+                        <div class="code-example">
+                            <h3>{{ example.title }}</h3>
+                            <pre><code class="language-{{ example.language }}">{{ example.code }}</code></pre>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </section>
+                {% endif %}
+                
+                {% if content.response_fields %}
+                <section id="response-fields" class="content-section fade-in-section">
+                    <h2>Response Fields</h2>
+                    <div class="response-fields">
+                        <table class="fields-table">
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for field in content.response_fields %}
+                                <tr>
+                                    <td><code>{{ field.name }}</code></td>
+                                    <td><code>{{ field.type }}</code></td>
+                                    <td>{{ field.description }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                {% endif %}
+                
+                {% if content.user_content or content.owner_content or content.dev_content %}
+                <section id="user-roles" class="content-section fade-in-section">
+                    <h2>Role-Specific Information</h2>
+                    
+                    <div class="role-tabs">
+                        {% if content.user_content %}
+                        <button class="role-tab active" data-role="user">
+                            <i class="fas fa-user"></i> Users
+                        </button>
+                        {% endif %}
+                        
+                        {% if content.owner_content %}
+                        <button class="role-tab" data-role="owner">
+                            <i class="fas fa-store"></i> Store Owners
+                        </button>
+                        {% endif %}
+                        
+                        {% if content.dev_content %}
+                        <button class="role-tab" data-role="dev">
+                            <i class="fas fa-code"></i> Developers
+                        </button>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="role-content-container">
+                        {% if content.user_content %}
+                        <div class="role-content active" data-role="user">
+                            <div class="role-card">
+                                <h3><i class="fas fa-user"></i> For Users</h3>
+                                <p>{{ content.user_content }}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if content.owner_content %}
+                        <div class="role-content" data-role="owner">
+                            <div class="role-card">
+                                <h3><i class="fas fa-store"></i> For Store Owners</h3>
+                                <p>{{ content.owner_content }}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if content.dev_content %}
+                        <div class="role-content" data-role="dev">
+                            <div class="role-card">
+                                <h3><i class="fas fa-code"></i> For Developers</h3>
+                                <p>{{ content.dev_content }}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </section>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Highlight code blocks
+        Prism.highlightAll();
+        
+        // Intersection Observer for fade-in animations
+        const fadeInSections = document.querySelectorAll('.fade-in-section');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        fadeInSections.forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100, // Adjust offset as needed
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update URL hash without scrolling (modern browsers)
+                    history.pushState(null, null, targetId);
+                }
+            });
+        });
+        
+        // Active section highlighting in sidebar
+        const sections = document.querySelectorAll('.content-section');
+        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+        
+        window.addEventListener('scroll', () => {
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= (sectionTop - 150)) {
+                    currentSection = '#' + section.getAttribute('id');
+                }
+            });
+            
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active-sidebar-link');
+                if (link.getAttribute('href') === currentSection) {
+                    link.classList.add('active-sidebar-link');
+                }
+            });
+        });
+    });
+</script>
+{% endblock %} 

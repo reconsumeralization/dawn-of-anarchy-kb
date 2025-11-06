@@ -1,0 +1,91 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Your Dashboard - Dawn of Anarchy KB{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold mb-6 text-red-600 dark:text-red-500">Your Dashboard</h1>
+
+    <p class="mb-6 text-gray-600 dark:text-gray-400">Customize your view by dragging and dropping widgets.</p>
+
+    <div id="dashboard-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Widgets will be rendered here -->
+        {% if widgets %}
+            {% for widget in widgets %}
+                <div class="dashboard-widget bg-white dark:bg-gray-800 p-6 rounded-lg shadow border border-gray-200 dark:border-gray-700 flex flex-col" data-widget-id="{{ widget.id }}">
+                    <h2 class="text-xl font-semibold mb-3 text-gray-800 dark:text-gray-200">{{ widget.title }}</h2>
+                    <div class="widget-content text-gray-700 dark:text-gray-300 flex-grow">
+                        {{ widget.content | safe }}
+                        <!-- Add more complex widget rendering here later -->
+                    </div>
+                     <div class="widget-handle cursor-move text-right text-gray-400 dark:text-gray-500 mt-2 pt-2 border-t border-gray-200 dark:border-gray-700" title="Drag to reorder">
+                        <i class="fas fa-grip-vertical"></i>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-gray-500 italic md:col-span-2 lg:col-span-3">No widgets configured yet.</p>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<!-- SortableJS library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const grid = document.getElementById('dashboard-grid');
+        if (grid) {
+            new Sortable(grid, {
+                animation: 150,
+                handle: '.widget-handle', // Restrict dragging to the handle
+                ghostClass: 'widget-ghost',  // Class name for the drop placeholder
+                chosenClass: 'widget-chosen',  // Class name for the chosen item
+                dragClass: 'widget-drag',  // Class name for the dragging item
+                
+                // Optional: Callback when order changes
+                onEnd: function (evt) {
+                    var itemEl = evt.item;  // dragged HTMLElement
+                    console.log("Widget order changed:", evt.oldIndex, '->', evt.newIndex);
+                    
+                    // Get widget IDs in the new order
+                    const widgetOrder = Array.from(grid.children).map(el => el.dataset.widgetId);
+                    console.log("New widget order:", widgetOrder);
+                    
+                    // Send the new order to the backend
+                    saveLayout(widgetOrder);
+                },
+            });
+        }
+    });
+
+    // Function to save layout
+    function saveLayout(order) {
+        fetch('/api/dashboard/layout', { 
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json',
+                // Add CSRF token header if implemented
+            },
+            body: JSON.stringify({ order: order })
+        }).then(response => {
+            if (!response.ok) {
+                return response.json().then(err => { throw new Error(err.message || 'Network response was not ok'); });
+            }
+            return response.json();
+        })
+          .then(data => {
+              console.log('Layout save response:', data);
+              showToast(data.message || 'Layout saved!', 'success'); // Assuming showToast exists globally (from base.html)
+          })
+          .catch(error => {
+              console.error('Error saving layout:', error);
+              showToast(`Error saving layout: ${error.message}`, 'error'); // Assuming showToast exists
+          });
+    }
+</script>
+{% endblock %} 

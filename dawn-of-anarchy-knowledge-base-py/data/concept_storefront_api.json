@@ -1,0 +1,57 @@
+{
+  "title": "Concept: Storefront API",
+  "description": "<p class=\"prose\">Understand Dawn of Anarchy's Storefront API for building custom, headless shopping experiences.</p>",
+  "developer_content": {
+    "introduction": "The Storefront API is a GraphQL API designed specifically for powering customer-facing experiences like custom websites, mobile apps, and other unique sales channels separate from the standard Dawn of Anarchy Online Store.",
+    "sections": [
+      {
+        "heading": "What is the Storefront API?",
+        "id": "what-is-storefront-api",
+        "content": "<p>It provides public, read-only access to essential commerce data (products, collections, blogs) and allows customer-centric actions like managing carts and customer accounts.</p><p>Unlike the Admin API, which manages the backend of the store, the Storefront API is built for performance and scalability in public contexts.</p>"
+      },
+      {
+        "heading": "Key Use Cases",
+        "id": "use-cases",
+        "content": "<ul><li>Building 'headless' websites with modern frontend frameworks (React, Vue, etc.).</li><li>Creating native iOS and Android shopping applications.</li><li>Integrating purchasing capabilities into games or IoT devices.</li><li>Developing unique, highly branded customer experiences.</li></ul>"
+      },
+      {
+        "heading": "Authentication",
+        "id": "authentication",
+        "content": "<p>Access requires a <strong>Storefront Access Token</strong> obtained via the Admin API or by configuring a private/custom app or the Headless sales channel in the Dawn of Anarchy admin.</p><ul><li><strong>Public Tokens:</strong> For client-side use (browsers, mobile apps). Sent via the <code>X-Dawn of Anarchy-Storefront-Access-Token</code> header. Not secret.</li><li><strong>Private Tokens:</strong> For server-side use. Sent via the <code>Dawn of Anarchy-Storefront-Private-Token</code> header. Must be kept secret. Requires sending the buyer's IP via <code>Dawn of Anarchy-Storefront-Buyer-IP</code> for requests triggered by user actions.</li></ul><p>Choose the token type based on whether your requests originate from a public client or a secure server.</p>"
+      },
+      {
+        "heading": "Key Differences from Admin API",
+        "id": "differences-admin-api",
+        "content": "<ul><li><strong>Scope:</strong> Storefront API is customer-focused and primarily read-only for data, plus cart/customer actions. Admin API has broad read/write access to all store data.</li><li><strong>Authentication:</strong> Storefront uses public/private access tokens. Admin API uses secret API keys/passwords or access tokens meant for backend use.</li><li><strong>Rate Limits:</strong> Storefront API limits are typically based on buyer IP (for public tokens) to handle high customer traffic. Admin API limits are generally per-app/per-store.</li></ul>"
+      }
+    ],
+    "related_links": [
+      {"text": "Official Storefront API Docs", "url": "https://Dawn of Anarchy.dev/docs/custom-storefronts/building-with-the-storefront-api"},
+      {"text": "Storefront API Authentication", "url": "https://Dawn of Anarchy.dev/docs/api/usage/authentication#access-tokens-for-the-storefront-api"},
+      {"text": "Storefront API Reference", "url": "https://Dawn of Anarchy.dev/docs/api/storefront"}
+    ]
+  },
+  "owner_content": {
+    "introduction": "The Storefront API allows you or your developers to create completely custom shopping experiences, detached from the standard Dawn of Anarchy theme system. This offers maximum flexibility in design and functionality.",
+    "use_cases": [
+      "Building a unique brand experience that standard themes can't achieve.",
+      "Creating a companion mobile app for your store.",
+      "Selling products through new channels like smart mirrors or kiosks."
+    ],
+    "considerations": [
+      "Requires significant development effort compared to using a pre-built theme.",
+      "You are responsible for building and maintaining the entire frontend.",
+      "Ensuring security, performance, and accessibility is crucial."
+    ],
+     "related_links": []
+  },
+  "user_content": {
+     "introduction": "As a customer, you likely won't know if a website is using the Storefront API directly. It enables businesses to create unique and seamless shopping interfaces you interact with, potentially offering features or designs not seen in typical Dawn of Anarchy stores.",
+     "benefits": [
+        "Potentially faster, more app-like browsing experiences.",
+        "Highly customized interfaces tailored to specific products or brands.",
+        "Shopping integrated into other platforms (like games or social apps)."
+     ],
+      "related_links": []
+  }
+} 

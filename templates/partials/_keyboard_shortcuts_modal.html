@@ -1,0 +1,52 @@
+<div id="keyboard-shortcuts-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none">
+  <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 max-w-md w-full animate-fadeIn">
+    <h2 class="text-2xl font-bold mb-4 flex items-center">
+      <svg class="w-6 h-6 mr-2 animate-bounceIn" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-3-3v6"/></svg>
+      Keyboard Shortcuts
+    </h2>
+    <ul class="space-y-3">
+      <li class="flex items-center"><span class="kbd-icon">?</span> <span class="ml-2">Open this modal</span></li>
+      <li class="flex items-center"><span class="kbd-icon">/</span> <span class="ml-2">Focus search</span></li>
+      <li class="flex items-center"><span class="kbd-icon">g</span> <span class="ml-2">Go to homepage</span></li>
+      <!-- Add more shortcuts as needed -->
+    </ul>
+    <button id="close-shortcuts-modal" class="mt-6 btn-ripple bg-indigo-600 text-white px-4 py-2 rounded shadow hover:bg-indigo-700 transition">Close</button>
+  </div>
+</div>
+<script>
+// Modal open/close logic
+function showShortcutsModal() {
+  const modal = document.getElementById('keyboard-shortcuts-modal');
+  modal.style.opacity = 1;
+  modal.style.pointerEvents = 'auto';
+}
+function hideShortcutsModal() {
+  const modal = document.getElementById('keyboard-shortcuts-modal');
+  modal.style.opacity = 0;
+  modal.style.pointerEvents = 'none';
+}
+document.addEventListener('keydown', function(e) {
+  if ((e.key === '?' && !e.shiftKey && !e.ctrlKey && !e.metaKey) || (e.key === '/' && e.shiftKey)) {
+    showShortcutsModal();
+  }
+  if (e.key === 'Escape') {
+    hideShortcutsModal();
+  }
+});
+document.getElementById('close-shortcuts-modal').onclick = hideShortcutsModal;
+</script>
+<style>
+.kbd-icon {
+  display: inline-block;
+  background: #e0e7ff;
+  color: #3730a3;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-weight: bold;
+  font-family: monospace;
+  font-size: 1rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  transition: background 0.2s;
+}
+.kbd-icon:hover { background: #6366f1; color: #fff; }
+</style> 

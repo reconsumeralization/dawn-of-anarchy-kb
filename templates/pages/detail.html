@@ -1,0 +1,21 @@
+<h1 class="text-3xl font-bold mb-6 animate-bounceIn">{{ content.title }}</h1>
+{% for section in content.sections %}
+  <div class="section-card bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-6 animate-fadeIn">
+    <h2 class="text-xl font-semibold mb-2">{{ section.title }}</h2>
+    <div class="prose dark:prose-invert">{{ section.content|safe }}</div>
+    {% if section.code_example %}
+      <pre class="animate-fadeUp"><code class="animate-fadeUp">{{ section.code_example }}</code></pre>
+    {% endif %}
+  </div>
+{% endfor %}
+{% if content.related_videos %}
+  <div class="mt-8">
+    <h2 class="text-xl font-bold mb-4">Related Videos</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      {% for video_id in content.related_videos %}
+        {% set video = videos_by_id[video_id] %}
+        {% include 'partials/_video_card.html' with context %}
+      {% endfor %}
+    </div>
+  </div>
+{% endif %} 

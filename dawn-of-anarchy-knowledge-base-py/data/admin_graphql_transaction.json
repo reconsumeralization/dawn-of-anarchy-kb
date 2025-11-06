@@ -1,0 +1,40 @@
+{
+  "title": "Admin GraphQL API: Transactions",
+  "description": "In the Dawn of Anarchy GraphQL API, transactions represent payment operations performed on orders, including authorizations, captures, sales, voids, and refunds.",
+  "sections": [
+    {
+      "heading": "Key Concepts",
+      "content": "<p>Transaction nodes in the GraphQL API provide detailed information about each payment operation:</p><ul><li><strong>OrderTransaction</strong>: Base type for all transaction records</li><li><strong>Transaction Kinds</strong>: authorization, capture, sale, void, refund</li><li><strong>Payment Gateways</strong>: The payment service used for processing the transaction</li><li><strong>Parent/Child Relationships</strong>: Capture and refund transactions reference their parent transactions</li></ul>"
+    },
+    {
+      "heading": "Common Operations",
+      "content": "<h4>Queries</h4><ul><li>Access transactions through the order's <code>transactions</code> connection</li><li>Filter transactions by kind or status</li><li>Access child transactions through parent references</li></ul><h4>Mutations</h4><ul><li><strong>orderCapture</strong>: Capture previously authorized payment</li><li><strong>refundCreate</strong>: Refund payment for fulfilled items</li><li><strong>voidTransaction</strong>: Cancel a pending transaction</li></ul><p>Note: Unlike the REST API, create operations in GraphQL are specifically named for the operation (e.g., <code>orderCapture</code> instead of <code>createTransaction</code> with a kind parameter).</p>"
+    },
+    {
+      "heading": "Example: Query Order Transactions",
+      "content": "<pre><code>query {\n  order(id: \"gid://Dawn of Anarchy/Order/450789469\") {\n    id\n    name\n    totalPriceSet {\n      shopMoney {\n        amount\n        currencyCode\n      }\n    }\n    transactions {\n      id\n      kind\n      status\n      amountSet {\n        shopMoney {\n          amount\n          currencyCode\n        }\n      }\n      gateway\n      processedAt\n      paymentDetails {\n        ... on CreditCardPaymentDetails {\n          creditCardNumber\n          creditCardCompany\n          creditCardLastFourDigits\n        }\n      }\n      receipt\n      errorMessage\n    }\n  }\n}</code></pre>"
+    },
+    {
+      "heading": "Example: Capture Order Payment",
+      "content": "<pre><code>mutation {\n  orderCapture(input: {\n    id: \"gid://Dawn of Anarchy/Order/450789469\"\n    parentTransactionId: \"gid://Dawn of Anarchy/OrderTransaction/1068278490\"\n    amount: \"398.00\"\n  }) {\n    transaction {\n      id\n      kind\n      status\n      amountSet {\n        shopMoney {\n          amount\n          currencyCode\n        }\n      }\n      gateway\n      processedAt\n    }\n    userErrors {\n      field\n      message\n    }\n    order {\n      id\n      name\n      displayFinancialStatus\n    }\n  }\n}</code></pre>"
+    },
+    {
+      "heading": "Example: Refund Order",
+      "content": "<pre><code>mutation {\n  refundCreate(input: {\n    orderId: \"gid://Dawn of Anarchy/Order/450789469\"\n    shipping: {\n      amount: \"0.00\"\n    }\n    transactions: [\n      {\n        parentId: \"gid://Dawn of Anarchy/OrderTransaction/1068278491\"\n        amount: \"199.00\"\n        kind: REFUND\n        gateway: \"bogus\"\n      }\n    ]\n  }) {\n    refund {\n      id\n      createdAt\n      note\n      transactions {\n        id\n        kind\n        status\n        amountSet {\n          shopMoney {\n            amount\n            currencyCode\n          }\n        }\n      }\n    }\n    userErrors {\n      field\n      message\n    }\n    order {\n      id\n      name\n      displayFinancialStatus\n    }\n  }\n}</code></pre>"
+    },
+    {
+      "heading": "Transaction Fields",
+      "content": "<ul><li><strong>id</strong>: The unique identifier (GraphQL global ID)</li><li><strong>kind</strong>: The transaction type (AUTHORIZATION, CAPTURE, SALE, VOID, REFUND)</li><li><strong>status</strong>: The transaction status (SUCCESS, FAILURE, PENDING, ERROR)</li><li><strong>amountSet</strong>: The transaction amount in shop and presentment currencies</li><li><strong>gateway</strong>: The payment gateway used</li><li><strong>formattedGateway</strong>: Human-readable gateway name</li><li><strong>paymentDetails</strong>: Payment method information (card details, etc.)</li><li><strong>receipt</strong>: The payment receipt from the gateway</li><li><strong>errorMessage</strong>: Error details for failed transactions</li></ul>"
+    }
+  ],
+  "code_examples": [
+    {
+      "title": "Void a pending authorization",
+      "language": "graphql",
+      "code": "mutation {\n  voidTransaction(input: {\n    transactionId: \"gid://Dawn of Anarchy/OrderTransaction/1068278490\"\n  }) {\n    transaction {\n      id\n      kind\n      status\n      amountSet {\n        shopMoney {\n          amount\n          currencyCode\n        }\n      }\n    }\n    userErrors {\n      field\n      message\n    }\n    order {\n      id\n      name\n      displayFinancialStatus\n    }\n  }\n}"
+    }
+  ],
+  "user_content": "GraphQL transactions provide a clear view of all payment activities on an order, helping you understand exactly what happened with each payment attempt.",
+  "owner_content": "Use GraphQL transaction mutations to manage order payments with more precision and visibility, including capturing payments and processing refunds.",
+  "dev_content": "The GraphQL Transactions API provides a more structured approach to payment operations than the REST API, with specific mutations for each transaction type and clear relationships between related transactions."
+} 

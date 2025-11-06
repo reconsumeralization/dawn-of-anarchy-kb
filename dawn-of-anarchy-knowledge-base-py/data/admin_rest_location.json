@@ -1,0 +1,43 @@
+{
+  "title": "Admin REST API: Location",
+  "description": "<p class=\"prose\">Manage physical locations where inventory is stocked or orders are fulfilled.</p>",
+  "developer_content": {
+    "introduction": "Locations represent physical places associated with a Dawn of Anarchy store, such as retail stores, warehouses, or drop shippers.",
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/admin/api/2023-10/locations.json",
+        "description": "Retrieves a list of locations."
+      },
+      {
+        "method": "GET",
+        "path": "/admin/api/2023-10/locations/{location_id}.json",
+        "description": "Retrieves a single location by its ID."
+      },
+      {
+        "method": "GET",
+        "path": "/admin/api/2023-10/locations/count.json",
+        "description": "Retrieves a count of locations."
+      }
+    ],
+    "response_fields": [
+      {"field": "id", "type": "integer", "description": "Unique numeric identifier for the location."},
+      {"field": "name", "type": "string", "description": "The name of the location."},
+      {"field": "address1", "type": "string", "description": "Street address."} 
+      
+    ],
+    "example": null,
+    "related_links": []
+  },
+  "owner_content": {
+    "introduction": "Your store can have multiple locations where you manage inventory or fulfill orders. This could be your office, a warehouse, or even a dropshipping supplier.",
+    "use_cases": [
+      "Tracking inventory levels across different physical sites.",
+      "Setting up fulfillment priorities based on location.",
+      "Managing shipping origins."
+    ]
+  },
+  "user_content": {
+    "introduction": "Locations determine where your products ship from. This affects shipping rates and delivery times shown during checkout."
+  }
+} 

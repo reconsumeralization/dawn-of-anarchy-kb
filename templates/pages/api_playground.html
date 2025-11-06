@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+
+{% block title %}API Playground - Dawn of Anarchy KB{% endblock %}
+
+{% block content %}
+<div class="flex flex-1 justify-center px-4 sm:px-6 lg:px-8 py-8">
+    <main class="flex-1 max-w-5xl bg-gray-800 p-6 sm:p-8 rounded-lg shadow-lg border border-gray-700 relative text-gray-200">
+        <h1 class="text-3xl font-extrabold mb-6 text-red-400 tracking-tight animate-bounce-in">Dawn of Anarchy API Playground</h1>
+        
+        <p class="mb-8 text-gray-300">Experiment with Dawn of Anarchy API requests in an interactive environment. Select a template or customize your own request.</p>
+        
+        <!-- API Request Builder -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left Column: Templates -->
+            <div class="bg-gray-900 rounded-lg shadow-inner border border-gray-700 p-4">
+                <h2 class="text-xl font-semibold mb-4 text-red-300 border-b border-gray-700 pb-2">API Templates</h2>
+                
+                <div class="space-y-3 max-h-[400px] overflow-y-auto pr-2" id="template-list">
+                    {% for template in api_templates %}
+                    <div class="api-template-item cursor-pointer bg-gray-800 hover:bg-gray-700 rounded-md p-3 border border-gray-700 hover:border-red-500 transition-colors"
+                         data-template="{{ template|tojson|forceescape }}">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-medium text-gray-200">{{ template.name }}</h3>
+                            <span class="px-2 py-0.5 text-xs rounded-full 
+                                {% if 'REST' in template.api_type %}bg-blue-900 text-blue-200
+                                {% elif 'GraphQL' in template.api_type %}bg-purple-900 text-purple-200
+                                {% else %}bg-gray-700 text-gray-200{% endif %}">
+                                {{ template.api_type }}
+                            </span>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-1">{{ template.description }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Middle Column: Request -->
+            <div class="bg-gray-900 rounded-lg shadow-inner border border-gray-700 p-4">
+                <h2 class="text-xl font-semibold mb-4 text-red-300 border-b border-gray-700 pb-2">Request</h2>
+                
+                <form id="api-request-form" class="space-y-4">
+                    <input type="hidden" id="api-type" name="api-type" value="">
+                    
+                    <div>
+                        <label for="method" class="block text-sm font-medium text-gray-400 mb-1">Method</label>
+                        <select id="method" name="method" class="w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-gray-200 focus:outline-none focus:ring-2 focus:ring-red-500">
+                            <option value="GET">GET</option>
+                            <option value="POST">POST</option>
+                            <option value="PUT">PUT</option>
+                            <option value="DELETE">DELETE</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="url" class="block text-sm font-medium text-gray-400 mb-1">URL</label>
+                        <input type="text" id="url" name="url" placeholder="https://{shop_domain}/admin/api/2023-07/..." 
+                               class="w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-gray-200 focus:outline-none focus:ring-2 focus:ring-red-500">
+                    </div>
+                    
+                    <div>
+                        <label for="headers" class="block text-sm font-medium text-gray-400 mb-1">Headers</label>
+                        <div class="relative">
+                            <pre id="headers-editor" class="w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-gray-200 min-h-[100px] max-h-[150px] overflow-y-auto"></pre>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="body" class="block text-sm font-medium text-gray-400 mb-1">Request Body (for POST/PUT)</label>
+                        <div class="relative">
+                            <pre id="body-editor" class="w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-gray-200 min-h-[120px] max-h-[200px] overflow-y-auto"></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-2">
+                        <button type="submit" id="send-request" class="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-medium py-2 px-4 rounded-md shadow-md hover:shadow-lg transition-all transform hover:scale-105 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13a1 1 0 102 0V9.414l1.293 1.293a1 1 0 001.414-1.414z" clip-rule="evenodd" />
+                            </svg>
+                            Send Request
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Right Column: Response -->
+            <div class="bg-gray-900 rounded-lg shadow-inner border border-gray-700 p-4">
+                <h2 class="text-xl font-semibold mb-4 text-red-300 border-b border-gray-700 pb-2">Response</h2>
+                
+                <div id="loading-response" class="hidden flex flex-col items-center justify-center py-10">
+                    <div class="spinner mb-4"></div>
+                    <p class="text-gray-400">Sending request...</p>
+                </div>
+                
+                <div id="response-container" class="space-y-4 hidden">
+                    <div class="flex items-center space-x-2">
+                        <div id="status-badge" class="px-2 py-1 text-xs font-medium rounded-full"></div>
+                        <div id="time-badge" class="px-2 py-1 text-xs font-medium rounded-full bg-gray-700 text-gray-300"></div>
+                    </div>
+                    
+                    <div>
+                        <p class="text-sm font-medium text-gray-400 mb-1">Response Headers</p>
+                        <pre id="response-headers" class="w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-gray-300 text-sm max-h-[100px] overflow-y-auto"></pre>
+                    </div>
+                    
+                    <div>
+                        <p class="text-sm font-medium text-gray-400 mb-1">Response Body</p>
+                        <pre id="response-body" class="w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-3 text-gray-300 text-sm max-h-[300px] overflow-y-auto language-json"></pre>
+                    </div>
+                </div>
+                
+                <div id="empty-response" class="text-center py-10">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-600 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    <p class="text-gray-500">Select a template or configure your request, then click "Send Request" to see the response here.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- API Documentation -->
+        <div class="mt-10 pt-6 border-t border-gray-700">
+            <h2 class="text-xl font-semibold mb-4 text-red-300">How to Use the API Playground</h2>
+            
+            <div class="prose prose-sm max-w-none prose-invert">
+                <ol>
+                    <li><strong>Select a Template:</strong> Choose from predefined API examples from the left panel.</li>
+                    <li><strong>Customize:</strong> Modify the request details as needed in the middle panel.</li>
+                    <li><strong>Send:</strong> Click the "Send Request" button to execute the request.</li>
+                    <li><strong>View Results:</strong> See the API response in the right panel.</li>
+                </ol>
+                <p class="text-gray-400 mt-4 text-sm">Note: This playground simulates Dawn of Anarchy API responses and does not send actual requests to Dawn of Anarchy servers. It's designed for learning and testing purposes only.</p>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.15.0/ace.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize Ace editors
+        const headersEditor = ace.edit("headers-editor");
+        headersEditor.setTheme("ace/theme/monokai");
+        headersEditor.session.setMode("ace/mode/json");
+        headersEditor.setOptions({
+            fontSize: "12pt",
+            showPrintMargin: false,
+            showGutter: true
+        });
+        
+        const bodyEditor = ace.edit("body-editor");
+        bodyEditor.setTheme("ace/theme/monokai");
+        bodyEditor.session.setMode("ace/mode/json");
+        bodyEditor.setOptions({
+            fontSize: "12pt",
+            showPrintMargin: false,
+            showGutter: true
+        });
+        
+        // Handle template selection
+        document.querySelectorAll('.api-template-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const template = JSON.parse(this.dataset.template);
+                
+                // Highlight selected template
+                document.querySelectorAll('.api-template-item').forEach(el => {
+                    el.classList.remove('border-red-500', 'bg-gray-700');
+                    el.classList.add('border-gray-700', 'bg-gray-800');
+                });
+                this.classList.remove('border-gray-700', 'bg-gray-800');
+                this.classList.add('border-red-500', 'bg-gray-700');
+                
+                // Set form values
+                document.getElementById('api-type').value = template.api_type;
+                document.getElementById('method').value = template.method;
+                document.getElementById('url').value = template.url;
+                
+                // Set headers in Ace editor
+                if (template.headers) {
+                    headersEditor.setValue(JSON.stringify(template.headers, null, 2));
+                } else {
+                    headersEditor.setValue('{}');
+                }
+                headersEditor.clearSelection();
+                
+                // Set body in Ace editor
+                if (template.body) {
+                    bodyEditor.setValue(JSON.stringify(template.body, null, 2));
+                } else {
+                    bodyEditor.setValue('');
+                }
+                bodyEditor.clearSelection();
+                
+                // If we have a notification function, use it
+                if (typeof window.addNotification === 'function') {
+                    window.addNotification('Template Selected', `Loaded "${template.name}" template`);
+                }
+            });
+        });
+        
+        // Handle form submission
+        document.getElementById('api-request-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            document.getElementById('loading-response').classList.remove('hidden');
+            document.getElementById('response-container').classList.add('hidden');
+            document.getElementById('empty-response').classList.add('hidden');
+            
+            // Get form data
+            const formData = {
+                api_type: document.getElementById('api-type').value,
+                method: document.getElementById('method').value,
+                url: document.getElementById('url').value,
+                headers: JSON.parse(headersEditor.getValue() || '{}'),
+                body: bodyEditor.getValue() ? JSON.parse(bodyEditor.getValue()) : null
+            };
+            
+            // Send request to our backend proxy
+            fetch('/api-playground/execute', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Hide loading state
+                document.getElementById('loading-response').classList.add('hidden');
+                document.getElementById('response-container').classList.remove('hidden');
+                
+                // Set status badge
+                const statusBadge = document.getElementById('status-badge');
+                statusBadge.textContent = `Status: ${data.status}`;
+                
+                if (data.status >= 200 && data.status < 300) {
+                    statusBadge.classList.add('bg-green-900', 'text-green-200');
+                    statusBadge.classList.remove('bg-red-900', 'text-red-200', 'bg-yellow-900', 'text-yellow-200');
+                } else if (data.status >= 400) {
+                    statusBadge.classList.add('bg-red-900', 'text-red-200');
+                    statusBadge.classList.remove('bg-green-900', 'text-green-200', 'bg-yellow-900', 'text-yellow-200');
+                } else {
+                    statusBadge.classList.add('bg-yellow-900', 'text-yellow-200');
+                    statusBadge.classList.remove('bg-green-900', 'text-green-200', 'bg-red-900', 'text-red-200');
+                }
+                
+                // Set time badge
+                document.getElementById('time-badge').textContent = `Time: ${new Date().toLocaleTimeString()}`;
+                
+                // Set response headers
+                document.getElementById('response-headers').textContent = JSON.stringify(data.headers, null, 2);
+                
+                // Set response body
+                const responseBody = document.getElementById('response-body');
+                responseBody.textContent = JSON.stringify(data.data, null, 2);
+                
+                // Highlight syntax if Prism is available
+                if (typeof Prism !== 'undefined') {
+                    Prism.highlightElement(responseBody);
+                }
+                
+                // Add notification
+                if (typeof window.addNotification === 'function') {
+                    if (data.status >= 200 && data.status < 300) {
+                        window.addNotification('Request Successful', `Received ${data.status} response`);
+                    } else {
+                        window.addNotification('Request Failed', `Received ${data.status} error response`);
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('loading-response').classList.add('hidden');
+                document.getElementById('response-container').classList.remove('hidden');
+                
+                // Set error status
+                const statusBadge = document.getElementById('status-badge');
+                statusBadge.textContent = 'Error';
+                statusBadge.classList.add('bg-red-900', 'text-red-200');
+                
+                // Clear response headers
+                document.getElementById('response-headers').textContent = '';
+                
+                // Set error message
+                document.getElementById('response-body').textContent = JSON.stringify({
+                    error: 'Failed to send request',
+                    message: error.message
+                }, null, 2);
+                
+                // Add notification
+                if (typeof window.addNotification === 'function') {
+                    window.addNotification('Request Error', 'Failed to send API request');
+                }
+            });
+        });
+        
+        // Load the first template by default
+        if (document.querySelector('.api-template-item')) {
+            document.querySelector('.api-template-item').click();
+        }
+    });
+</script>
+{% endblock %} 

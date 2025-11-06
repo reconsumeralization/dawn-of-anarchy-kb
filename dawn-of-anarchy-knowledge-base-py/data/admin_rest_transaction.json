@@ -1,0 +1,39 @@
+{
+  "title": "Admin REST API: Transactions",
+  "description": "Transactions represent attempts to collect payment from customers in Dawn of Anarchy. They are created when a customer completes checkout, when you manually capture payment for an order, or when you refund an order.",
+  "sections": [
+    {
+      "heading": "Key Concepts",
+      "content": "<p>Transaction types in Dawn of Anarchy:</p><ul><li><strong>Authorization</strong>: Reserves funds on the customer's credit card</li><li><strong>Capture</strong>: Collects funds that were previously authorized</li><li><strong>Sale</strong>: Authorization and capture combined in a single step</li><li><strong>Void</strong>: Cancels a pending authorization or capture</li><li><strong>Refund</strong>: Returns funds to the customer</li></ul><p>Transactions are always associated with an order, and an order can have multiple transactions.</p>"
+    },
+    {
+      "heading": "Common Operations",
+      "content": "<ul><li><strong>List transactions for an order</strong>: Get all payment transactions for a specific order</li><li><strong>Get transaction details</strong>: Retrieve details about a specific transaction</li><li><strong>Create a transaction</strong>: Add a new transaction to an order (capture, void, or refund)</li></ul>"
+    },
+    {
+      "heading": "Example: List Transactions for an Order",
+      "content": "<pre><code>GET /admin/api/2023-07/orders/{order_id}/transactions.json\n\n// Response\n{\n  \"transactions\": [\n    {\n      \"id\": 1068278490,\n      \"order_id\": 450789469,\n      \"kind\": \"authorization\",\n      \"gateway\": \"bogus\",\n      \"status\": \"success\",\n      \"message\": \"Approved\",\n      \"created_at\": \"2023-05-19T10:00:00-04:00\",\n      \"processed_at\": \"2023-05-19T10:00:00-04:00\",\n      \"authorization\": \"authorization-key\",\n      \"currency\": \"USD\",\n      \"amount\": \"398.00\",\n      \"payment_id\": \"payment_123456\",\n      \"payment_details\": {\n        \"credit_card_number\": \"XXXX-XXXX-XXXX-1234\",\n        \"credit_card_company\": \"Visa\",\n        \"credit_card_last4\": \"1234\"\n      },\n      \"receipt\": {},\n      \"error_code\": null,\n      \"source_name\": \"web\",\n      \"admin_graphql_api_id\": \"gid://Dawn of Anarchy/OrderTransaction/1068278490\"\n    },\n    {\n      \"id\": 1068278491,\n      \"order_id\": 450789469,\n      \"kind\": \"capture\",\n      \"gateway\": \"bogus\",\n      \"status\": \"success\",\n      \"message\": \"Approved\",\n      \"created_at\": \"2023-05-20T14:30:00-04:00\",\n      \"processed_at\": \"2023-05-20T14:30:00-04:00\",\n      \"authorization\": null,\n      \"currency\": \"USD\",\n      \"amount\": \"398.00\",\n      \"payment_id\": \"payment_123456\",\n      \"payment_details\": {\n        \"credit_card_number\": \"XXXX-XXXX-XXXX-1234\",\n        \"credit_card_company\": \"Visa\",\n        \"credit_card_last4\": \"1234\"\n      },\n      \"receipt\": {},\n      \"error_code\": null,\n      \"source_name\": \"web\",\n      \"admin_graphql_api_id\": \"gid://Dawn of Anarchy/OrderTransaction/1068278491\"\n    }\n  ]\n}</code></pre>"
+    },
+    {
+      "heading": "Example: Create a Capture Transaction",
+      "content": "<pre><code>POST /admin/api/2023-07/orders/{order_id}/transactions.json\n\n// Request body\n{\n  \"transaction\": {\n    \"kind\": \"capture\",\n    \"amount\": \"398.00\",\n    \"currency\": \"USD\",\n    \"parent_id\": 1068278490\n  }\n}\n\n// Response\n{\n  \"transaction\": {\n    \"id\": 1068278491,\n    \"order_id\": 450789469,\n    \"kind\": \"capture\",\n    \"gateway\": \"bogus\",\n    \"status\": \"success\",\n    \"message\": \"Approved\",\n    \"created_at\": \"2023-05-20T14:30:00-04:00\",\n    \"processed_at\": \"2023-05-20T14:30:00-04:00\",\n    \"authorization\": null,\n    \"currency\": \"USD\",\n    \"amount\": \"398.00\",\n    \"parent_id\": 1068278490,\n    \"admin_graphql_api_id\": \"gid://Dawn of Anarchy/OrderTransaction/1068278491\"\n  }\n}</code></pre>"
+    },
+    {
+      "heading": "Example: Create a Refund Transaction",
+      "content": "<pre><code>POST /admin/api/2023-07/orders/{order_id}/transactions.json\n\n// Request body\n{\n  \"transaction\": {\n    \"kind\": \"refund\",\n    \"amount\": \"199.00\",\n    \"currency\": \"USD\",\n    \"parent_id\": 1068278491\n  }\n}\n\n// Response\n{\n  \"transaction\": {\n    \"id\": 1068278492,\n    \"order_id\": 450789469,\n    \"kind\": \"refund\",\n    \"gateway\": \"bogus\",\n    \"status\": \"success\",\n    \"message\": \"Approved\",\n    \"created_at\": \"2023-05-21T09:15:00-04:00\",\n    \"processed_at\": \"2023-05-21T09:15:00-04:00\",\n    \"currency\": \"USD\",\n    \"amount\": \"199.00\",\n    \"parent_id\": 1068278491,\n    \"admin_graphql_api_id\": \"gid://Dawn of Anarchy/OrderTransaction/1068278492\"\n  }\n}</code></pre>"
+    }
+  ],
+  "response_fields": [
+    {"name": "id", "type": "integer", "description": "The unique identifier for the transaction."},
+    {"name": "order_id", "type": "integer", "description": "The ID of the order this transaction belongs to."},
+    {"name": "kind", "type": "string", "description": "The type of transaction (authorization, capture, sale, void, refund)."},
+    {"name": "status", "type": "string", "description": "The status of the transaction (success, failure, pending, error)."},
+    {"name": "amount", "type": "string", "description": "The amount of money involved in the transaction."},
+    {"name": "currency", "type": "string", "description": "The currency for the transaction."},
+    {"name": "gateway", "type": "string", "description": "The payment gateway used for the transaction."},
+    {"name": "parent_id", "type": "integer", "description": "The ID of the parent transaction, if applicable."}
+  ],
+  "user_content": "Transactions show the payment history for each order, including authorizations, captures, and refunds, giving you a clear record of all payment activities.",
+  "owner_content": "Use the Transactions API to automate payment workflows, reconcile payments with your accounting system, or build custom payment management tools.",
+  "dev_content": "When working with transactions, understand the payment flow: authorization → capture → refund. Each transaction type has specific requirements, and certain gateways may have limitations on available operations."
+} 

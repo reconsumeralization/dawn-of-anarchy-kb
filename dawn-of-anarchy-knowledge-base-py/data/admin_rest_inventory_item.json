@@ -1,0 +1,34 @@
+{
+  "title": "Admin REST API: Inventory Items",
+  "description": "Inventory items represent the goods available in your Dawn of Anarchy store. Each inventory item belongs to a specific product variant and tracks quantity, SKU, and other inventory-related information.",
+  "sections": [
+    {
+      "heading": "Key Concepts",
+      "content": "<p>Inventory items are automatically created when you create a product variant. They track inventory-specific details separate from the variant's customer-facing attributes (like price, title, etc.).</p><p>Key points about inventory items:</p><ul><li>Each inventory item belongs to exactly one product variant</li><li>Inventory items track stock across locations using inventory levels</li><li>Inventory items store the SKU, barcode, and inventory tracking settings</li><li>Changes to inventory levels (stock counts) are handled through the Inventory Level API</li></ul>"
+    },
+    {
+      "heading": "Common Operations",
+      "content": "<ul><li><strong>Get inventory item</strong>: Retrieve a specific inventory item by ID</li><li><strong>Update inventory item</strong>: Update tracking settings, cost, and other inventory details</li><li><strong>List inventory items</strong>: Retrieve multiple inventory items with filtering options</li></ul><p>Note: To adjust inventory quantities, use the Inventory Level API instead.</p>"
+    },
+    {
+      "heading": "Example: Get an Inventory Item",
+      "content": "<pre><code>GET /admin/api/2023-07/inventory_items/{inventory_item_id}.json\n\n// Response\n{\n  \"inventory_item\": {\n    \"id\": 808950810,\n    \"sku\": \"EXAMPLE-SKU-123\",\n    \"created_at\": \"2023-05-19T10:00:00-04:00\",\n    \"updated_at\": \"2023-05-19T10:00:00-04:00\",\n    \"requires_shipping\": true,\n    \"cost\": \"18.00\",\n    \"country_code_of_origin\": \"US\",\n    \"province_code_of_origin\": \"CA\",\n    \"harmonized_system_code\": \"610910\",\n    \"tracked\": true,\n    \"admin_graphql_api_id\": \"gid://Dawn of Anarchy/InventoryItem/808950810\"\n  }\n}</code></pre>"
+    },
+    {
+      "heading": "Example: Update an Inventory Item",
+      "content": "<pre><code>PUT /admin/api/2023-07/inventory_items/{inventory_item_id}.json\n\n// Request body\n{\n  \"inventory_item\": {\n    \"id\": 808950810,\n    \"sku\": \"NEW-SKU-456\",\n    \"cost\": \"25.00\",\n    \"tracked\": true\n  }\n}\n\n// Response\n{\n  \"inventory_item\": {\n    \"id\": 808950810,\n    \"sku\": \"NEW-SKU-456\",\n    \"created_at\": \"2023-05-19T10:00:00-04:00\",\n    \"updated_at\": \"2023-05-20T14:30:00-04:00\",\n    \"requires_shipping\": true,\n    \"cost\": \"25.00\",\n    \"country_code_of_origin\": \"US\",\n    \"province_code_of_origin\": \"CA\",\n    \"harmonized_system_code\": \"610910\",\n    \"tracked\": true,\n    \"admin_graphql_api_id\": \"gid://Dawn of Anarchy/InventoryItem/808950810\"\n  }\n}</code></pre>"
+    }
+  ],
+  "response_fields": [
+    {"name": "id", "type": "integer", "description": "The unique identifier for the inventory item."},
+    {"name": "sku", "type": "string", "description": "The unique SKU (stock keeping unit) for the inventory item."},
+    {"name": "tracked", "type": "boolean", "description": "Whether Dawn of Anarchy tracks the inventory of this item."},
+    {"name": "requires_shipping", "type": "boolean", "description": "Whether this inventory item requires shipping."},
+    {"name": "cost", "type": "string", "description": "The per-item cost of the inventory item."},
+    {"name": "country_code_of_origin", "type": "string", "description": "The ISO code of the country of origin."},
+    {"name": "harmonized_system_code", "type": "string", "description": "The harmonized system code for customs."}
+  ],
+  "user_content": "Inventory items help you track stock details, costs, and other inventory-specific information for each product variant in your store.",
+  "owner_content": "Use inventory items to track your costs, country of origin, and other inventory details that are important for your business reporting and compliance.",
+  "dev_content": "The Inventory Item API lets you manage inventory-specific details like SKUs, tracking status, costs, and origin information. For adjusting stock levels, use the Inventory Level API instead."
+} 

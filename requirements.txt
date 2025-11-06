@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+pydantic[email]
+pydantic-settings
+structlog>=21.1.0
+slowapi>=0.1.5
+passlib[bcrypt,argon2] # Added previously for password hashing
+psycopg2-binary # For PostgreSQL connection
+alembic # For database migrations
+python-dotenv # For loading .env files
+redis>=4.2.0 # For Redis cache connection
+sqlalchemy>=1.4.0 # Required for database models and alembic 

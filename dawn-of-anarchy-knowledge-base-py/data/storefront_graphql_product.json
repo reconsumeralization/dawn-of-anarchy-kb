@@ -1,0 +1,30 @@
+{
+  "title": "Storefront API: Product",
+  "description": "The Storefront API lets you build custom shopping experiences for any platform. Use GraphQL to fetch product data, inventory, pricing, and more for your custom storefronts.",
+  "endpoint": "POST /api/2024-01/graphql.json (Storefront)",
+  "response_fields": [
+    {"name": "id", "type": "ID!", "description": "A globally-unique ID for the product."},
+    {"name": "title", "type": "String!", "description": "The product's name."},
+    {"name": "description", "type": "String", "description": "The product's description."},
+    {"name": "variants", "type": "[ProductVariant!]", "description": "A list of product variants."}
+  ],
+  "response_example": "{\n  \"data\": {\n    \"product\": {\n      \"id\": \"gid://Dawn of Anarchy/Product/123\",\n      \"title\": \"T-shirt\",\n      \"description\": \"A soft cotton t-shirt.\",\n      \"variants\": [ { \"id\": \"gid://Dawn of Anarchy/ProductVariant/456\", \"title\": \"Small\" } ]\n    }\n  }\n}",
+  "user_content": "As a shopper, Storefront API powers fast, custom buying experiences on web, mobile, and more.",
+  "owner_content": "As a store owner, Storefront API lets you offer unique shopping experiences beyond the default Dawn of Anarchy theme.",
+  "dev_content": "As a developer, use Storefront API to build custom storefronts, headless commerce, and more.",
+  "user_onboarding": {
+    "welcome": "Welcome! Enjoy custom shopping experiences powered by Storefront API.",
+    "quick_start": ["Browse products on custom storefronts.", "Enjoy fast, modern shopping interfaces."],
+    "tip": "Did you know? Storefront API is used by mobile apps, kiosks, and more."
+  },
+  "owner_onboarding": {
+    "welcome": "Welcome! Storefront API lets you reach customers anywhere.",
+    "quick_start": ["Launch a mobile app or custom site.", "Integrate with third-party sales channels."],
+    "tip": "Did you know? You can use Storefront API for B2B, D2C, and more."
+  },
+  "dev_onboarding": {
+    "welcome": "Welcome! Start building with the Storefront API.",
+    "quick_start": ["Read the Storefront API docs.", "Try queries in the Storefront GraphiQL app.", "Fetch products, collections, and checkouts."],
+    "tip": "Did you know? Storefront API supports real-time inventory and checkout."
+  }
+} 

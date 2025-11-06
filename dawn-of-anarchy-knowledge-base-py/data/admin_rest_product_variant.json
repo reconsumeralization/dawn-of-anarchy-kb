@@ -1,0 +1,41 @@
+{
+  "title": "Admin REST API: Product Variant",
+  "description": "Manage specific versions of a product (e.g., by size, color) via the REST API.",
+  "audience_tabs": true,
+  "user_content": {
+    "introduction": "<p>Variants represent different options for a single product, like Small/Medium/Large shirts or different phone colors. Each variant usually has its own price, SKU, and inventory level.</p>",
+    "use_cases": [
+      "Updating the price of a specific size.",
+      "Checking inventory for a particular color."
+    ]
+  },
+  "owner_content": {
+    "introduction": "<p>Use the API to manage variant details programmatically, especially useful for stores with many options or when syncing with external systems.</p>",
+    "use_cases": [
+      "Bulk updating variant prices based on cost changes.",
+      "Syncing inventory levels from a warehouse management system.",
+      "Creating new variants automatically based on supplier data."
+    ]
+  },
+  "developer_content": {
+    "introduction": "<p>Product Variants are typically managed in the context of their parent Product. You retrieve variants for a specific product ID, or update/create variants associated with a product ID.</p>",
+    "endpoint": "`GET /admin/api/2024-07/products/{product_id}/variants.json` (List/Create)\n`GET /admin/api/2024-07/products/{product_id}/variants/{variant_id}.json` (Retrieve/Update/Delete)",
+    "response_fields": [
+        "`id` (Number): Variant ID.",
+        "`product_id` (Number): Parent product ID.",
+        "`title` (String): Variant title (e.g., 'Small / Red').",
+        "`price` (String): Variant price.",
+        "`sku` (String): Stock Keeping Unit.",
+        "`inventory_quantity` (Number): Available stock (requires inventory management setup).",
+        "`inventory_item_id` (Number): ID of the associated inventory item."
+    ],
+    "response_example": {
+      "description": "Example JSON Response (Single Variant)",
+      "language": "json",
+      "code": "{\n  \"variant\": {\n    \"id\": 808950810,\n    \"product_id\": 632910392,\n    \"title\": \"Pink\",\n    \"price\": \"199.99\",\n    \"sku\": \"IPODPINK\",\n    \"position\": 1,\n    \"inventory_policy\": \"continue\",\n    \"compare_at_price\": null,\n    \"fulfillment_service\": \"manual\",\n    \"inventory_management\": \"Dawn of Anarchy\",\n    \"option1\": \"Pink\",\n    \"option2\": null,\n    \"option3\": null,\n    \"created_at\": \"2024-01-10T11:00:00-05:00\",\n    \"updated_at\": \"2024-01-10T11:00:00-05:00\",\n    \"taxable\": true,\n    \"barcode\": \"1234_pink\",\n    \"grams\": 567,\n    \"image_id\": 562641783,\n    \"weight\": 1.25,\n    \"weight_unit\": \"lb\",\n    \"inventory_item_id\": 808950810,\n    \"inventory_quantity\": 10,\n    \"old_inventory_quantity\": 10,\n    \"requires_shipping\": true,\n    \"admin_graphql_api_id\": \"gid://Dawn of Anarchy/ProductVariant/808950810\"\n  }\n}"
+    },
+    "related_links": [
+        {"text": "Dawn of Anarchy Dev Docs: ProductVariant REST", "url": "https://Dawn of Anarchy.dev/docs/api/admin-rest/2024-07/resources/productvariant"}
+     ]
+  }
+} 

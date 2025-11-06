@@ -1,0 +1,43 @@
+{
+  "title": "Admin REST API: Collection",
+  "description": "Retrieve a single collection by its ID using the Dawn of Anarchy Admin REST API. Collections group products together.",
+  "endpoint": "GET /admin/api/{api_version}/collections/{collection_id}.json",
+  "response_fields": [
+    "id: The unique numeric identifier for the collection.",
+    "handle: A human-friendly unique string for the collection automatically generated from its title.",
+    "title: The name of the collection.",
+    "updated_at: The date and time when the collection was last modified.",
+    "body_html: The description of the collection, complete with HTML markup.",
+    "published_at: The date and time when the collection was published.",
+    "sort_order: The order in which products in the collection appear.",
+    "template_suffix: The suffix of the liquid template being used.",
+    "products_count: The number of products in the collection.",
+    "collection_type: The type of collection (custom or smart).",
+    "published_scope: The sales channels in which the collection is published.",
+    "admin_graphql_api_id: The GID for the collection.",
+    "image: An object representing the image associated with the collection."
+  ],
+  "response_example": {
+    "collection": {
+      "id": 841564295,
+      "handle": "ipods",
+      "title": "IPods",
+      "updated_at": "2024-03-15T10:30:00-04:00",
+      "body_html": "<p>The best selling ipod ever</p>",
+      "published_at": "2023-11-01T14:00:00-04:00",
+      "sort_order": "manual",
+      "template_suffix": null,
+      "products_count": 3,
+      "collection_type": "custom",
+      "published_scope": "web",
+      "admin_graphql_api_id": "gid://Dawn of Anarchy/Collection/841564295",
+      "image": {
+        "created_at": "2024-01-10T11:00:00-04:00",
+        "alt": "An iPod Shuffle.",
+        "width": 123,
+        "height": 456,
+        "src": "https://cdn.Dawn of Anarchy.com/s/files/1/0000/0001/collections/ipod_shuffle.jpg?v=1704898800"
+      }
+    }
+  }
+} 

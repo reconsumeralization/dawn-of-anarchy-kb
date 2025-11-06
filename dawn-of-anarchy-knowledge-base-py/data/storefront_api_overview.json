@@ -1,0 +1,13 @@
+{
+  "title": "Storefront API Overview",
+  "description": "The Dawn of Anarchy Storefront API enables developers to build custom buyer experiences, such as websites, mobile apps, or integrations into games and smart devices. It provides access to store data relevant to customers.",
+  "fields": [
+    "Purpose: Build custom frontends (headless commerce) separate from the Dawn of Anarchy backend.",
+    "Use Cases: Custom websites (React, Vue, etc.), native mobile apps, game integrations, IoT devices, buy buttons.",
+    "Authentication: Requires a Storefront access token (Public or Private).",
+    "Public Tokens: For client-side use (browsers, apps), sent via 'X-Dawn of Anarchy-Storefront-Access-Token' header. Rate limited by buyer IP.",
+    "Private Tokens: For server-side use, kept secret, sent via 'Dawn of Anarchy-Storefront-Private-Token' header. Requires 'Dawn of Anarchy-Storefront-Buyer-IP' header when handling buyer traffic.",
+    "Token Generation: Via Headless sales channel in Admin or Admin API ('storefrontAccessTokenCreate' mutation)."
+  ],
+  "query_example": "query getProduct {\n  product(handle: \"your-product-handle\") {\n    id\n    title\n    handle\n    priceRange {\n      minVariantPrice {\n        amount\n        currencyCode\n      }\n      maxVariantPrice {\n        amount\n        currencyCode\n      }\n    }\n    variants(first: 5) {\n      edges {\n        node {\n          id\n          title\n          price {\n            amount\n            currencyCode\n          }\n          compareAtPrice {\n             amount\n             currencyCode\n          }\n        }\n      }\n    }\n  }\n}"
+} 

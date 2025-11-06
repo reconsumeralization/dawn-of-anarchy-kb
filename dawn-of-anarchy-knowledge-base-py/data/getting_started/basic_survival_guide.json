@@ -1,0 +1,29 @@
+{
+  "title": "Basic Survival Guide",
+  "description": "Essential tips and strategies for surviving your first few hours in the unforgiving landscape of Dawn of Anarchy.",
+  "tags": ["getting started", "survival", "beginner", "crafting", "combat"],
+  "sections": [
+    {
+      "heading": "Your First Hour: Priorities",
+      "content": "<p>When you first enter the world, your immediate priorities are: <strong>Water, Food, Shelter, and Basic Tools</strong>. Environmental hazards and potential threats are constant.</p><ol><li><strong>Scavenge:</strong> Immediately look for basic resources in your starting area - check containers, abandoned buildings, and natural sources.</li><li><strong>Hydration & Hunger:</strong> Find a water source (purify if necessary) and look for edible plants or easy-to-hunt small game.</li><li><strong>Basic Tool:</strong> Craft a simple stone axe or knife using scavenged stones and branches. This allows for better resource gathering and basic defense.</li><li><strong>Temporary Shelter:</strong> Find a defensible location (small building, cave) or craft a basic lean-to before nightfall or bad weather hits.</li></ol>"
+    },
+    {
+      "heading": "Finding Shelter and Building a Base Camp",
+      "content": "<p>A secure shelter is vital. Initially, any enclosed space offering protection from elements and sightlines is sufficient. Look for small, intact buildings, natural caves, or dense thickets.</p><p>Once you have basic tools, gather wood and fiber to craft a more permanent base camp. Consider:</p><ul><li><strong>Location:</strong> Near resources (water, wood, stone) but not easily visible from main paths.</li><li><strong>Defense:</strong> Natural chokepoints, elevated positions, or areas allowing for simple fortifications.</li><li><strong>Essentials:</strong> Start with a bedroll (respawn point), campfire (cooking, warmth, light), and storage containers.</li></ul>"
+    },
+    {
+      "heading": "Basic Crafting: Tools and Necessities",
+      "content": "<p>Crafting is essential for survival. Access the crafting menu (default key: C) to see available recipes based on the materials in your inventory.</p><p><strong>Early Game Crafting Priorities:</strong></p><ul><li><strong>Stone Hatchet/Pickaxe:</strong> For efficient wood and stone gathering.</li><li><strong>Campfire:</strong> Requires wood and stone. Used for cooking raw food and boiling water.</li><li><strong>Bandages:</strong> Crafted from cloth scraps (found or made from fiber). Essential for healing injuries.</li><li><strong>Basic Spear/Club:</strong> Simple melee weapons for defense against wildlife or opportunistic hostiles.</li><li><strong>Waterskin/Container:</strong> To carry water.</li></ul><p>Gather resources constantly and upgrade your tools as soon as possible.</p>",
+      "code_examples": [
+        {
+          "language": "text",
+          "code": "Recipe: Stone Hatchet = 1 Wood + 3 Stone + 1 Plant Fiber\nRecipe: Campfire = 5 Wood + 8 Stone\nRecipe: Bandage = 2 Cloth Scraps"
+        }
+      ]
+    },
+    {
+      "heading": "Dealing with Threats: Wildlife and Players",
+      "content": "<p>The world is dangerous. Be aware of your surroundings.</p><ul><li><strong>Wildlife:</strong> Some animals are passive, others aggressive. Avoid predators like mutated wolves or bears unless equipped to fight. Learn their patrol patterns and sound cues.</li><li><strong>Other Survivors (Players):</strong> Encounters can be unpredictable. Some may be friendly, others hostile (Kill-on-Sight). Avoid unnecessary confrontation when starting out. Use stealth (crouching) to move undetected.</li><li><strong>Combat Basics:</strong> If forced to fight, aim for the head. Use terrain to your advantage (cover, high ground). Know when to retreat – survival is key.</li></ul><p>Trust your instincts, and don't take unnecessary risks, especially when low on resources or health.</p>"
+    }
+  ]
+} 

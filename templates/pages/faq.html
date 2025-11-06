@@ -1,0 +1,322 @@
+{% extends "base.html" %}
+
+{% block title %}Frequently Asked Questions - Dawn of Anarchy Knowledge Base{% endblock %}
+
+{% block content %}
+<div class="faq-container">
+    <div class="faq-header">
+        <h1>Frequently Asked Questions</h1>
+        <p class="subtitle">Find answers to common questions about the Dawn of Anarchy Knowledge Base and APIs</p>
+    </div>
+
+    <div class="faq-search">
+        <form class="search-form" action="{{ url_for('search') }}" method="get">
+            <div class="search-input-container">
+                <input type="text" id="faq-search" placeholder="Search for questions...">
+                <button type="button"><i class="fas fa-search"></i></button>
+            </div>
+        </form>
+    </div>
+
+    <div class="faq-content">
+        <div class="faq-categories">
+            <div class="categories-tabs">
+                <button class="category-tab active" data-category="general">General</button>
+                <button class="category-tab" data-category="api">API Usage</button>
+                <button class="category-tab" data-category="account">Account Management</button>
+                <button class="category-tab" data-category="integration">Integrations</button>
+                <button class="category-tab" data-category="troubleshooting">Troubleshooting</button>
+            </div>
+        </div>
+
+        <div class="faq-list">
+            <div class="faq-category active" data-category="general">
+                <h2>General Questions</h2>
+                
+                <div class="accordion">
+                    {% for faq in general_faqs %}
+                    <div class="accordion-item fade-in-section">
+                        <button class="accordion-header">
+                            <span>{{ faq.question }}</span>
+                            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                {{ faq.answer|safe }}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="faq-category" data-category="api">
+                <h2>API Usage</h2>
+                
+                <div class="accordion">
+                    {% for faq in api_faqs %}
+                    <div class="accordion-item fade-in-section">
+                        <button class="accordion-header">
+                            <span>{{ faq.question }}</span>
+                            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                {{ faq.answer|safe }}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="faq-category" data-category="account">
+                <h2>Account Management</h2>
+                
+                <div class="accordion">
+                    {% for faq in account_faqs %}
+                    <div class="accordion-item fade-in-section">
+                        <button class="accordion-header">
+                            <span>{{ faq.question }}</span>
+                            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                {{ faq.answer|safe }}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="faq-category" data-category="integration">
+                <h2>Integrations</h2>
+                
+                <div class="accordion">
+                    {% for faq in integration_faqs %}
+                    <div class="accordion-item fade-in-section">
+                        <button class="accordion-header">
+                            <span>{{ faq.question }}</span>
+                            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                {{ faq.answer|safe }}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="faq-category" data-category="troubleshooting">
+                <h2>Troubleshooting</h2>
+                
+                <div class="accordion">
+                    {% for faq in troubleshooting_faqs %}
+                    <div class="accordion-item fade-in-section">
+                        <button class="accordion-header">
+                            <span>{{ faq.question }}</span>
+                            <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                {{ faq.answer|safe }}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-more-help">
+        <h2>Still Need Help?</h2>
+        <p>If you couldn't find the answer to your question, you can:</p>
+        <div class="help-options">
+            <a href="{{ url_for('ai_assistant_page') }}" class="help-option">
+                <div class="help-icon"><i class="fas fa-robot"></i></div>
+                <div class="help-text">
+                    <h3>Ask AI Assistant</h3>
+                    <p>Get instant answers from our AI-powered assistant</p>
+                </div>
+            </a>
+            <a href="/contact" class="help-option">
+                <div class="help-icon"><i class="fas fa-envelope"></i></div>
+                <div class="help-text">
+                    <h3>Contact Support</h3>
+                    <p>Reach out to our support team for personalized help</p>
+                </div>
+            </a>
+            <a href="/community" class="help-option">
+                <div class="help-icon"><i class="fas fa-users"></i></div>
+                <div class="help-text">
+                    <h3>Community Forums</h3>
+                    <p>Connect with other developers in our community</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Accordion functionality
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            const content = item.querySelector('.accordion-content');
+            
+            header.addEventListener('click', () => {
+                // Toggle current item
+                const isActive = item.classList.contains('active');
+                
+                if (isActive) {
+                    // Close if already open
+                    item.classList.remove('active');
+                    content.style.maxHeight = null;
+                } else {
+                    // Open the clicked item
+                    item.classList.add('active');
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                }
+            });
+        });
+        
+        // Category tabs
+        const categoryTabs = document.querySelectorAll('.category-tab');
+        const faqCategories = document.querySelectorAll('.faq-category');
+        
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const category = tab.getAttribute('data-category');
+                
+                // Update active tab
+                categoryTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show selected category
+                faqCategories.forEach(c => {
+                    if (c.getAttribute('data-category') === category) {
+                        c.classList.add('active');
+                    } else {
+                        c.classList.remove('active');
+                    }
+                });
+                
+                // Reset accordion states in the newly visible category
+                const visibleAccordionItems = document.querySelectorAll('.faq-category.active .accordion-item');
+                visibleAccordionItems.forEach(item => {
+                    item.classList.remove('active');
+                    item.querySelector('.accordion-content').style.maxHeight = null;
+                });
+            });
+        });
+        
+        // FAQ search functionality
+        const searchInput = document.getElementById('faq-search');
+        
+        searchInput.addEventListener('input', () => {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            
+            if (searchTerm.length < 2) {
+                // Reset visibility if search is cleared or too short
+                accordionItems.forEach(item => {
+                    item.classList.remove('hidden');
+                    item.classList.remove('search-match');
+                });
+                return;
+            }
+            
+            accordionItems.forEach(item => {
+                const question = item.querySelector('.accordion-header span').textContent.toLowerCase();
+                const answer = item.querySelector('.accordion-body').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.classList.remove('hidden');
+                    item.classList.add('search-match');
+                    
+                    // Highlight matching text in question
+                    const questionEl = item.querySelector('.accordion-header span');
+                    const questionText = questionEl.textContent;
+                    const regex = new RegExp(`(${searchTerm})`, 'gi');
+                    questionEl.innerHTML = questionText.replace(regex, '<mark>$1</mark>');
+                } else {
+                    item.classList.add('hidden');
+                    item.classList.remove('search-match');
+                }
+            });
+            
+            // Show categories that have matching questions
+            faqCategories.forEach(category => {
+                const hasVisibleItems = category.querySelectorAll('.accordion-item:not(.hidden)').length > 0;
+                
+                if (hasVisibleItems) {
+                    category.classList.add('active');
+                    
+                    // Update tab state
+                    const categoryId = category.getAttribute('data-category');
+                    categoryTabs.forEach(tab => {
+                        if (tab.getAttribute('data-category') === categoryId) {
+                            tab.classList.add('active');
+                        } else {
+                            tab.classList.remove('active');
+                        }
+                    });
+                } else {
+                    category.classList.remove('active');
+                }
+            });
+        });
+        
+        // Intersection Observer for fade-in animations
+        const fadeInSections = document.querySelectorAll('.fade-in-section');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        fadeInSections.forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Handle URL hash to open specific question
+        if (window.location.hash) {
+            const questionId = window.location.hash.substring(1);
+            const targetQuestion = document.getElementById(questionId);
+            
+            if (targetQuestion) {
+                // Show the category containing this question
+                const parentCategory = targetQuestion.closest('.faq-category');
+                const categoryId = parentCategory.getAttribute('data-category');
+                
+                // Activate the correct tab
+                categoryTabs.forEach(tab => {
+                    if (tab.getAttribute('data-category') === categoryId) {
+                        tab.click();
+                    }
+                });
+                
+                // Open the accordion
+                setTimeout(() => {
+                    targetQuestion.querySelector('.accordion-header').click();
+                    
+                    // Scroll to the question
+                    targetQuestion.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 100);
+            }
+        }
+    });
+</script>
+{% endblock %} 

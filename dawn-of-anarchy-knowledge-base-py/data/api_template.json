@@ -1,0 +1,150 @@
+{
+  "title": "API Endpoint Name",
+  "description": "A brief description of what this API endpoint does.",
+  "developer_content": {
+    "introduction": "<p>More detailed explanation of this API endpoint and its purpose. Include when to use it and key concepts.</p>",
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/v1/resource",
+        "description": "List all resources"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/resource",
+        "description": "Create a new resource"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/resource/{id}",
+        "description": "Get a specific resource by ID"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/resource/{id}",
+        "description": "Update a specific resource"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/resource/{id}",
+        "description": "Delete a specific resource"
+      }
+    ],
+    "code_examples": [
+      {
+        "name": "Python Example",
+        "language": "python",
+        "code": "import requests\n\nAPI_URL = \"https://api.example.com\"\nAPI_KEY = \"your_api_key\"\n\nheaders = {\n    \"Authorization\": f\"Bearer {API_KEY}\",\n    \"Content-Type\": \"application/json\"\n}\n\n# Get all resources\nresponse = requests.get(f\"{API_URL}/api/v1/resource\", headers=headers)\ndata = response.json()\nprint(f\"Found {len(data['data'])} resources\")\n\n# Get a specific resource\nresource_id = \"123456\"\nresponse = requests.get(f\"{API_URL}/api/v1/resource/{resource_id}\", headers=headers)\nresource = response.json()\nprint(f\"Resource name: {resource['name']}\")"
+      },
+      {
+        "name": "JavaScript Example",
+        "language": "javascript",
+        "code": "const API_URL = 'https://api.example.com';\nconst API_KEY = 'your_api_key';\n\nconst headers = {\n  'Authorization': `Bearer ${API_KEY}`,\n  'Content-Type': 'application/json'\n};\n\n// Get all resources\nfetch(`${API_URL}/api/v1/resource`, { headers })\n  .then(response => response.json())\n  .then(data => {\n    console.log(`Found ${data.data.length} resources`);\n  });\n\n// Get a specific resource\nconst resourceId = '123456';\nfetch(`${API_URL}/api/v1/resource/${resourceId}`, { headers })\n  .then(response => response.json())\n  .then(resource => {\n    console.log(`Resource name: ${resource.name}`);\n  });"
+      }
+    ],
+    "query_examples": [
+      {
+        "name": "Filtering Resources",
+        "language": "graphql",
+        "code": "query GetResources($status: String, $limit: Int) {\n  resources(status: $status, limit: $limit) {\n    id\n    name\n    status\n    created_at\n  }\n}"
+      }
+    ],
+    "response_fields": [
+      {
+        "field": "id",
+        "type": "string",
+        "description": "Unique identifier for the resource"
+      },
+      {
+        "field": "name",
+        "type": "string",
+        "description": "Name of the resource"
+      },
+      {
+        "field": "status",
+        "type": "string",
+        "description": "Current status of the resource (active, pending, archived)"
+      },
+      {
+        "field": "created_at",
+        "type": "datetime",
+        "description": "When the resource was created"
+      },
+      {
+        "field": "updated_at",
+        "type": "datetime",
+        "description": "When the resource was last updated"
+      }
+    ],
+    "response_examples": [
+      {
+        "name": "List Response",
+        "language": "json",
+        "code": "{\n  \"data\": [\n    {\n      \"id\": \"123456\",\n      \"name\": \"Example Resource\",\n      \"status\": \"active\",\n      \"created_at\": \"2023-06-15T10:30:00Z\",\n      \"updated_at\": \"2023-06-16T08:15:22Z\"\n    },\n    {\n      \"id\": \"789012\",\n      \"name\": \"Another Resource\",\n      \"status\": \"pending\",\n      \"created_at\": \"2023-06-14T14:22:10Z\",\n      \"updated_at\": \"2023-06-14T14:22:10Z\"\n    }\n  ],\n  \"meta\": {\n    \"total\": 42,\n    \"page\": 1,\n    \"per_page\": 25\n  }\n}"
+      },
+      {
+        "name": "Single Resource Response",
+        "language": "json",
+        "code": "{\n  \"id\": \"123456\",\n  \"name\": \"Example Resource\",\n  \"description\": \"This is a detailed description of the resource.\",\n  \"status\": \"active\",\n  \"metadata\": {\n    \"category\": \"sample\",\n    \"tags\": [\"example\", \"documentation\"]\n  },\n  \"created_at\": \"2023-06-15T10:30:00Z\",\n  \"updated_at\": \"2023-06-16T08:15:22Z\"\n}"
+      }
+    ],
+    "related_links": [
+      {
+        "text": "API Overview",
+        "url": "/concepts/api-overview"
+      },
+      {
+        "text": "Authentication",
+        "url": "/concepts/authentication"
+      },
+      {
+        "text": "Rate Limits",
+        "url": "/concepts/rate-limits"
+      }
+    ]
+  },
+  "owner_content": {
+    "introduction": "<p>As a business owner, this API endpoint allows you to manage your resources. Here are some benefits and use cases from a business perspective.</p>",
+    "use_cases": [
+      "Track inventory and manage stock levels",
+      "Automate resource allocation across your business",
+      "Generate reports on resource utilization"
+    ],
+    "example": {
+      "description": "Example integration with a business dashboard",
+      "language": "javascript",
+      "code": "// JavaScript code example for business dashboard\n// This would typically be used in your admin interface\nfetch('https://api.example.com/api/v1/resource/summary')\n  .then(response => response.json())\n  .then(data => {\n    displayResourceUtilization(data);\n    updateInventoryAlerts(data);\n  });"
+    }
+  },
+  "user_content": {
+    "introduction": "<p>This section explains how to use the resource API from an end-user perspective.</p>",
+    "use_cases": [
+      "View available resources in your account",
+      "Reserve resources for specific projects",
+      "Track resource usage history"
+    ],
+    "example": {
+      "description": "Example of checking resource availability",
+      "language": "javascript",
+      "code": "// JavaScript code for a user-facing application\nconst checkAvailability = async (resourceType) => {\n  const response = await fetch(`/api/resources?type=${resourceType}`);\n  const data = await response.json();\n  \n  if (data.available) {\n    showBookingForm(data.resources);\n  } else {\n    showNoAvailabilityMessage();\n  }\n};"
+    }
+  },
+  "sections": [
+    {
+      "heading": "Overview",
+      "content": "<p>The Resource API provides endpoints for managing your resources. This API follows REST principles and returns data in JSON format.</p>"
+    },
+    {
+      "heading": "Authentication",
+      "content": "<p>All API requests require authentication using an API key. Include your API key in the Authorization header as a Bearer token.</p>"
+    },
+    {
+      "heading": "Rate Limiting",
+      "content": "<p>API requests are rate limited to 100 requests per minute per API key. If you exceed this limit, you'll receive a 429 Too Many Requests response.</p>"
+    },
+    {
+      "heading": "Pagination",
+      "content": "<p>List endpoints return paginated results with 25 items per page by default. You can specify the page and per_page parameters to control pagination.</p>"
+    }
+  ]
+} 

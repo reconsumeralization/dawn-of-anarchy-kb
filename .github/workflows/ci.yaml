@@ -1,0 +1,279 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - 'feat/**'
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  lint-format:
+    name: Lint & Format Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11' # Specify desired Python version
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt # Assuming dev dependencies are separate
+      - name: Run Linters
+        run: |
+          flake8 src tests
+          black --check src tests
+          isort --check src tests
+
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    needs: lint-format # Run after linting passes, could also run in parallel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+      - name: Run Unit Tests
+        run: pytest tests/unit/
+        # Add coverage reporting here if needed
+        # run: pytest --cov=src --cov-report=xml tests/unit/
+      # - name: Upload coverage reports to Codecov
+      #   uses: codecov/codecov-action@v4
+      #   with:
+      #     token: ${{ secrets.CODECOV_TOKEN }} # Set this secret in GitHub repository settings
+      #     files: ./coverage.xml
+
+  # integration-tests: # Placeholder for future integration tests
+  #   name: Integration Tests
+  #   runs-on: ubuntu-latest
+  #   needs: [lint-format, unit-tests] # Depends on successful lint and unit tests
+  #   services: # Example using services for DB/Cache
+  #     postgres:
+  #       image: postgres:15
+  #       env:
+  #         POSTGRES_USER: testuser
+  #         POSTGRES_PASSWORD: testpassword
+  #         POSTGRES_DB: testdb
+  #       ports:
+  #         - 5432:5432
+  #       options: >- # Wait for DB to be ready
+  #         --health-cmd pg_isready
+  #         --health-interval 10s
+  #         --health-timeout 5s
+  #         --health-retries 5
+  #     redis:
+  #       image: redis:7
+  #       ports:
+  #         - 6379:6379
+  #       options: >-
+  #         --health-cmd "redis-cli ping"
+  #         --health-interval 10s
+  #         --health-timeout 5s
+  #         --health-retries 3
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - name: Set up Python
+  #       uses: actions/setup-python@v5
+  #       with:
+  #         python-version: '3.11'
+  #     - name: Install dependencies
+  #       run: |
+  #         python -m pip install --upgrade pip
+  #         pip install -r requirements.txt
+  #         pip install -r requirements-dev.txt
+  #     - name: Run Integration Tests
+  #       env:
+  #         # Pass connection details for services to tests
+  #         DATABASE_URL: postgresql://testuser:testpassword@localhost:5432/testdb
+  #         REDIS_URL: redis://localhost:6379/0
+  #       run: pytest tests/api/
+
+  security-scan:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    needs: [unit-tests] # Depends on successful unit tests (add integration-tests here when enabled)
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies for scanning
+        run: |
+          pip install bandit pip-audit safety
+          pip install -r requirements.txt # Need requirements for pip-audit & safety
+      - name: Run Bandit Scan (SAST)
+        run: bandit -r src -ll -ii # Report medium+ severity issues
+      - name: Run Pip Audit (Dependencies)
+        run: pip-audit
+      - name: Run Safety Scan (Dependencies)
+        run: bash ./scripts/security_check.sh # Added Safety check
+      # Trivy scan would typically run after the docker build step
+
+  build-docker:
+    name: Build Docker Image
+    runs-on: ubuntu-latest
+    needs: security-scan # Depends on successful security scan
+    outputs:
+      image_tag: ${{ steps.meta.outputs.tags }}
+      image_name: ${{ steps.meta.outputs.labels['org.opencontainers.image.title'] }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Log in to Docker Hub # Replace with your registry (ECR, GCR, etc.)
+        # if: github.event_name != 'pull_request' # Only log in on pushes, not PRs
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }} # Use repository secrets
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Extract metadata (tags, labels) for Docker
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ secrets.DOCKERHUB_USERNAME }}/multi-tenant-saas-api # Replace with your image name
+          tags: |
+            type=sha # Default tag: git sha
+            type=ref,event=branch
+            type=ref,event=pr
+            type=semver,pattern={{version}} # If using git tags for versions
+            type=raw,value=latest,enable=${{ github.ref == format('refs/heads/{0}', 'main') }} # Tag 'latest' on main branch push
+      - name: Build and push Docker image
+        id: build-and-push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: ${{ github.event_name != 'pull_request' }} # Push only on direct pushes, not PRs
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # Placeholder for Trivy Scan after build
+      # - name: Run Trivy vulnerability scanner
+      #   uses: aquasecurity/trivy-action@master
+      #   with:
+      #     image-ref: ${{ steps.meta.outputs.tags }} # Scan the tag that was just built
+      #     format: 'table'
+      #     exit-code: '1' # Fail build on critical/high vulnerabilities
+      #     ignore-unfixed: true
+      #     vuln-type: 'os,library'
+      #     severity: 'CRITICAL,HIGH'
+
+  # push-docker: # Included within build-docker job now with build-push-action
+  #   name: Push Docker Image
+  #   runs-on: ubuntu-latest
+  #   needs: build-docker
+  #   if: github.event_name != 'pull_request' # Only run on pushes to main/develop, not PRs
+  #   steps:
+  #     # Steps to log in to registry and push the image built in previous step
+  #     # Now handled by docker/build-push-action
+  #     - name: Echo Push
+  #       run: echo "Pushing image ${{ needs.build-docker.outputs.image_name }}:${{ needs.build-docker.outputs.image_tag }}"
+
+  generate-openapi:
+    name: Generate OpenAPI Spec
+    runs-on: ubuntu-latest
+    needs: build-docker # Needs the build step to potentially run generation script
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+          pip install uvicorn # Needed if running a script that imports app
+      - name: Generate OpenAPI JSON
+        # Option 1: Run a dedicated script (Recommended)
+        run: python ./scripts/generate_openapi.py # Assumes you create this script
+        # Option 2: Try to import app and print (More fragile)
+        # run: python -c "from main import app; import json; print(json.dumps(app.openapi()))" > openapi.json
+      - name: Upload OpenAPI specification
+        uses: actions/upload-artifact@v4
+        with:
+          name: openapi-spec
+          path: openapi.json # Path where the spec was saved
+
+  # New Job: Generate SDKs and Postman Collection
+  generate-dx-artifacts:
+    name: Generate DX Artifacts
+    runs-on: ubuntu-latest
+    needs: generate-openapi # Depends on openapi.json being available
+    steps:
+      - uses: actions/checkout@v4
+      # Download the OpenAPI spec artifact produced by the previous job
+      - name: Download OpenAPI Specification
+        uses: actions/download-artifact@v4
+        with:
+          name: openapi-spec
+          path: .
+
+      # Install validation dependency
+      - name: Install OpenAPI Validator
+        run: pip install openapi-spec-validator
+
+      # Validate the spec
+      - name: Validate OpenAPI Specification
+        run: openapi-spec-validator openapi.json
+
+      # Setup environment needed for generators (Node.js for Postman, Java for OpenAPI Gen)
+      # Example: Setup Java (required by openapi-generator-cli)
+      - name: Set up JDK 11
+        uses: actions/setup-java@v4
+        with:
+          java-version: '11'
+          distribution: 'temurin' # Choose a distribution
+
+      # Example: Setup Node.js (required by openapi-to-postmanv2)
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18' # Specify Node.js version
+
+      # Install generators (using npm for postman converter)
+      # openapi-generator-cli might be installed globally via other means or Docker used
+      - name: Install Postman converter
+        run: npm install -g openapi-to-postmanv2
+      # Example: Install openapi-generator-cli if needed (adjust based on preferred installation method)
+      # - name: Install OpenAPI Generator CLI
+      #   run: # Command to install the CLI tool
+
+      # Generate SDKs using the script
+      # Assuming openapi-generator-cli is available in PATH or using Docker method from script
+      - name: Generate Client SDKs
+        run: bash ./scripts/generate_sdks.sh
+
+      # Generate Postman Collection
+      - name: Generate Postman Collection
+        run: openapi2postmanv2 -s openapi.json -o documentation/api/postman_collection.json -p
+
+      # Upload generated artifacts
+      - name: Upload SDK Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-sdks
+          path: "sdks/"
+
+      - name: Upload Postman Collection Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: postman-collection
+          path: "documentation/api/postman_collection.json"

@@ -1,0 +1,36 @@
+{
+  "title": "Admin GraphQL API: Inventory Items",
+  "description": "Inventory items in the Dawn of Anarchy GraphQL API let you manage inventory-specific information such as SKUs, barcodes, and inventory tracking settings for product variants.",
+  "sections": [
+    {
+      "heading": "Key Concepts",
+      "content": "<p>In the GraphQL API, inventory items are represented by the <code>InventoryItem</code> object. Key points:</p><ul><li>Each inventory item is associated with exactly one product variant</li><li>Inventory quantities are managed through the <code>InventoryLevel</code> object</li><li>Inventory items store metadata like SKU, cost, country of origin, etc.</li></ul>"
+    },
+    {
+      "heading": "Common Operations",
+      "content": "<h4>Queries</h4><ul><li><strong>inventoryItem</strong>: Retrieve a single inventory item by ID</li><li><strong>inventoryItems</strong>: Retrieve a list of inventory items, with filtering options</li></ul><h4>Mutations</h4><ul><li><strong>inventoryItemUpdate</strong>: Update an inventory item's properties</li></ul><p>Note: For adjusting inventory quantities, use <code>inventoryBulkAdjust</code> or related mutations.</p>"
+    },
+    {
+      "heading": "Example: Query an Inventory Item",
+      "content": "<pre><code>query {\n  inventoryItem(id: \"gid://Dawn of Anarchy/InventoryItem/808950810\") {\n    id\n    sku\n    tracked\n    createdAt\n    updatedAt\n    requiresShipping\n    cost {\n      amount\n      currencyCode\n    }\n    countryCodeOfOrigin\n    provinceCodeOfOrigin\n    harmonizedSystemCode\n    inventoryLevels(first: 5) {\n      edges {\n        node {\n          id\n          available\n          location {\n            name\n          }\n        }\n      }\n    }\n  }\n}</code></pre>"
+    },
+    {
+      "heading": "Example: Update an Inventory Item",
+      "content": "<pre><code>mutation {\n  inventoryItemUpdate(input: {\n    id: \"gid://Dawn of Anarchy/InventoryItem/808950810\"\n    sku: \"NEW-SKU-GRAPHQL\"\n    cost: {\n      amount: 25.00\n      currencyCode: USD\n    }\n    tracked: true\n    countryCodeOfOrigin: \"US\"\n  }) {\n    inventoryItem {\n      id\n      sku\n      tracked\n      cost {\n        amount\n        currencyCode\n      }\n      countryCodeOfOrigin\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}</code></pre>"
+    },
+    {
+      "heading": "Inventory Item Fields",
+      "content": "<ul><li><strong>id</strong>: The unique identifier (GraphQL global ID)</li><li><strong>sku</strong>: The Stock Keeping Unit (string)</li><li><strong>tracked</strong>: Whether inventory is tracked for this item (boolean)</li><li><strong>requiresShipping</strong>: Whether this item requires shipping (boolean)</li><li><strong>cost</strong>: The per-unit cost (MoneyV2 object with amount and currencyCode)</li><li><strong>countryCodeOfOrigin</strong>: The ISO code of the country of origin (string)</li><li><strong>harmonizedSystemCode</strong>: Customs tariff code (string)</li><li><strong>inventoryLevels</strong>: Connection to inventory levels for this item</li></ul>"
+    }
+  ],
+  "code_examples": [
+    {
+      "title": "Query multiple inventory items",
+      "language": "graphql",
+      "code": "query {\n  inventoryItems(first: 10, query: \"sku:EXAMPLE*\") {\n    edges {\n      node {\n        id\n        sku\n        tracked\n        inventoryLevels(first: 3) {\n          edges {\n            node {\n              available\n              location {\n                name\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}"
+    }
+  ],
+  "user_content": "Inventory items in the GraphQL API allow you to manage product stock details and other inventory-specific information across your store.",
+  "owner_content": "The GraphQL Inventory Item API gives you fine-grained control over inventory metadata like SKUs, costs, and customs information that is essential for managing your business.",
+  "dev_content": "Use the GraphQL InventoryItem type to manage inventory metadata. For inventory quantities, use the InventoryLevel type and related mutations for adjustment operations."
+} 

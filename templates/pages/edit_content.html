@@ -1,0 +1,136 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Editing: {{ title }}{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold mb-4 text-red-600 dark:text-red-500">Editing: {{ title }}</h1>
+    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Content ID: {{ content_id }}</p>
+    
+    <div class="mb-4 p-3 bg-yellow-100 dark:bg-yellow-900 border border-yellow-300 dark:border-yellow-700 rounded-md text-yellow-800 dark:text-yellow-200 text-sm">
+        <i class="fas fa-exclamation-triangle mr-2"></i>
+        <strong>Warning:</strong> Basic real-time editing enabled. Concurrent edits are not conflict-proof and may overwrite each other. Save frequently or coordinate with collaborators.
+    </div>
+
+    <div>
+        <label for="content-editor" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Edit Content (JSON):</label>
+        <textarea id="content-editor" 
+                  class="w-full h-96 p-3 font-mono text-sm bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-red-500 focus:border-red-500 text-gray-900 dark:text-gray-100"
+                  spellcheck="false">{{ initial_content }}</textarea>
+    </div>
+
+    <div class="mt-4">
+        <button id="save-button" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-md transition-colors disabled:opacity-50">
+            Save Changes (Manual - Not Implemented)
+        </button>
+        <span id="status-indicator" class="ml-4 text-sm text-gray-500 dark:text-gray-400 italic"></span>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }} 
+<!-- Ensure Socket.IO client is loaded via base.html -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const editor = document.getElementById('content-editor');
+        const statusIndicator = document.getElementById('status-indicator');
+        const contentId = {{ content_id | tojson }};
+        let socket = null;
+        let debounceTimeout;
+
+        function setStatus(message, type = 'info') {
+             if (!statusIndicator) return;
+             statusIndicator.textContent = message;
+             let baseClass = 'ml-4 text-sm';
+             let colorClass = 'text-gray-500 dark:text-gray-400'; // Default info
+             if (type === 'success') colorClass = 'text-green-500';
+             else if (type === 'error') colorClass = 'text-red-500';
+             else if (type === 'update') colorClass = 'text-blue-500';
+             statusIndicator.className = `${baseClass} ${colorClass}`;
+        }
+
+        function connectSocket() {
+            if (typeof io === 'undefined') {
+                console.error('Socket.IO client not loaded!');
+                setStatus('Error: Socket.IO client not found.', 'error');
+                return;
+            }
+            
+            socket = io(); // Connect
+
+            socket.on('connect', () => {
+                console.log('Socket connected for editing:', socket.id);
+                setStatus('Connected.', 'success');
+                socket.emit('join_edit_room', { content_id: contentId });
+            });
+
+            socket.on('disconnect', () => {
+                console.log('Socket disconnected.');
+                setStatus('Disconnected.', 'error');
+            });
+
+            socket.on('connect_error', (err) => {
+                console.error('Socket connection error:', err);
+                setStatus('Connection error.', 'error');
+            });
+
+            // Listen for content updates from others
+            socket.on('content_update', (data) => {
+                console.log('Received content update from server');
+                if (editor.value !== data.content) {
+                    const start = editor.selectionStart;
+                    const end = editor.selectionEnd;
+                    editor.value = data.content;
+                    editor.setSelectionRange(start, end);
+                    setStatus('Content updated by another user.', 'update');
+                    // Revert status after a delay
+                    setTimeout(() => { setStatus('Connected.', 'success'); }, 3000);
+                }
+            });
+        }
+
+        // --- Event Listeners ---
+        if (editor) {
+            editor.addEventListener('input', () => {
+                clearTimeout(debounceTimeout);
+                setStatus('Typing...', 'info');
+
+                debounceTimeout = setTimeout(() => {
+                    if (socket && socket.connected) {
+                        const currentContent = editor.value;
+                        console.log('Sending content change to server');
+                        socket.emit('content_change', {
+                            content_id: contentId,
+                            content: currentContent
+                        });
+                        setStatus('Changes sent.', 'info');
+                        // Revert status after a delay
+                        setTimeout(() => { setStatus('Connected.', 'success'); }, 2000);
+                    } else {
+                        console.warn('Socket not connected, cannot send changes.');
+                        setStatus('Cannot send (disconnected).', 'error');
+                    }
+                }, 750); // Debounce time (ms)
+            });
+        }
+        
+        // Handle leaving the page
+        window.addEventListener('beforeunload', () => {
+             if (socket && socket.connected) {
+                 console.log('Leaving edit room:', contentId);
+                 socket.emit('leave_edit_room', { content_id: contentId });
+                 socket.disconnect(); // Optional: explicitly disconnect
+             }
+        });
+
+        // Initial connection
+        connectSocket();
+
+        // TODO: Implement manual save button logic
+        // const saveButton = document.getElementById('save-button');
+        // saveButton.addEventListener('click', () => { ... });
+    });
+</script>
+{% endblock %} 

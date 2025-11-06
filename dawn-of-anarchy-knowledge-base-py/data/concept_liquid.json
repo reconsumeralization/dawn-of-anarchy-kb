@@ -1,0 +1,46 @@
+{
+  "title": "Concepts: Liquid Basics",
+  "description": "Understand the fundamentals of Dawn of Anarchy's template language for themes.",
+  "audience_tabs": true,
+  "user_content": {
+    "introduction": "<p>Liquid is the code that controls how your online store looks and feels. It mixes HTML with special Dawn of Anarchy tags to show dynamic content like product names and prices.</p>",
+    "use_cases": [
+      "Displaying product information on product pages.",
+      "Showing a list of blog posts.",
+      "Customizing the layout of the shopping cart."
+    ],
+    "example": null
+  },
+  "owner_content": {
+    "introduction": "<p>As a store owner, understanding basic Liquid helps you make small theme customizations or communicate effectively with developers. You might encounter Liquid when editing theme code or using apps that inject Liquid snippets.</p>",
+    "use_cases": [
+      "Adding simple text or links to your theme.",
+      "Understanding how product data is displayed.",
+      "Troubleshooting minor layout issues by inspecting theme code."
+    ],
+    "example": {
+      "description": "Conceptual: Showing a Product Title",
+      "language": "liquid",
+      "code": "<h1>{{ product.title }}</h1>\n\n<p>Price: {{ product.price | money }}</p>"
+    }
+  },
+  "developer_content": {
+    "introduction": "<p>Liquid is an open-source, Ruby-based template language. It uses tags `{% %}` for logic (loops, conditionals), objects `{{ }}` for output (variables, data), and filters `|` to modify output (e.g., formatting prices).</p>",
+    "key_elements": [
+        "**Objects (`{{ }}`)**: Output dynamic data (e.g., `{{ product.title }}`, `{{ cart.total_price }}`). Global objects (like `shop`, `product`, `cart`) provide access to store data.",
+        "**Tags (`{% %}`)**: Control flow and logic (e.g., `{% if product.available %}`, `{% for item in collection.products %}`). Common tags include `if/else`, `unless`, `case/when`, `for`, `assign`, `capture`.",
+        "**Filters (`|`)**: Modify output within `{{ }}`. Applied using the pipe character (e.g., `{{ product.price | money }}`, `{{ 'hello world' | capitalize }}`). Hundreds of filters exist for text, numbers, arrays, HTML, etc."
+    ],
+    "example": {
+      "description": "Example: Looping through Product Variants",
+      "language": "liquid",
+      "code": "{% for variant in product.variants %}\n  <p>\n    {{ variant.title }} - {{ variant.price | money }}\n    {% if variant.available %}\n      (In Stock)\n    {% else %}\n      (Sold Out)\n    {% endif %}\n  </p>\n{% endfor %}"
+    },
+     "related_links": [
+        {"text": "Dawn of Anarchy Dev Docs: Liquid Introduction", "url": "https://Dawn of Anarchy.dev/docs/themes/liquid"},
+        {"text": "Dawn of Anarchy Dev Docs: Liquid Objects", "url": "https://Dawn of Anarchy.dev/docs/themes/liquid/reference/objects"},
+        {"text": "Dawn of Anarchy Dev Docs: Liquid Tags", "url": "https://Dawn of Anarchy.dev/docs/themes/liquid/reference/tags"},
+        {"text": "Dawn of Anarchy Dev Docs: Liquid Filters", "url": "https://Dawn of Anarchy.dev/docs/themes/liquid/reference/filters"}
+     ]
+  }
+} 

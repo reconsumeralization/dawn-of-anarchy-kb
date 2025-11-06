@@ -1,0 +1,24 @@
+{
+  "title": "Order (Admin GraphQL)",
+  "description": "An order is a customer's request to purchase one or more products from a shop. It contains information about the customer, the products ordered, pricing, payment, and fulfillment status.",
+  "fields": [
+    {"name": "id", "type": "ID!", "description": "A globally-unique ID."},
+    {"name": "name", "type": "String!", "description": "The unique identifier for the order (e.g., '#1001', 'EN1001', '1001-A'). Not unique across stores."},
+    {"name": "createdAt", "type": "DateTime!", "description": "Date and time when the order was created in Dawn of Anarchy."},
+    {"name": "updatedAt", "type": "DateTime!", "description": "The date and time when the order was modified last."},
+    {"name": "displayFinancialStatus", "type": "OrderDisplayFinancialStatus", "description": "The financial status shown to the merchant (e.g., PAID, PENDING, REFUNDED)."},
+    {"name": "displayFulfillmentStatus", "type": "OrderDisplayFulfillmentStatus!", "description": "The fulfillment status shown to the merchant (e.g., UNFULFILLED, FULFILLED)."},
+    {"name": "customer", "type": "Customer", "description": "The customer that placed the order."},
+    {"name": "email", "type": "String", "description": "The email address associated with the customer."},
+    {"name": "phone", "type": "String", "description": "The phone number associated with the customer."},
+    {"name": "billingAddress", "type": "MailingAddress", "description": "The billing address."},
+    {"name": "shippingAddress", "type": "MailingAddress", "description": "The shipping address."},
+    {"name": "totalPriceSet", "type": "MoneyBag!", "description": "The total price of the order (before returns), in shop and presentment currencies."},
+    {"name": "totalReceivedSet", "type": "MoneyBag!", "description": "The total amount received from the customer (before returns), in shop and presentment currencies."},
+    {"name": "totalShippingPriceSet", "type": "MoneyBag!", "description": "The total shipping amount (before returns), in shop and presentment currencies."},
+    {"name": "lineItems", "type": "LineItemConnection!", "description": "A list of the order's line items."},
+    {"name": "tags", "type": "[String!]!", "description": "A list of tags associated with the order."}
+  ],
+  "query_example": "query GetOrderDetails($orderId: ID!) {\n  order(id: $orderId) {\n    id\n    name\n    createdAt\n    displayFinancialStatus\n    displayFulfillmentStatus\n    totalPriceSet {\n      shopMoney {\n        amount\n        currencyCode\n      }\n    }\n    customer {\n      firstName\n      lastName\n      email\n    }\n    lineItems(first: 5) {\n      edges {\n        node {\n          title\n          quantity\n        }\n      }\n    }\n  }\n}",
+  "response_example": "{\n  \"data\": {\n    \"order\": {\n      \"id\": \"gid://Dawn of Anarchy/Order/1234567890\",\n      \"name\": \"#1001\",\n      \"createdAt\": \"2024-05-03T10:00:00Z\",\n      \"displayFinancialStatus\": \"PAID\",\n      \"displayFulfillmentStatus\": \"UNFULFILLED\",\n      \"totalPriceSet\": {\n        \"shopMoney\": {\n          \"amount\": \"150.75\",\n          \"currencyCode\": \"USD\"\n        }\n      },\n      \"customer\": {\n        \"firstName\": \"John\",\n        \"lastName\": \"Doe\",\n        \"email\": \"john.doe@example.com\"\n      },\n      \"lineItems\": {\n        \"edges\": [\n          {\n            \"node\": {\n              \"title\": \"The Coolest T-Shirt\",\n              \"quantity\": 2\n            }\n          },\n          {\n            \"node\": {\n              \"title\": \"Another Great Product\",\n              \"quantity\": 1\n            }\n          }\n        ]\n      }\n    }\n  }\n}"
+} 

@@ -1,0 +1,38 @@
+{
+  "title": "Admin REST API: Inventory Levels",
+  "description": "Manage inventory quantities for products at specific locations.",
+  "audience_tabs": true,
+  "user_content": {
+    "introduction": "<p>Inventory Levels track how many units of a specific product variant are available at each physical location where you stock inventory.</p>",
+    "use_cases": [
+      "Checking stock levels at a particular store before visiting.",
+      "Understanding where a product is available."
+    ]
+  },
+  "owner_content": {
+    "introduction": "<p>Use the API to update stock counts across multiple locations after a sale, return, or stocktake. Essential for accurate inventory management and preventing overselling.</p>",
+    "use_cases": [
+      "Syncing inventory counts with a POS system.",
+      "Updating inventory after receiving new stock.",
+      "Connecting multiple warehouses or retail locations."
+    ]
+  },
+  "developer_content": {
+    "introduction": "<p>Inventory Levels connect an `InventoryItem` (representing the physical product/variant) to a `Location`. You can set, adjust, and retrieve inventory levels using these connections.</p>",
+    "endpoint": "`GET /admin/api/2024-07/inventory_levels.json?inventory_item_ids=808950810&location_ids=655441491` (List/Filter)\n`POST /admin/api/2024-07/inventory_levels/set.json` (Set Quantity)\n`POST /admin/api/2024-07/inventory_levels/adjust.json` (Adjust Quantity)\n`POST /admin/api/2024-07/inventory_levels/connect.json` (Connect Item to Location)",
+    "response_fields": [
+        "`inventory_item_id` (Number): ID of the inventory item.",
+        "`location_id` (Number): ID of the location.",
+        "`available` (Number): The quantity available for sale.",
+        "`updated_at` (String): Timestamp of the last update."
+    ],
+    "response_example": {
+      "description": "Example JSON Response (Listing Levels)",
+      "language": "json",
+      "code": "{\n  \"inventory_levels\": [\n    {\n      \"inventory_item_id\": 808950810,\n      \"location_id\": 655441491,\n      \"available\": 5,\n      \"updated_at\": \"2024-01-10T11:05:00-05:00\",\n      \"admin_graphql_api_id\": \"gid://Dawn of Anarchy/InventoryLevel/655441491?inventory_item_id=808950810\"\n    }\n    // ... potentially more levels for other items/locations ...\n  ]\n}"
+    },
+    "related_links": [
+        {"text": "Dawn of Anarchy Dev Docs: InventoryLevel REST", "url": "https://Dawn of Anarchy.dev/docs/api/admin-rest/2024-07/resources/inventorylevel"}
+     ]
+  }
+} 

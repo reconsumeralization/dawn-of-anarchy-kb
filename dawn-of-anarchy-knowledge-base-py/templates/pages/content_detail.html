@@ -1,0 +1,67 @@
+{% extends "layout/base.html" %}
+
+{% block title %}{{ content.title }} - Dawn of Anarchy KB{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8 fade-in">
+    <article class="bg-gray-800 shadow-lg rounded-lg overflow-hidden p-6 md:p-8">
+        <h1 class="text-3xl md:text-4xl font-bold text-primary mb-4">{{ content.title }}</h1>
+        
+        {% if content.description %}
+        <p class="text-lg text-gray-300 mb-6 italic">{{ content.description }}</p>
+        {% endif %}
+        
+        {% if content.tags %}
+        <div class="mb-6">
+            <span class="font-semibold text-gray-400">Tags:</span>
+            {% for tag in content.tags %}
+            <span class="inline-block bg-gray-700 rounded-full px-3 py-1 text-sm font-semibold text-gray-300 mr-2 mb-2">{{ tag }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <hr class="border-gray-700 my-6">
+
+        {% if content.sections %}
+        <div class="space-y-8">
+            {% for section in content.sections %}
+            <section id="section-{{ loop.index0 }}" class="scroll-mt-20">
+                <h2 class="text-2xl font-semibold text-accent mb-3">{{ section.heading }}</h2>
+                <div class="prose prose-invert max-w-none text-gray-300">
+                    {{ section.content | safe }}
+                </div>
+                {% if section.code_examples %}
+                <div class="mt-4 space-y-4">
+                    {% for example in section.code_examples %}
+                    <div class="bg-gray-900 rounded-md overflow-hidden">
+                        <div class="bg-gray-700 px-4 py-2 text-sm font-semibold text-gray-300">
+                            Example{% if example.language %} ({{ example.language }}){% endif %}
+                        </div>
+                        <pre><code class="language-{{ example.language or 'plaintext' }} p-4 block overflow-x-auto">{{ example.code }}</code></pre>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                 {% if section.video_id and videos_by_id and videos_by_id[section.video_id] %}
+                    {% set video = videos_by_id[section.video_id] %}
+                    <div class="mt-4 p-4 bg-gray-700 rounded-lg flex items-start space-x-4">
+                        <img src="{{ url_for('static', filename='media/videos/thumbnails/' + video.thumbnail) }}" alt="Video thumbnail for {{ video.title }}" class="w-32 h-auto rounded flex-shrink-0">
+                        <div>
+                            <h4 class="font-semibold text-lg text-accent">Related Video: {{ video.title }}</h4>
+                            <p class="text-sm text-gray-300 mb-2">{{ video.description }}</p>
+                            <a href="{{ video.url }}" target="_blank" class="inline-block bg-primary hover:bg-primary-dark text-white font-bold py-1 px-3 rounded text-sm transition duration-300">
+                                Watch Now
+                            </a>
+                        </div>
+                    </div>
+                {% endif %}
+            </section>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-gray-400">This page currently has no content sections.</p>
+        {% endif %}
+
+    </article>
+</div>
+{% endblock %} 

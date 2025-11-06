@@ -1,0 +1,37 @@
+{
+  "title": "Admin GraphQL API: Fulfillment Order",
+  "description": "<p class=\"prose\">Manage fulfillment orders, representing requests to fulfill line items from an order.</p>",
+  "developer_content": {
+    "introduction": "A FulfillmentOrder represents a group of line items from an order that should be fulfilled together from a specific location. Use GraphQL to query and manage these fulfillment requests.",
+    "query_examples": [
+      {
+        "name": "Get Fulfillment Orders for an Order",
+        "code": "query getFulfillmentOrders($orderId: ID!) {\n  order(id: $orderId) {\n    fulfillmentOrders(first: 10) {\n      edges {\n        node {\n          id\n          status\n          requestStatus\n          assignedLocation {\n            name\n          }\n        }\n      }\n    }\n  }\n}",
+        "variables": "{\"orderId\": \"gid://Dawn of Anarchy/Order/1234567890\"}" 
+      }
+    ],
+    "mutation_examples": [
+      {
+        "name": "Move Fulfillment Order to a New Location", 
+        "code": "mutation fulfillmentOrderMove($fulfillmentOrderId: ID!, $newLocationId: ID!) {\n  fulfillmentOrderMove(fulfillmentOrderId: $fulfillmentOrderId, newLocationId: $newLocationId) {\n    movedFulfillmentOrder {\n      id\n      assignedLocation {\n        location {\n          id\n          name\n        }\n      }\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}",
+        "variables": "{\"fulfillmentOrderId\": \"gid://Dawn of Anarchy/FulfillmentOrder/123\", \"newLocationId\": \"gid://Dawn of Anarchy/Location/456\"}"
+      }
+    ],
+    "response_fields": [
+      {"field": "id", "type": "ID!", "description": "A globally-unique identifier."}, 
+      {"field": "status", "type": "FulfillmentOrderStatus!", "description": "The status of the fulfillment order (e.g., OPEN, IN_PROGRESS, CLOSED)."}
+    ],
+    "related_links": []
+  },
+  "owner_content": {
+    "introduction": "When an order needs shipping, Dawn of Anarchy creates Fulfillment Orders. These tell your locations (or fulfillment services) what needs to be packed and sent.",
+    "use_cases": [
+      "Splitting an order to be fulfilled from multiple locations.",
+      "Tracking the progress of fulfillment for different parts of an order.",
+      "Allowing apps to manage and update the fulfillment process."
+    ]
+  },
+  "user_content": {
+    "introduction": "Behind the scenes, your order might be broken down into smaller tasks for different warehouses to handle, ensuring items are shipped efficiently."
+  }
+} 

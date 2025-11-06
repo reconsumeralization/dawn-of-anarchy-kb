@@ -1,0 +1,17 @@
+{
+  "title": "Customer (Admin GraphQL)",
+  "description": "The Customer object represents a person who has interacted with your Dawn of Anarchy store, such as making a purchase or creating an account. This resource allows you to query, update, and manage customer data programmatically.",
+  "fields": [
+    {"name": "id", "type": "ID!", "description": "A globally-unique ID for the customer."},
+    {"name": "firstName", "type": "String", "description": "The customer's first name."},
+    {"name": "lastName", "type": "String", "description": "The customer's last name."},
+    {"name": "displayName", "type": "String!", "description": "The full name of the customer, or their email/phone if name is not available."},
+    {"name": "email", "type": "String", "description": "The customer's email address."},
+    {"name": "phone", "type": "String", "description": "The customer's phone number."},
+    {"name": "createdAt", "type": "DateTime!", "description": "The date and time when the customer was added to the store."},
+    {"name": "updatedAt", "type": "DateTime!", "description": "The date and time when the customer was last updated."},
+    {"name": "numberOfOrders", "type": "UnsignedInt64!", "description": "The number of orders that the customer has made at the store in their lifetime."},
+    {"name": "tags", "type": "[String!]!", "description": "A comma separated list of tags that have been added to the customer."}
+  ],
+  "query_example": "query GetCustomer($id: ID!) {\n  customer(id: $id) {\n    id\n    firstName\n    lastName\n    email\n  }\n}"
+} 

@@ -1,0 +1,57 @@
+{
+  "title": "Admin REST API: Customer",
+  "description": "Example response and field breakdown for retrieving a single customer using the Dawn of Anarchy Admin REST API. This endpoint returns detailed information about a customer, including contact info, addresses, order history, and account status.",
+  "endpoint": "/admin/api/2024-01/customers/{customer_id}.json",
+  "response_fields": [
+    {"name": "id", "type": "integer", "description": "The unique numeric identifier for the customer."},
+    {"name": "email", "type": "string", "description": "The email address of the customer."},
+    {"name": "accepts_marketing", "type": "boolean", "description": "Whether the customer has consented to receive marketing emails."},
+    {"name": "created_at", "type": "string (ISO 8601)", "description": "The date and time when the customer was created."},
+    {"name": "updated_at", "type": "string (ISO 8601)", "description": "The date and time when the customer was last updated."},
+    {"name": "first_name", "type": "string", "description": "The customer's first name."},
+    {"name": "last_name", "type": "string", "description": "The customer's last name."},
+    {"name": "orders_count", "type": "integer", "description": "The number of orders placed by the customer."},
+    {"name": "state", "type": "string", "description": "The state of the customer's account (e.g., enabled, disabled)."},
+    {"name": "total_spent", "type": "string", "description": "The total amount spent by the customer."},
+    {"name": "last_order_id", "type": "integer", "description": "The ID of the customer's last order."},
+    {"name": "note", "type": "string or null", "description": "A note about the customer."},
+    {"name": "verified_email", "type": "boolean", "description": "Whether the customer's email address has been verified."},
+    {"name": "tax_exempt", "type": "boolean", "description": "Whether the customer is exempt from taxes."},
+    {"name": "phone", "type": "string or null", "description": "The customer's phone number."},
+    {"name": "tags", "type": "string", "description": "Tags associated with the customer."},
+    {"name": "currency", "type": "string", "description": "The currency used by the customer."},
+    {"name": "addresses", "type": "array", "description": "A list of addresses associated with the customer."},
+    {"name": "default_address", "type": "object", "description": "The default address for the customer."}
+  ],
+  "response_example": "{\n  \"customer\": {\n    \"id\": 207119551,\n    \"email\": \"jon@doe.ca\",\n    \"accepts_marketing\": false,\n    \"created_at\": \"2024-05-03T08:00:00-04:00\",\n    \"updated_at\": \"2024-05-03T08:00:00-04:00\",\n    \"first_name\": \"John\",\n    \"last_name\": \"Doe\",\n    \"orders_count\": 1,\n    \"state\": \"disabled\",\n    \"total_spent\": \"409.94\",\n    \"last_order_id\": 450789469,\n    \"note\": null,\n    \"verified_email\": true,\n    \"multipass_identifier\": null,\n    \"tax_exempt\": false,\n    \"phone\": null,\n    \"tags\": \"\",\n    \"last_order_name\": \"#1001\",\n    \"currency\": \"USD\",\n    \"addresses\": [\n      {\n        \"id\": 207119551,\n        \"customer_id\": 207119551,\n        \"first_name\": \"John\",\n        \"last_name\": \"Doe\",\n        \"company\": null,\n        \"address1\": \"123 Oak St\",\n        \"address2\": null,\n        \"city\": \"Ottawa\",\n        \"province\": \"ON\",\n        \"country\": \"Canada\",\n        \"zip\": \"123 ABC\",\n        \"phone\": \"555-1212\",\n        \"name\": \"John Doe\",\n        \"province_code\": \"ON\",\n        \"country_code\": \"CA\",\n        \"country_name\": \"Canada\",\n        \"default\": true\n      }\n    ],\n    \"default_address\": {\n      \"id\": 207119551,\n      \"customer_id\": 207119551,\n      \"first_name\": \"John\",\n      \"last_name\": \"Doe\",\n      \"company\": null,\n      \"address1\": \"123 Oak St\",\n      \"address2\": null,\n      \"city\": \"Ottawa\",\n      \"province\": \"ON\",\n      \"country\": \"Canada\",\n      \"zip\": \"123 ABC\",\n      \"phone\": \"555-1212\",\n      \"name\": \"John Doe\",\n      \"province_code\": \"ON\",\n      \"country_code\": \"CA\",\n      \"country_name\": \"Canada\",\n      \"default\": true\n    }\n  }\n}",
+  "user_content": "As a customer, your account lets you track orders, manage addresses, and receive updates from the store. You can update your contact info and view your order history.",
+  "owner_content": "As a store owner, a customer record helps you manage relationships, segment audiences, and provide personalized service. You can view order history, add notes, and tag customers for marketing.",
+  "dev_content": "As a developer, the customer object is a resource in the Dawn of Anarchy API. You can retrieve, update, and manage customers programmatically using REST or GraphQL endpoints.",
+  "user_onboarding": {
+    "welcome": "Welcome! Here's how you can manage your account, update your info, and track your orders.",
+    "quick_start": [
+      "Update your email or address.",
+      "View your order history.",
+      "Opt in or out of marketing emails."
+    ],
+    "tip": "Did you know? You can save multiple addresses for faster checkout!"
+  },
+  "owner_onboarding": {
+    "welcome": "Welcome! Here's how to manage customer records, segment audiences, and provide support.",
+    "quick_start": [
+      "View customer order history.",
+      "Add notes or tags to customer profiles.",
+      "Send marketing emails or offers."
+    ],
+    "tip": "Did you know? You can automate customer segmentation with Dawn of Anarchy Flow."
+  },
+  "dev_onboarding": {
+    "welcome": "Welcome! Here's how to fetch and manage customers via the Dawn of Anarchy API.",
+    "quick_start": [
+      "Use the REST or GraphQL endpoint to retrieve customer data.",
+      "Update customer info or addresses programmatically.",
+      "Handle pagination and rate limits for large customer sets."
+    ],
+    "tip": "Did you know? You can use webhooks to get real-time customer updates."
+  }
+} 

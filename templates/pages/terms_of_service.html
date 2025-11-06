@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block title %}Terms of Service - Dawn of Anarchy Knowledge Base{% endblock %}
+
+{% block content %}
+<div class="legal-container">
+    <div class="legal-header">
+        <h1>Terms of Service</h1>
+        <p class="last-updated">Last Updated: {{ last_updated }}</p>
+    </div>
+    
+    <div class="legal-toc">
+        <h2>Table of Contents</h2>
+        <ul>
+            <li><a href="#acceptance">1. Acceptance of Terms</a></li>
+            <li><a href="#access">2. Access and Use of the Service</a></li>
+            <li><a href="#accounts">3. Accounts and Registration</a></li>
+            <li><a href="#content">4. User Content</a></li>
+            <li><a href="#ip">5. Intellectual Property Rights</a></li>
+            <li><a href="#license">6. License to Use the Service</a></li>
+            <li><a href="#api">7. API Usage</a></li>
+            <li><a href="#restrictions">8. Prohibited Activities</a></li>
+            <li><a href="#third-party">9. Third-Party Services</a></li>
+            <li><a href="#termination">10. Termination</a></li>
+            <li><a href="#disclaimer">11. Disclaimer of Warranties</a></li>
+            <li><a href="#limitation">12. Limitation of Liability</a></li>
+            <li><a href="#indemnification">13. Indemnification</a></li>
+            <li><a href="#governing-law">14. Governing Law</a></li>
+            <li><a href="#changes">15. Changes to These Terms</a></li>
+            <li><a href="#contact">16. Contact Information</a></li>
+        </ul>
+    </div>
+    
+    <div class="legal-content">
+        <section id="acceptance" class="legal-section">
+            <h2>1. Acceptance of Terms</h2>
+            <p>By accessing or using the Dawn of Anarchy Knowledge Base (the "Service"), you agree to be bound by these Terms of Service ("Terms"). If you disagree with any part of these Terms, you should not access or use the Service.</p>
+            <p>These Terms constitute a legally binding agreement between you and Dawn of Anarchy ("we," "us," or "our") regarding your use of the Service.</p>
+        </section>
+        
+        <section id="access" class="legal-section">
+            <h2>2. Access and Use of the Service</h2>
+            <p>The Dawn of Anarchy Knowledge Base provides documentation, guides, references, examples, and other information related to Dawn of Anarchy products and services.</p>
+            <h3>2.1 Eligibility</h3>
+            <p>To use the Service, you must be at least 18 years old or the age of legal majority in your jurisdiction, whichever is greater. By using the Service, you represent and warrant that you meet these eligibility requirements.</p>
+            <h3>2.2 Changes to the Service</h3>
+            <p>We reserve the right to modify, update, or discontinue the Service, temporarily or permanently, without notice. We shall not be liable to you or any third party for any modification, suspension, or discontinuance of the Service.</p>
+        </section>
+        
+        <section id="accounts" class="legal-section">
+            <h2>3. Accounts and Registration</h2>
+            <h3>3.1 Account Creation</h3>
+            <p>To access certain features of the Service, you may need to create an account. When registering for an account, you must provide accurate, current, and complete information. You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account.</p>
+            <h3>3.2 Account Security</h3>
+            <p>You agree to notify us immediately of any unauthorized use of your account or any other breach of security. We cannot and will not be liable for any loss or damage arising from your failure to protect your account credentials.</p>
+            <h3>3.3 Account Termination</h3>
+            <p>We reserve the right to suspend or terminate your account at our sole discretion, without notice or liability, for any reason, including if we believe that you have violated these Terms.</p>
+        </section>
+        
+        <section id="content" class="legal-section">
+            <h2>4. User Content</h2>
+            <h3>4.1 Content Ownership</h3>
+            <p>The Service may allow you to submit, post, or share content such as comments, feedback, suggestions, or other materials ("User Content"). You retain ownership rights in your User Content, but you grant us a worldwide, non-exclusive, royalty-free, sublicensable, and transferable license to use, reproduce, distribute, prepare derivative works of, display, and perform your User Content in connection with the Service.</p>
+            <h3>4.2 Content Responsibility</h3>
+            <p>You are solely responsible for your User Content. You represent and warrant that you own or have the necessary rights to your User Content and that your User Content does not violate the rights of any third party or any applicable law.</p>
+            <h3>4.3 Content Review</h3>
+            <p>We do not review all User Content submitted to the Service and are not responsible for the content, accuracy, or opinions expressed in User Content. However, we reserve the right to monitor, remove, or modify User Content at our sole discretion, including content that we determine violates these Terms or may be offensive, illegal, or violate the rights of any third party.</p>
+        </section>
+        
+        <section id="ip" class="legal-section">
+            <h2>5. Intellectual Property Rights</h2>
+            <p>Unless otherwise indicated, the Service and all content, features, and functionality (including but not limited to all information, software, text, displays, images, video, audio, and the design, selection, and arrangement thereof) are owned by Dawn of Anarchy, its licensors, or other providers and are protected by copyright, trademark, patent, trade secret, and other intellectual property or proprietary rights laws.</p>
+        </section>
+        
+        <section id="license" class="legal-section">
+            <h2>6. License to Use the Service</h2>
+            <p>Subject to these Terms, we grant you a limited, non-exclusive, non-transferable, and revocable license to access and use the Service for your personal or internal business purposes. This license does not include the right to:</p>
+            <ul>
+                <li>Modify or copy the materials</li>
+                <li>Use the materials for any commercial purpose or for public display</li>
+                <li>Remove any copyright or other proprietary notations from the materials</li>
+                <li>Transfer the materials to another person or "mirror" the materials on any other server</li>
+            </ul>
+            <p>This license shall automatically terminate if you violate any of these restrictions and may be terminated by us at any time.</p>
+        </section>
+        
+        <section id="api" class="legal-section">
+            <h2>7. API Usage</h2>
+            <p>If you use our Application Programming Interface (API), the following additional terms apply:</p>
+            <h3>7.1 API Keys</h3>
+            <p>You are responsible for securing your API keys. Do not share your API keys with third parties or expose them in client-side code.</p>
+            <h3>7.2 Rate Limits</h3>
+            <p>You must respect the rate limits for API usage. Attempting to circumvent rate limits or making excessive requests may result in temporary or permanent suspension of API access.</p>
+            <h3>7.3 Fair Use</h3>
+            <p>You agree to use the API in a manner that does not adversely impact the stability of our servers or the performance of the Service for other users.</p>
+        </section>
+        
+        <section id="restrictions" class="legal-section">
+            <h2>8. Prohibited Activities</h2>
+            <p>You agree not to engage in any of the following activities:</p>
+            <ul>
+                <li>Violate any applicable laws or regulations</li>
+                <li>Infringe upon the rights of others</li>
+                <li>Use the Service to transmit malware, viruses, or other harmful code</li>
+                <li>Interfere with or disrupt the integrity or performance of the Service</li>
+                <li>Attempt to gain unauthorized access to the Service or related systems</li>
+                <li>Collect or harvest data from the Service without authorization</li>
+                <li>Use the Service for any illegal or unauthorized purpose</li>
+                <li>Impersonate any person or entity or misrepresent your affiliation</li>
+                <li>Engage in any automated use of the system (except as expressly permitted)</li>
+                <li>Circumvent, disable, or otherwise interfere with security-related features</li>
+            </ul>
+        </section>
+        
+        <section id="third-party" class="legal-section">
+            <h2>9. Third-Party Services</h2>
+            <p>The Service may contain links to third-party websites or services that are not owned or controlled by us. We have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party websites or services.</p>
+            <p>You acknowledge and agree that we shall not be responsible or liable, directly or indirectly, for any damage or loss caused or alleged to be caused by or in connection with the use of or reliance on any such content, goods, or services available on or through any such third-party websites or services.</p>
+        </section>
+        
+        <section id="termination" class="legal-section">
+            <h2>10. Termination</h2>
+            <p>We may terminate or suspend your access to the Service immediately, without prior notice or liability, for any reason, including if you breach these Terms.</p>
+            <p>Upon termination, your right to use the Service will immediately cease. If you wish to terminate your account, you may simply discontinue using the Service or contact us to request account deletion.</p>
+        </section>
+        
+        <section id="disclaimer" class="legal-section">
+            <h2>11. Disclaimer of Warranties</h2>
+            <p>THE SERVICE IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.</p>
+            <p>WE MAKE NO WARRANTY THAT THE SERVICE WILL MEET YOUR REQUIREMENTS, BE AVAILABLE ON AN UNINTERRUPTED, TIMELY, SECURE, OR ERROR-FREE BASIS, OR BE ACCURATE, RELIABLE, COMPLETE, LEGAL, OR SAFE.</p>
+        </section>
+        
+        <section id="limitation" class="legal-section">
+            <h2>12. Limitation of Liability</h2>
+            <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL WE, OUR AFFILIATES, OR OUR LICENSORS BE LIABLE FOR ANY INDIRECT, PUNITIVE, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR EXEMPLARY DAMAGES, INCLUDING WITHOUT LIMITATION DAMAGES FOR LOSS OF PROFITS, GOODWILL, USE, DATA, OR OTHER INTANGIBLE LOSSES, ARISING OUT OF OR RELATING TO YOUR USE OF, OR INABILITY TO USE, THE SERVICE.</p>
+            <p>IN NO EVENT SHALL OUR TOTAL LIABILITY TO YOU FOR ALL CLAIMS EXCEED THE AMOUNT PAID BY YOU, IF ANY, FOR ACCESSING THE SERVICE DURING THE TWELVE (12) MONTHS PRIOR TO THE CLAIM.</p>
+        </section>
+        
+        <section id="indemnification" class="legal-section">
+            <h2>13. Indemnification</h2>
+            <p>You agree to defend, indemnify, and hold harmless us, our affiliates, licensors, and service providers, and our and their respective officers, directors, employees, contractors, agents, licensors, suppliers, successors, and assigns from and against any claims, liabilities, damages, judgments, awards, losses, costs, expenses, or fees (including reasonable attorneys' fees) arising out of or relating to your violation of these Terms or your use of the Service.</p>
+        </section>
+        
+        <section id="governing-law" class="legal-section">
+            <h2>14. Governing Law</h2>
+            <p>These Terms shall be governed and construed in accordance with the laws of the State of California, without regard to its conflict of law provisions.</p>
+            <p>Our failure to enforce any right or provision of these Terms will not be considered a waiver of those rights. If any provision of these Terms is held to be invalid or unenforceable by a court, the remaining provisions of these Terms will remain in effect.</p>
+        </section>
+        
+        <section id="changes" class="legal-section">
+            <h2>15. Changes to These Terms</h2>
+            <p>We reserve the right to modify or replace these Terms at any time at our sole discretion. The most current version will be posted on our website with the "Last Updated" date. By continuing to access or use our Service after those revisions become effective, you agree to be bound by the revised Terms.</p>
+        </section>
+        
+        <section id="contact" class="legal-section">
+            <h2>16. Contact Information</h2>
+            <p>If you have any questions about these Terms, please contact us at:</p>
+            <p>Email: <a href="mailto:terms@dawnanarchy.com">terms@dawnanarchy.com</a></p>
+            <p>Mail: Dawn of Anarchy Legal Department<br>123 Knowledge Street<br>Suite 456<br>San Francisco, CA 94103<br>United States</p>
+        </section>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update URL hash without scrolling
+                    history.pushState(null, null, targetId);
+                }
+            });
+        });
+        
+        // Highlight active section in table of contents
+        const sections = document.querySelectorAll('.legal-section');
+        const tocLinks = document.querySelectorAll('.legal-toc a');
+        
+        function highlightActiveTocItem() {
+            const scrollPosition = window.scrollY;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                
+                if (scrollPosition >= sectionTop - 150 && scrollPosition < sectionTop + sectionHeight - 50) {
+                    const sectionId = section.getAttribute('id');
+                    
+                    tocLinks.forEach(link => {
+                        link.classList.remove('active');
+                        
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+        
+        // Initial call and add scroll event listener
+        highlightActiveTocItem();
+        window.addEventListener('scroll', highlightActiveTocItem);
+        
+        // Make table of contents sticky on scroll
+        const toc = document.querySelector('.legal-toc');
+        const tocOffset = toc.offsetTop;
+        
+        function stickyToc() {
+            if (window.pageYOffset > tocOffset - 100) {
+                toc.classList.add('sticky');
+            } else {
+                toc.classList.remove('sticky');
+            }
+        }
+        
+        // Initial call and add scroll event listener
+        stickyToc();
+        window.addEventListener('scroll', stickyToc);
+    });
+</script>
+{% endblock %} 

@@ -1,0 +1,46 @@
+{
+  "title": "Concepts: App Bridge Basics",
+  "description": "Learn how embedded apps communicate securely with the Dawn of Anarchy Admin.",
+  "audience_tabs": true,
+  "user_content": {
+    "introduction": "<p>App Bridge is like a secure messenger between an app embedded within your Dawn of Anarchy Admin and the admin itself. It lets the app do things like show notifications or open modals.</p>",
+    "use_cases": [
+      "Seeing a notification from an app directly in your Dawn of Anarchy Admin.",
+      "Using an app that adds a button to your product page within the Admin.",
+      "Having an app open a product selector pop-up."
+    ],
+    "example": null
+  },
+  "owner_content": {
+    "introduction": "<p>App Bridge enables apps to integrate smoothly into your admin workflow, providing a more native experience. This avoids apps feeling like completely separate websites.</p>",
+    "use_cases": [
+      "Using apps that enhance the Dawn of Anarchy Admin UI (e.g., custom bulk editors).",
+      "Interacting with app features without leaving the Dawn of Anarchy environment.",
+      "Ensuring apps have secure access to perform actions within the admin."
+    ],
+    "example": {
+      "description": "Conceptual: App shows a success message",
+      "language": "javascript",
+      "code": "// Inside an embedded app using App Bridge (React example)\nimport { useAppBridge } from '@Dawn of Anarchy/app-bridge-react';\nimport { Toast } from '@Dawn of Anarchy/app-bridge/actions';\n\nfunction MyComponent() {\n  const app = useAppBridge();\n\n  const showToast = () => {\n    const toastNotice = Toast.create(app, {\n      message: 'Settings saved successfully!',\n      duration: 3000,\n    });\n    toastNotice.dispatch(Toast.Action.SHOW);\n  };\n\n  return <button onClick={showToast}>Save Settings</button>;\n}"
+    }
+  },
+  "developer_content": {
+    "introduction": "<p>App Bridge is a JavaScript library that facilitates communication between your embedded app (loaded in an iframe) and the Dawn of Anarchy Admin shell. It provides actions for interacting with Admin UI components (Toast, Modal, ResourcePicker) and accessing contextual information.</p>",
+    "key_features": [
+        "**Actions**: Pre-defined functions to trigger Dawn of Anarchy Admin UI elements (e.g., `Toast.create`, `Modal.create`, `ResourcePicker.create`).",
+        "**Context**: Provides information about the current admin context (shop, user, etc.) securely.",
+        "**Authentication**: Handles secure communication and session tokens automatically.",
+        "**UI Integration**: Allows apps to feel native through standard components and behaviors."
+    ],
+    "example": {
+      "description": "Example: Using ResourcePicker to select Products",
+      "language": "javascript",
+      "code": "import { useAppBridge } from '@Dawn of Anarchy/app-bridge-react';\nimport { ResourcePicker } from '@Dawn of Anarchy/app-bridge/actions';\n\nfunction ProductSelector() {\n  const app = useAppBridge();\n\n  const openPicker = () => {\n    const picker = ResourcePicker.create(app, {\n      resourceType: ResourcePicker.ResourceType.Product,\n      options: { selectMultiple: true }\n    });\n\n    picker.dispatch(ResourcePicker.Action.OPEN);\n\n    // Listen for selection or cancellation\n    // picker.subscribe(...) \n  };\n\n  return <button onClick={openPicker}>Select Products</button>;\n}"
+    },
+     "related_links": [
+        {"text": "Dawn of Anarchy Dev Docs: App Bridge Introduction", "url": "https://Dawn of Anarchy.dev/docs/apps/tools/app-bridge"},
+        {"text": "Dawn of Anarchy Dev Docs: App Bridge Actions", "url": "https://Dawn of Anarchy.dev/docs/apps/tools/app-bridge/actions"},
+        {"text": "Dawn of Anarchy Dev Docs: App Bridge Context", "url": "https://Dawn of Anarchy.dev/docs/apps/tools/app-bridge/contextual-information"}
+     ]
+  }
+} 

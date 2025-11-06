@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Dawn of Anarchy{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto mt-16 mb-12 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg p-8">
+    <h2 class="text-3xl font-bold text-center text-red-700 dark:text-red-400 mb-6">
+        <i class="fas fa-user-circle mr-2"></i>My Profile
+    </h2>
+
+    {# Display flashed messages or errors if available #}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category or 'info' }} mb-4 px-4 py-3 rounded bg-red-100 text-red-800 border border-red-300">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="flex flex-col md:flex-row gap-8">
+        <div class="flex-shrink-0 flex flex-col items-center">
+            <div class="w-28 h-28 rounded-full overflow-hidden border-4 border-red-400 shadow mb-3 bg-gray-100 dark:bg-gray-700">
+                {% if user.avatar_url %}
+                    <img src="{{ user.avatar_url }}" alt="Avatar" class="object-cover w-full h-full">
+                {% else %}
+                    <i class="fas fa-user fa-5x text-gray-400 dark:text-gray-600 mt-6"></i>
+                {% endif %}
+            </div>
+            <form method="post" action="{{ url_for('profile.upload_avatar') }}" enctype="multipart/form-data" class="mt-2">
+                <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1">Change Avatar</label>
+                <input type="file" name="avatar" accept="image/*" class="block w-full text-xs text-gray-700 dark:text-gray-200 mb-2">
+                <button type="submit" class="btn btn-xs btn-info">Upload</button>
+            </form>
+        </div>
+        <div class="flex-1">
+            <form method="post" action="{{ url_for('profile.update') }}" class="space-y-5">
+                {{ form.csrf_token }}
+                <div>
+                    <label for="username" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Username</label>
+                    {{ form.username(class="form-input w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-red-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100") }}
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Email</label>
+                    {{ form.email(class="form-input w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-red-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100") }}
+                </div>
+                <div>
+                    <label for="bio" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Bio</label>
+                    {{ form.bio(class="form-input w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded focus:outline-none focus:ring-2 focus:ring-red-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100", rows="3") }}
+                </div>
+                <button type="submit" class="w-full py-2 px-4 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg shadow transition-colors">
+                    Save Changes
+                </button>
+            </form>
+            <div class="mt-8">
+                <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-2"><i class="fas fa-key mr-1"></i> Change Password</h3>
+                <form method="post" action="{{ url_for('profile.change_password') }}" class="space-y-3">
+                    {{ password_form.csrf_token }}
+                    <div>
+                        <label for="current_password" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Current Password</label>
+                        {{ password_form.current_password(class="form-input w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100") }}
+                    </div>
+                    <div>
+                        <label for="new_password" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">New Password</label>
+                        {{ password_form.new_password(class="form-input w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100") }}
+                    </div>
+                    <div>
+                        <label for="confirm_new_password" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Confirm New Password</label>
+                        {{ password_form.confirm_new_password(class="form-input w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100") }}
+                    </div>
+                    <button type="submit" class="btn btn-xs btn-warning">Update Password</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-10 border-t pt-6">
+        <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-2"><i class="fas fa-cogs mr-1"></i> Profile Settings</h3>
+        <div class="flex flex-col md:flex-row gap-4">
+            <a href="{{ url_for('settings') }}" class="btn btn-outline-info flex items-center gap-2">
+                <i class="fas fa-sliders-h"></i> Account Settings
+            </a>
+            <a href="{{ url_for('logout') }}" class="btn btn-outline-danger flex items-center gap-2">
+                <i class="fas fa-sign-out-alt"></i> Log Out
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

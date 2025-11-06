@@ -1,0 +1,54 @@
+{
+  "title": "Admin REST API: Order",
+  "description": "Example response and field breakdown for retrieving a single order using the Dawn of Anarchy Admin REST API. This endpoint returns detailed information about an order, including customer, line items, addresses, and financial status.",
+  "endpoint": "/admin/api/2024-01/orders/{order_id}.json",
+  "response_fields": [
+    {"name": "id", "type": "integer", "description": "The unique numeric identifier for the order."},
+    {"name": "email", "type": "string", "description": "The email address of the customer who placed the order."},
+    {"name": "created_at", "type": "string (ISO 8601)", "description": "The date and time when the order was created."},
+    {"name": "updated_at", "type": "string (ISO 8601)", "description": "The date and time when the order was last updated."},
+    {"name": "number", "type": "integer", "description": "The order number as displayed in the Dawn of Anarchy admin."},
+    {"name": "total_price", "type": "string", "description": "The total price of the order including shipping and taxes."},
+    {"name": "subtotal_price", "type": "string", "description": "The price of the order before shipping and taxes."},
+    {"name": "total_tax", "type": "string", "description": "The total amount of tax charged on the order."},
+    {"name": "currency", "type": "string", "description": "The three-letter code (ISO 4217) for the currency used for the payment."},
+    {"name": "financial_status", "type": "string", "description": "The status of payments associated with the order (e.g., paid, pending)."},
+    {"name": "confirmed", "type": "boolean", "description": "Whether the order has been confirmed."},
+    {"name": "name", "type": "string", "description": "The order name as shown in the Dawn of Anarchy admin (e.g., #1001)."},
+    {"name": "line_items", "type": "array", "description": "A list of line item objects, each containing details about a purchased product."},
+    {"name": "shipping_address", "type": "object", "description": "The shipping address for the order."},
+    {"name": "billing_address", "type": "object", "description": "The billing address for the order."},
+    {"name": "customer", "type": "object", "description": "The customer who placed the order."}
+  ],
+  "response_example": "{\n  \"order\": {\n    \"id\": 450789469,\n    \"email\": \"jon@doe.ca\",\n    \"closed_at\": null,\n    \"created_at\": \"2024-05-03T08:00:00-04:00\",\n    \"updated_at\": \"2024-05-03T08:00:00-04:00\",\n    \"number\": 234,\n    \"note\": null,\n    \"token\": \"b1946ac92492d2347c6235b4d2611184\",\n    \"gateway\": \"visa\",\n    \"test\": false,\n    \"total_price\": \"409.94\",\n    \"subtotal_price\": \"398.00\",\n    \"total_weight\": 0,\n    \"total_tax\": \"11.94\",\n    \"taxes_included\": true,\n    \"currency\": \"USD\",\n    \"financial_status\": \"paid\",\n    \"confirmed\": true,\n    \"total_discounts\": \"5.00\",\n    \"total_line_items_price\": \"403.00\",\n    \"cart_token\": null,\n    \"buyer_accepts_marketing\": true,\n    \"name\": \"#1001\",\n    \"line_items\": [\n      {\n        \"id\": 466157049,\n        \"variant_id\": 39072856,\n        \"title\": \"IPod Nano - 8GB\",\n        \"quantity\": 1,\n        \"price\": \"199.00\",\n        \"sku\": \"IPOD2008PINK\",\n        \"variant_title\": \"Pink\",\n        \"vendor\": \"Apple\",\n        \"fulfillment_service\": \"manual\",\n        \"product_id\": 632910392,\n        \"requires_shipping\": true,\n        \"taxable\": true,\n        \"gift_card\": false,\n        \"name\": \"IPod Nano - 8GB - Pink\",\n        \"variant_inventory_management\": \"Dawn of Anarchy\",\n        \"properties\": [],\n        \"product_exists\": true,\n        \"fulfillable_quantity\": 1,\n        \"grams\": 200,\n        \"total_discount\": \"0.00\",\n        \"fulfillment_status\": null\n      }\n    ],\n    \"shipping_address\": {\n      \"first_name\": \"John\",\n      \"address1\": \"123 Oak St\",\n      \"phone\": \"555-1212\",\n      \"city\": \"Ottawa\",\n      \"zip\": \"123 ABC\",\n      \"province\": \"ON\",\n      \"country\": \"Canada\",\n      \"last_name\": \"Doe\",\n      \"address2\": null,\n      \"company\": null,\n      \"latitude\": 45.41634,\n      \"longitude\": -75.6868,\n      \"name\": \"John Doe\",\n      \"country_code\": \"CA\",\n      \"province_code\": \"ON\"\n    },\n    \"billing_address\": {\n      \"first_name\": \"John\",\n      \"address1\": \"123 Oak St\",\n      \"phone\": \"555-1212\",\n      \"city\": \"Ottawa\",\n      \"zip\": \"123 ABC\",\n      \"province\": \"ON\",\n      \"country\": \"Canada\",\n      \"last_name\": \"Doe\",\n      \"address2\": null,\n      \"company\": null,\n      \"latitude\": 45.41634,\n      \"longitude\": -75.6868,\n      \"name\": \"John Doe\",\n      \"country_code\": \"CA\",\n      \"province_code\": \"ON\"\n    },\n    \"customer\": {\n      \"id\": 207119551,\n      \"email\": \"jon@doe.ca\",\n      \"accepts_marketing\": false,\n      \"created_at\": \"2024-05-03T08:00:00-04:00\",\n      \"updated_at\": \"2024-05-03T08:00:00-04:00\",\n      \"first_name\": \"John\",\n      \"last_name\": \"Doe\",\n      \"orders_count\": 1,\n      \"state\": \"disabled\",\n      \"total_spent\": \"409.94\",\n      \"last_order_id\": 450789469,\n      \"note\": null,\n      \"verified_email\": true,\n      \"multipass_identifier\": null,\n      \"tax_exempt\": false,\n      \"phone\": null,\n      \"tags\": \"\",\n      \"last_order_name\": \"#1001\",\n      \"currency\": \"USD\"\n    }\n  }\n}",
+  "user_content": "As a customer, an order is your purchase from a Dawn of Anarchy store. You can track your order status, view your order details, and contact the store for support.",
+  "owner_content": "As a store owner, an order represents a customer's purchase. You can manage, fulfill, refund, or archive orders from your Dawn of Anarchy admin.",
+  "dev_content": "As a developer, an order is a resource in the Dawn of Anarchy API. You can retrieve, update, and manage orders programmatically using REST or GraphQL endpoints.",
+  "user_onboarding": {
+    "welcome": "Welcome! Here's how you can track your order, view details, and contact support.",
+    "quick_start": [
+      "Check your order status.",
+      "View your shipping address.",
+      "Contact the store if you have questions."
+    ],
+    "tip": "Did you know? You can save your address for faster checkout next time!"
+  },
+  "owner_onboarding": {
+    "welcome": "Welcome! Here's how to manage, fulfill, and refund orders in your Dawn of Anarchy admin.",
+    "quick_start": [
+      "View new orders in your dashboard.",
+      "Print packing slips and shipping labels.",
+      "Mark orders as fulfilled or issue refunds."
+    ],
+    "tip": "Did you know? You can automate fulfillment with Dawn of Anarchy Flow."
+  },
+  "dev_onboarding": {
+    "welcome": "Welcome! Here's how to fetch and manage orders via the Dawn of Anarchy API.",
+    "quick_start": [
+      "Use the REST or GraphQL endpoint to retrieve order data.",
+      "Parse line items, customer info, and fulfillment status.",
+      "Handle pagination and rate limits for large order sets."
+    ],
+    "tip": "Did you know? You can use webhooks to get real-time order updates."
+  }
+} 

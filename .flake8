@@ -1,0 +1,7 @@
+[flake8]
+ignore = E203, E501, W503
+# E203: whitespace before ':' - often disagrees with black
+# E501: line too long - can be increased if needed, default is 79
+# W503: line break before binary operator - black prefers after
+max-line-length = 120
+exclude = .git,__pycache__,venv,.venv 

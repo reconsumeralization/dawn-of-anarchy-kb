@@ -1,0 +1,116 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Search Results: {{ query }} - Dawn of Anarchy Knowledge Base{% endblock %}
+
+{% block content %}
+<div class="search-results-container">
+    {# Display any form errors #}
+    {% include "partials/_form_errors.html" ignore missing %}
+    
+    <div class="search-header">
+        <h1>Search Results for “{{ query }}”</h1>
+        <p class="results-count">Found {{ results|length }} results</p>
+        <form class="search-form" action="{{ url_for('search') }}" method="get">
+            <div class="search-input-container">
+                <input type="text" name="q" value="{{ query }}" placeholder="Search documentation…">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </div>
+        </form>
+    </div>
+
+    <div class="search-content">
+        <aside class="search-sidebar">
+            {# Sidebar content can be added here or via include later #}
+            {% include "partials/_sidebar.html" ignore missing %}
+        </aside>
+
+        <main class="results-area">
+            {% if results %}
+            <div class="results-list">
+                {% for result in results %}
+                <article class="result-card fade-in-section"
+                         data-animation-delay="{{ (loop.index0 * 0.05)|round(2, 'floor') }}s">
+                    <h3>
+                        {% if result.type == 'section' %}
+                        <a href="{{ url_for('api_detail', content_id=result.id) }}#section-{{ result.section_id + 1 }}">
+                            {{ result.title }}
+                        </a>
+                        <span class="result-type section">Section</span>
+                        {% else %}
+                        <a href="{{ url_for('api_detail', content_id=result.id) }}">
+                            {{ result.title }}
+                        </a>
+                        <span class="result-type document">Document</span>
+                        {% endif %}
+                    </h3>
+                    <p class="relevance">Relevance: {{ result.relevance|round(2) }}</p>
+                </article>
+                {% endfor %}
+            </div>
+
+            {# Pagination controls #}
+            {% include "partials/_pagination.html" ignore missing %}
+
+            {% else %}
+            <div class="no-results">
+                <div class="no-results-icon"><i class="fas fa-search"></i></div>
+                <h2>No results found</h2>
+                <p>Try changing your search terms or ask the AI assistant for help.</p>
+                <div class="no-results-actions">
+                    <a href="{{ url_for('index') }}" class="btn secondary">Browse All Documentation</a>
+                    <a href="{{ url_for('ai_assistant_page') }}" class="btn primary">Ask AI Assistant</a>
+                </div>
+            </div>
+            {% endif %}
+        </main>
+    </div>
+
+    <div class="search-footer">
+        <div class="footer-actions">
+            <p>Not finding what you're looking for?</p>
+            <a href="{{ url_for('ai_assistant_page') }}?query={{ query|urlencode }}" class="btn primary">
+                <i class="fas fa-robot"></i> Ask the AI Assistant
+            </a>
+        </div>
+        <nav class="footer-links">
+            {# Add actual links later #}
+            {# <a href="{{ url_for('about') }}">About</a> #}
+            {# <a href="{{ url_for('terms_of_service') }}">Terms of Service</a> #}
+            {# <a href="{{ url_for('privacy_policy') }}">Privacy Policy</a> #}
+        </nav>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }} {# Ensure base scripts are included #}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Intersection Observer for fade-in animations
+    const fadeInSections = document.querySelectorAll('.fade-in-section');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const delay = entry.target.dataset.animationDelay;
+                if (delay) {
+                    entry.target.style.animationDelay = delay;
+                }
+                entry.target.classList.add('is-visible');
+            }
+        });
+    }, { threshold: 0.1 });
+    fadeInSections.forEach(sec => observer.observe(sec));
+
+    // Highlight query terms in result titles
+    const searchQuery = "{{ query|e }}".toLowerCase();
+    document.querySelectorAll('.results-area .result-card h3 a').forEach(link => {
+        const text = link.textContent;
+        if (searchQuery && text.toLowerCase().includes(searchQuery)) {
+            const safeText = text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            const regex = new RegExp('(' + searchQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+            link.innerHTML = safeText.replace(regex, '<mark>$1</mark>');
+        }
+    });
+});
+</script>
+{% endblock %} 

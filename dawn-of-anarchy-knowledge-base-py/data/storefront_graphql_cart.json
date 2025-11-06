@@ -1,0 +1,36 @@
+{
+  "title": "Storefront API: Cart",
+  "description": "The Cart API in Dawn of Anarchy's Storefront API allows you to create and manage shopping carts in headless or custom storefronts. Unlike the Checkout API, the Cart API is designed specifically for the shopping cart experience before proceeding to checkout.",
+  "sections": [
+    {
+      "heading": "Key Concepts",
+      "content": "<p>The Cart API offers these key features:</p><ul><li><strong>Persistent cart storage</strong>: Carts are stored server-side and can be accessed across devices</li><li><strong>Line item management</strong>: Add, update, and remove products</li><li><strong>Discount application</strong>: Apply automatic discounts and discount codes</li><li><strong>Buyer identity</strong>: Associate carts with customers or buyer information</li><li><strong>Checkout creation</strong>: Convert carts to checkouts when ready to purchase</li></ul><p>Carts have a 90-day lifespan by default and can be retrieved using a cart ID.</p>"
+    },
+    {
+      "heading": "Common Operations",
+      "content": "<h4>Mutations</h4><ul><li><strong>cartCreate</strong>: Create a new cart, optionally with line items</li><li><strong>cartLinesAdd</strong>: Add items to an existing cart</li><li><strong>cartLinesUpdate</strong>: Update quantities or properties of cart items</li><li><strong>cartLinesRemove</strong>: Remove items from a cart</li><li><strong>cartBuyerIdentityUpdate</strong>: Associate customer information with a cart</li><li><strong>cartDiscountCodesUpdate</strong>: Apply discount codes to a cart</li><li><strong>cartNoteUpdate</strong>: Add or update a note on the cart</li><li><strong>cartAttributesUpdate</strong>: Update cart attributes (custom data)</li></ul><h4>Queries</h4><ul><li><strong>cart</strong>: Retrieve a cart by ID with all its details</li></ul>"
+    },
+    {
+      "heading": "Example: Create a Cart",
+      "content": "<pre><code>mutation {\n  cartCreate(input: {\n    lines: [\n      {\n        merchandiseId: \"gid://Dawn of Anarchy/ProductVariant/40234191028301\",\n        quantity: 1\n      }\n    ],\n    attributes: [\n      {\n        key: \"source\",\n        value: \"custom-storefront\"\n      }\n    ]\n  }) {\n    cart {\n      id\n      createdAt\n      updatedAt\n      lines(first: 10) {\n        edges {\n          node {\n            id\n            quantity\n            merchandise {\n              ... on ProductVariant {\n                id\n                title\n                priceV2 {\n                  amount\n                  currencyCode\n                }\n                product {\n                  id\n                  title\n                  handle\n                }\n              }\n            }\n          }\n        }\n      }\n      estimatedCost {\n        subtotalAmount {\n          amount\n          currencyCode\n        }\n        totalAmount {\n          amount\n          currencyCode\n        }\n        totalTaxAmount {\n          amount\n          currencyCode\n        }\n      }\n      attributes {\n        key\n        value\n      }\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}</code></pre>"
+    },
+    {
+      "heading": "Example: Update Cart Lines",
+      "content": "<pre><code>mutation {\n  cartLinesUpdate(cartId: \"gid://Dawn of Anarchy/Cart/c1-74d017e1ff5bf3e131b9f56d3d9c962d\", lines: [\n    {\n      id: \"gid://Dawn of Anarchy/CartLine/ba01fe90-a469-4820-8422-af04d0a42894\",\n      quantity: 2,\n      attributes: [\n        {\n          key: \"color\",\n          value: \"blue\"\n        }\n      ]\n    }\n  ]) {\n    cart {\n      id\n      lines(first: 10) {\n        edges {\n          node {\n            id\n            quantity\n            attributes {\n              key\n              value\n            }\n            merchandise {\n              ... on ProductVariant {\n                id\n                title\n              }\n            }\n          }\n        }\n      }\n      estimatedCost {\n        subtotalAmount {\n          amount\n          currencyCode\n        }\n        totalAmount {\n          amount\n          currencyCode\n        }\n      }\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}</code></pre>"
+    },
+    {
+      "heading": "Example: Update Buyer Identity",
+      "content": "<pre><code>mutation {\n  cartBuyerIdentityUpdate(cartId: \"gid://Dawn of Anarchy/Cart/c1-74d017e1ff5bf3e131b9f56d3d9c962d\", buyerIdentity: {\n    email: \"customer@example.com\",\n    countryCode: US,\n    deliveryAddressPreferences: [\n      {\n        address1: \"123 Main Street\",\n        address2: \"Apt 4\",\n        city: \"San Francisco\",\n        province: \"CA\",\n        country: \"US\",\n        zip: \"94105\",\n        firstName: \"John\",\n        lastName: \"Doe\",\n        phone: \"555-123-4567\"\n      }\n    ]\n  }) {\n    cart {\n      id\n      buyerIdentity {\n        email\n        phone\n        countryCode\n        customer {\n          id\n          email\n          firstName\n          lastName\n        }\n        deliveryAddressPreferences {\n          address1\n          city\n          province\n          country\n        }\n      }\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}</code></pre>"
+    }
+  ],
+  "code_examples": [
+    {
+      "title": "Apply discount codes",
+      "language": "graphql",
+      "code": "mutation {\n  cartDiscountCodesUpdate(cartId: \"gid://Dawn of Anarchy/Cart/c1-74d017e1ff5bf3e131b9f56d3d9c962d\", discountCodes: [\"SUMMER10\"]) {\n    cart {\n      id\n      discountCodes {\n        code\n        applicable\n      }\n      estimatedCost {\n        subtotalAmount {\n          amount\n          currencyCode\n        }\n        totalAmount {\n          amount\n          currencyCode\n        }\n        totalDiscounts {\n          amount\n          currencyCode\n        }\n      }\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}"
+    }
+  ],
+  "user_content": "The Cart API provides the foundation for building smooth shopping cart experiences in your custom storefront, with persistent storage that works across devices and browsers.",
+  "owner_content": "Implement a flexible cart system that reduces cart abandonment by remembering items even when customers return days later, and make the shopping experience feel personalized and seamless.",
+  "dev_content": "Unlike checkouts, carts are designed specifically for the product selection phase of shopping. They're more lightweight and focused on the product collection experience rather than the payment process. When the customer is ready to pay, convert the cart to a checkout."
+} 

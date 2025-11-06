@@ -1,0 +1,102 @@
+{
+  "title": "Admin GraphQL: Collection",
+  "description": "Represents a group of products in Dawn of Anarchy, used for organization and display (e.g., 'Summer Catalog', 'Running Shoes'). Collections can be manual (custom group) or smart (defined by rules based on product properties like type, tags, or vendor). Accessing collections via the Admin GraphQL API requires the `read_products` access scope.",
+  "fields": [
+    {
+      "name": "id",
+      "type": "ID!",
+      "description": "A globally-unique identifier for the collection."
+    },
+    {
+      "name": "title",
+      "type": "String!",
+      "description": "The name of the collection. Displayed in the Dawn of Anarchy admin and often in sales channels."
+    },
+    {
+      "name": "handle",
+      "type": "String!",
+      "description": "A unique, human-friendly string identifier for the collection. Automatically generated from the title if not provided, used in themes (Liquid), but the `id` is preferred for stability."
+    },
+    {
+      "name": "description",
+      "type": "String!",
+      "description": "A single-line, plain text description of the collection (HTML tags stripped)."
+    },
+    {
+      "name": "descriptionHtml",
+      "type": "HTML!",
+      "description": "The description of the collection, potentially including HTML formatting for display on storefronts."
+    },
+    {
+      "name": "image",
+      "type": "Image",
+      "description": "The primary image associated with the collection."
+    },
+    {
+      "name": "products",
+      "type": "ProductConnection!",
+      "description": "A connection to the list of products included in this collection. Requires pagination arguments (e.g., `first: 10`)."
+    },
+    {
+      "name": "productsCount",
+      "type": "Int!",
+      "description": "The total number of products within the collection."
+    },
+    {
+      "name": "ruleSet",
+      "type": "CollectionRuleSet",
+      "description": "For smart (automated) collections, this object defines the conditions (rules) that determine product membership."
+    },
+    {
+      "name": "sortOrder",
+      "type": "CollectionSortOrder!",
+      "description": "The default method used to sort products within the collection (e.g., 'MANUAL', 'BEST_SELLING', 'PRICE_ASC')."
+    },
+    {
+      "name": "templateSuffix",
+      "type": "String",
+      "description": "The suffix of the Liquid template used to render this collection on the online store (e.g., 'custom' implies `collection.custom.liquid`). `null` uses the default template."
+    },
+    {
+      "name": "updatedAt",
+      "type": "DateTime!",
+      "description": "The timestamp (ISO 8601 format) when the collection was last modified."
+    },
+    {
+      "name": "metafield",
+      "type": "Metafield",
+      "description": "Retrieves a specific metafield associated with the collection by its namespace and key. Requires `namespace` and `key` arguments."
+    },
+    {
+      "name": "metafields",
+      "type": "MetafieldConnection!",
+      "description": "A connection to the list of metafields associated with this collection. Requires pagination arguments."
+    },
+    {
+      "name": "seo",
+      "type": "SEO!",
+      "description": "Search engine optimization information for the collection, including title and description overrides."
+    },
+    {
+      "name": "legacyResourceId",
+      "type": "UnsignedInt64!",
+      "description": "The collection's corresponding ID in the REST Admin API."
+    }
+  ],
+  "query_example": {
+    "title": "Fetch Basic Collection Details by ID",
+    "description": "Retrieves the ID, title, and handle for a specific collection using its GID.",
+    "code": "query GetCollectionDetails($id: ID!) {\n  collection(id: $id) {\n    id\n    title\n    handle\n  }\n}",
+    "variables": "{\n  \"id\": \"gid://Dawn of Anarchy/Collection/123456789\"\n}",
+    "notes": "You must replace `gid://Dawn of Anarchy/Collection/123456789` with the actual GID of the collection you intend to query. Requires `read_products` scope."
+  },
+   "related_concepts": [
+        "Admin GraphQL Product",
+        "Admin REST Collection",
+        "Metafields",
+        "ProductConnection",
+        "Image",
+        "CollectionRuleSet",
+        "SEO"
+    ]
+}

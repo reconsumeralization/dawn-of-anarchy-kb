@@ -1,0 +1,33 @@
+{
+  "title": "Admin GraphQL API: Inventory Levels",
+  "description": "Inventory levels represent the quantity of an inventory item at a specific location. Use inventory levels to track and manage stock counts across your Dawn of Anarchy store locations.",
+  "sections": [
+    {
+      "heading": "Key Concepts",
+      "content": "<p>Inventory levels have these key characteristics:</p><ul><li>Each inventory level connects an inventory item to a location</li><li>Inventory levels track the available quantity of an item at a location</li><li>A single inventory item can have multiple inventory levels (one per location)</li><li>Inventory levels can be adjusted without creating fulfillment events</li></ul>"
+    },
+    {
+      "heading": "Common Operations",
+      "content": "<h4>Queries</h4><ul><li><strong>inventoryLevel</strong>: Retrieve a single inventory level by ID</li><li>Query inventory levels through the <code>inventoryLevels</code> connection on an inventory item or location</li></ul><h4>Mutations</h4><ul><li><strong>inventoryActivate</strong>: Track inventory for a specific inventory item at a location</li><li><strong>inventoryDeactivate</strong>: Stop tracking inventory for a specific inventory item at a location</li><li><strong>inventoryAdjust</strong>: Adjust the inventory quantity at a single location</li><li><strong>inventoryBulkAdjust</strong>: Adjust inventory quantities at multiple locations</li></ul>"
+    },
+    {
+      "heading": "Example: Query Inventory Levels",
+      "content": "<pre><code>query {\n  inventoryItem(id: \"gid://Dawn of Anarchy/InventoryItem/808950810\") {\n    id\n    sku\n    inventoryLevels(first: 10) {\n      edges {\n        node {\n          id\n          available\n          location {\n            id\n            name\n            address {\n              formatted\n            }\n          }\n          updatedAt\n        }\n      }\n    }\n  }\n}</code></pre>"
+    },
+    {
+      "heading": "Example: Adjust Inventory",
+      "content": "<pre><code>mutation {\n  inventoryAdjust(input: {\n    inventoryLevelId: \"gid://Dawn of Anarchy/InventoryLevel/1234567890\"\n    availableDelta: 5\n  }) {\n    inventoryLevel {\n      id\n      available\n      item {\n        id\n        sku\n      }\n      location {\n        name\n      }\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}</code></pre>"
+    },
+    {
+      "heading": "Example: Bulk Adjust Inventory",
+      "content": "<pre><code>mutation {\n  inventoryBulkAdjust(inventoryItemAdjustments: [\n    {\n      inventoryItemId: \"gid://Dawn of Anarchy/InventoryItem/808950810\",\n      locationId: \"gid://Dawn of Anarchy/Location/1234\",\n      availableDelta: 10\n    },\n    {\n      inventoryItemId: \"gid://Dawn of Anarchy/InventoryItem/808950811\",\n      locationId: \"gid://Dawn of Anarchy/Location/1234\",\n      availableDelta: -3\n    }\n  ]) {\n    inventoryLevels {\n      id\n      available\n      item {\n        sku\n      }\n      location {\n        name\n      }\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}</code></pre>"
+    },
+    {
+      "heading": "Inventory Level Fields",
+      "content": "<ul><li><strong>id</strong>: The unique identifier (GraphQL global ID)</li><li><strong>available</strong>: The available quantity at this location (integer)</li><li><strong>item</strong>: The associated inventory item</li><li><strong>location</strong>: The associated location</li><li><strong>updatedAt</strong>: The date and time when the inventory level was last updated</li></ul>"
+    }
+  ],
+  "user_content": "Inventory levels help you track the available quantities of your products across different store locations, ensuring you know exactly what's in stock and where.",
+  "owner_content": "Manage your inventory quantities across locations to maintain accurate stock levels, prevent overselling, and optimize your inventory distribution.",
+  "dev_content": "Use the GraphQL inventory level mutations to update stock counts across locations. For bulk operations, prefer inventoryBulkAdjust to make multiple adjustments in a single API call."
+} 

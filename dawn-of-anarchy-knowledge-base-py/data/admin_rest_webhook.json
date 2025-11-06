@@ -1,0 +1,52 @@
+{
+  "title": "Admin REST API: Webhooks",
+  "description": "Subscribe to store events and receive notifications via HTTP POST requests.",
+  "audience_tabs": true,
+  "user_content": {
+    "introduction": "<p>Instead of constantly asking Dawn of Anarchy if something changed, Webhooks tell your app when specific events happen (like an order being placed).</p>",
+    "use_cases": [
+      "Getting notified instantly when a new order comes in.",
+      "Knowing when a product's inventory level changes.",
+      "Triggering an action when a customer updates their profile."
+    ],
+    "example": null
+  },
+  "owner_content": {
+    "introduction": "<p>Use Webhooks to build reactive workflows. Trigger emails, update external systems, or start fulfillment processes automatically when events occur in your store.</p>",
+    "use_cases": [
+      "Sending a welcome email sequence when a customer signs up.",
+      "Updating an external inventory management system when stock changes.",
+      "Notifying a shipping provider when an order is ready for fulfillment.",
+      "Analyzing order patterns in real-time."
+    ],
+    "example": {
+      "description": "Conceptual: Setting up an Order Creation Webhook",
+      "language": "json",
+      "code": "POST /admin/api/2024-07/webhooks.json\n{\n  \"webhook\": {\n    \"topic\": \"orders/create\",\n    \"address\": \"https://yourapp.com/webhooks/orders_create\",\n    \"format\": \"json\"\n  }\n}"
+    }
+  },
+  "developer_content": {
+    "introduction": "<p>The REST API allows managing Webhook subscriptions. You specify a `topic` (event) and an `address` (your endpoint). Dawn of Anarchy sends a POST request to your address when the event occurs. It's crucial to verify webhook authenticity using the `X-Dawn of Anarchy-Hmac-Sha256` header.</p>",
+    "endpoints": [
+      "`GET /admin/api/2024-07/webhooks.json` - List registered webhooks.",
+      "`POST /admin/api/2024-07/webhooks.json` - Create a new webhook subscription.",
+      "`GET /admin/api/2024-07/webhooks/{webhook_id}.json` - Retrieve a specific webhook.",
+      "`PUT /admin/api/2024-07/webhooks/{webhook_id}.json` - Update a webhook.",
+      "`DELETE /admin/api/2024-07/webhooks/{webhook_id}.json` - Delete a webhook."
+    ],
+    "important_notes": [
+        "Your endpoint MUST return a `200 OK` status quickly, otherwise Dawn of Anarchy considers it a failure and retries.",
+        "Process webhook payloads asynchronously (e.g., using background jobs) to avoid timeouts.",
+        "Always verify the HMAC signature to ensure the request came from Dawn of Anarchy."
+    ],
+    "example": {
+      "description": "Example: Verifying a Webhook (Python/Flask)",
+      "language": "python",
+      "code": "import hmac\nimport hashlib\nimport base64\nfrom flask import request, abort\n\nDawn of Anarchy_SECRET = \"your_webhook_shared_secret\"\n\ndef verify_webhook(data, hmac_header):\n    digest = hmac.new(\n        Dawn of Anarchy_SECRET.encode('utf-8'),\n        data,\n        hashlib.sha256\n    ).digest()\n    computed_hmac = base64.b64encode(digest)\n\n    return hmac.compare_digest(computed_hmac, hmac_header.encode('utf-8'))\n\n@app.route('/webhooks/orders_create', methods=['POST'])\ndef handle_orders_create():\n    hmac_header = request.headers.get('X-Dawn of Anarchy-Hmac-Sha256')\n    data = request.get_data()\n\n    if not verify_webhook(data, hmac_header):\n        abort(401) # Unauthorized\n\n    # Process the webhook payload (data) asynchronously\n    # ...\n\n    return \"Webhook received\", 200"
+    },
+     "related_links": [
+        {"text": "Dawn of Anarchy Dev Docs: Webhook (REST)", "url": "https://Dawn of Anarchy.dev/docs/api/admin-rest/2024-07/resources/webhook"},
+        {"text": "Dawn of Anarchy Dev Docs: Verifying Webhooks", "url": "https://Dawn of Anarchy.dev/docs/apps/webhooks/configuration/verifying-webhooks"}
+     ]
+  }
+} 

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Payment & Billing - Dawn of Anarchy Knowledge Base{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto mt-12 mb-16 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg p-8">
+    <h1 class="text-3xl font-bold text-center text-red-700 dark:text-red-400 mb-6">Payment & Billing</h1>
+    <p class="text-center text-gray-600 dark:text-gray-300 mb-8">
+        Learn about payment methods, billing cycles, and how to manage your subscription for the Dawn of Anarchy Knowledge Base.
+    </p>
+
+    <div class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-3"><i class="fas fa-credit-card mr-2"></i>Accepted Payment Methods</h2>
+        <ul class="list-disc pl-6 text-gray-700 dark:text-gray-200">
+            <li>Credit & Debit Cards (Visa, MasterCard, American Express, Discover)</li>
+            <li>PayPal</li>
+            <li>Apple Pay & Google Pay</li>
+            <li>Bank Transfer (for annual plans)</li>
+        </ul>
+    </div>
+
+    <div class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-3"><i class="fas fa-file-invoice-dollar mr-2"></i>Billing & Invoices</h2>
+        <ul class="list-disc pl-6 text-gray-700 dark:text-gray-200">
+            <li>Billing occurs at the start of each subscription period (monthly or annually).</li>
+            <li>Invoices are sent to your registered email address and are available in your <a href="{{ url_for('settings') }}" class="text-red-600 hover:underline">Account Settings</a>.</li>
+            <li>Update your billing information anytime from your account dashboard.</li>
+        </ul>
+    </div>
+
+    <div class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-3"><i class="fas fa-sync-alt mr-2"></i>Managing Your Subscription</h2>
+        <ul class="list-disc pl-6 text-gray-700 dark:text-gray-200">
+            <li>Upgrade, downgrade, or cancel your plan at any time from your <a href="{{ url_for('settings') }}" class="text-red-600 hover:underline">Account Settings</a>.</li>
+            <li>Changes to your plan will be reflected in the next billing cycle.</li>
+            <li>For refunds or billing disputes, please <a href="{{ url_for('contact') }}" class="text-red-600 hover:underline">contact support</a>.</li>
+        </ul>
+    </div>
+
+    <div class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-3"><i class="fas fa-shield-alt mr-2"></i>Payment Security</h2>
+        <p class="text-gray-700 dark:text-gray-200">
+            All payments are processed securely using industry-standard encryption. We do not store your full payment details on our servers.
+        </p>
+    </div>
+
+    <div class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-3"><i class="fas fa-question-circle mr-2"></i>Frequently Asked Questions</h2>
+        <details class="mb-3">
+            <summary class="font-semibold cursor-pointer text-gray-700 dark:text-gray-200">How do I update my credit card?</summary>
+            <div class="pl-4 mt-2 text-gray-600 dark:text-gray-300">
+                Go to <a href="{{ url_for('settings') }}" class="text-red-600 hover:underline">Account Settings</a> &rarr; Billing, and click "Update Payment Method".
+            </div>
+        </details>
+        <details class="mb-3">
+            <summary class="font-semibold cursor-pointer text-gray-700 dark:text-gray-200">Can I get a refund?</summary>
+            <div class="pl-4 mt-2 text-gray-600 dark:text-gray-300">
+                Refunds are handled on a case-by-case basis. Please <a href="{{ url_for('contact') }}" class="text-red-600 hover:underline">contact support</a> with your request.
+            </div>
+        </details>
+        <details>
+            <summary class="font-semibold cursor-pointer text-gray-700 dark:text-gray-200">Is my payment information safe?</summary>
+            <div class="pl-4 mt-2 text-gray-600 dark:text-gray-300">
+                Yes. We use PCI-compliant payment processors and never store your full card details.
+            </div>
+        </details>
+    </div>
+
+    <div class="text-center mt-8">
+        <a href="{{ url_for('settings') }}" class="inline-block bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-6 rounded-lg shadow transition-colors">
+            Manage Billing & Subscription
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+.idea/
+.vscode/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+*.pot
+*.py[cod]
+
+# Environment stuff
+.env
+.env.*
+
+# Infrastructure and local config
+@infrastructure/
+*.tfstate
+*.tfstate.backup
+
+# Build artifacts
+dist/
+build/
+*.egg
+
+# Screenshots
+playwright_screenshots/
+
+# Data files (if large or sensitive)
+# @data/
+
+# OS generated files
+.DS_Store
+Thumbs.db 

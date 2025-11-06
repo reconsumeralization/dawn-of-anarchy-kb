@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}Categories - Dawn of Anarchy Knowledge Base{% endblock %}
+
+{% block content %}
+<div class="categories-container">
+    <div class="categories-header">
+        <h1>Browse by Category</h1>
+        <p class="subtitle">Explore Dawn of Anarchy documentation organized by category</p>
+    </div>
+
+    <div class="categories-content">
+        {% for category in categories %}
+        <div class="category-section fade-in-section">
+            <div class="category-header">
+                <h2 id="{{ category.id }}">{{ category.name }}</h2>
+                <p class="category-description">{{ category.description }}</p>
+            </div>
+            
+            <div class="articles-grid">
+                {% for article in category.articles %}
+                <div class="article-card">
+                    <h3 class="article-title">
+                        <a href="{{ url_for('api_detail', content_id=article.id) }}">
+                            {{ article.title }}
+                        </a>
+                    </h3>
+                    <p class="article-description">{{ article.description }}</p>
+                    <div class="article-meta">
+                        {% if article.tags %}
+                        <div class="article-tags">
+                            {% for tag in article.tags %}
+                            <span class="tag">{{ tag }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        <div class="article-updated">
+                            Updated: {{ article.updated_at | date }}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<aside class="categories-sidebar">
+    <h3>Jump to Category</h3>
+    <nav class="categories-nav">
+        <ul>
+            {% for category in categories %}
+            <li><a href="#{{ category.id }}" class="category-nav-link">{{ category.name }}</a></li>
+            {% endfor %}
+        </ul>
+    </nav>
+    
+    <div class="popular-tags">
+        <h3>Popular Tags</h3>
+        <div class="tags-cloud">
+            {% for tag in popular_tags %}
+            <a href="{{ url_for('search') }}?tag={{ tag.name }}" class="tag tag-size-{{ tag.size_class }}">
+                {{ tag.name }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</aside>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Intersection Observer for fade-in animations
+        const fadeInSections = document.querySelectorAll('.fade-in-section');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        fadeInSections.forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Smooth scrolling for category navigation
+        document.querySelectorAll('.category-nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // Calculate header height including margins
+                    const headerOffset = 100;
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active navigation link
+                    document.querySelectorAll('.category-nav-link').forEach(navLink => {
+                        navLink.classList.remove('active');
+                    });
+                    
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // Highlight active category based on scroll position
+        function highlightActiveCategory() {
+            const scrollPosition = window.scrollY;
+            
+            document.querySelectorAll('.category-section').forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.querySelector('[id]').getAttribute('id');
+                
+                // 150px offset to account for sticky header and give some leeway
+                if (scrollPosition >= sectionTop - 150 && scrollPosition < sectionTop + sectionHeight - 150) {
+                    document.querySelectorAll('.category-nav-link').forEach(navLink => {
+                        navLink.classList.remove('active');
+                    });
+                    
+                    const activeLink = document.querySelector(`.category-nav-link[href="#${sectionId}"]`);
+                    if (activeLink) {
+                        activeLink.classList.add('active');
+                    }
+                }
+            });
+        }
+        
+        // Initial call to highlight active category
+        highlightActiveCategory();
+        
+        // Listen for scroll events
+        window.addEventListener('scroll', highlightActiveCategory);
+        
+        // Make sidebar sticky on scroll
+        const sidebar = document.querySelector('.categories-sidebar');
+        const sidebarTop = sidebar.offsetTop;
+        
+        function stickySidebar() {
+            if (window.scrollY > sidebarTop - 20) {
+                sidebar.classList.add('sticky');
+            } else {
+                sidebar.classList.remove('sticky');
+            }
+        }
+        
+        // Initial call
+        stickySidebar();
+        
+        // Listen for scroll events
+        window.addEventListener('scroll', stickySidebar);
+    });
+</script>
+{% endblock %} 

@@ -1,0 +1,565 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - Dawn of Anarchy KB{% endblock %}
+
+{% block content %}
+<div class="flex flex-1 justify-center px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Main content area -->
+    <main class="flex-1 max-w-4xl mr-4 bg-gray-800 p-6 sm:p-8 rounded-lg shadow-lg border border-gray-700 relative text-gray-200"
+          data-dev-content-exists="{{ 'true' if (developer_content is defined and developer_content) else 'false' }}">
+
+        <!-- Main Title -->
+        <div class="flex">
+            <!-- Main Content Area -->
+            <div class="flex-grow max-w-4xl mx-auto text-gray-200">
+
+                {# --- Conditional Rendering Logic --- #}
+                {% if developer_content %}
+                {# --- Existing Layout for API Detail Pages --- #}
+
+                <!-- Audience Toggle -->
+                <div class="flex justify-end mb-4">
+                    <div class="inline-flex rounded-md shadow-md bg-gray-700" role="group">
+                        <button type="button" id="audience-user" class="aud-toggle px-4 py-2 text-sm font-medium text-gray-200 bg-gray-800 border border-gray-600 rounded-l-md hover:bg-gray-600 focus:z-10 focus:ring-2 focus:ring-red-500 focus:text-white transition-colors">User</button>
+                        <button type="button" id="audience-owner" class="aud-toggle px-4 py-2 text-sm font-medium text-gray-200 bg-gray-800 border-t border-b border-gray-600 hover:bg-gray-600 focus:z-10 focus:ring-2 focus:ring-red-500 focus:text-white transition-colors">Owner</button>
+                        <button type="button" id="audience-dev" class="aud-toggle px-4 py-2 text-sm font-medium text-gray-200 bg-gray-800 border border-gray-600 rounded-r-md hover:bg-gray-600 focus:z-10 focus:ring-2 focus:ring-red-500 focus:text-white transition-colors">Developer</button>
+                    </div>
+                </div>
+
+                 <!-- Contextual Tip Widget - Adjust for dark mode -->
+                <div id="contextual-tip-widget" class="my-6 p-3 border border-red-800 bg-gray-700 text-red-300 rounded-lg shadow-sm text-sm opacity-0 transition-opacity duration-500">
+                    <strong class="font-semibold text-red-200">Tip:</strong> <span id="contextual-tip-text">Loading...</span>
+                </div>
+
+                 <!-- Audience Content Blocks - Adjust backgrounds/borders/text -->
+                <div id="audience-content-user" class="aud-content mb-8 fade-in-section">
+                    <div class="bg-gray-700 border border-gray-600 text-gray-200 rounded p-4 shadow-inner">
+                        <h3 class="font-bold text-lg mb-2 text-red-400" id="user-perspective">User Perspective</h3>
+                         {% if user_content.introduction %}<div class="prose prose-sm max-w-none prose-invert">{{ user_content.introduction | safe }}</div>{% endif %}
+                         {% if user_content.use_cases %}
+                         <h4 class="font-semibold mt-3 mb-1" id="user-use-cases">Use Cases:</h4>
+                         <ul class="list-disc list-inside ml-4 text-sm">
+                         {% for case in user_content.use_cases %}<li>{{ case }}</li>{% endfor %}
+                         </ul>
+                         {% endif %}
+                          {% if user_content.example and user_content.example.code %}
+                          <h4 class="font-semibold mt-3 mb-1" id="user-example">Example{% if user_content.example.description %}: {{ user_content.example.description }}{% endif %}</h4>
+                          <pre class="bg-gray-800 text-gray-100 p-3 rounded-md overflow-x-auto text-xs font-mono shadow-inner border border-gray-700 mt-2 animate-code-block"><code class="language-{{ user_content.example.language or 'plaintext' }}">{{ user_content.example.code }}</code></pre>
+                          {% endif %}
+                    </div>
+                </div>
+                <div id="audience-content-owner" class="aud-content mb-8 hidden fade-in-section">
+                     <div class="bg-gray-700 border border-gray-600 text-gray-200 rounded p-4 shadow-inner">
+                         <h3 class="font-bold text-lg mb-2 text-red-400" id="owner-perspective">Owner Perspective</h3>
+                         {% if owner_content.introduction %}<div class="prose prose-sm max-w-none prose-invert">{{ owner_content.introduction | safe }}</div>{% endif %}
+                          {% if owner_content.use_cases %}
+                         <h4 class="font-semibold mt-3 mb-1" id="owner-use-cases">Use Cases:</h4>
+                         <ul class="list-disc list-inside ml-4 text-sm">
+                         {% for case in owner_content.use_cases %}<li>{{ case }}</li>{% endfor %}
+                         </ul>
+                         {% endif %}
+                         {% if owner_content.example and owner_content.example.code %}
+                         <h4 class="font-semibold mt-3 mb-1" id="owner-example">Example{% if owner_content.example.description %}: {{ owner_content.example.description }}{% endif %}</h4>
+                         <pre class="bg-gray-800 text-gray-100 p-3 rounded-md overflow-x-auto text-xs font-mono shadow-inner border border-gray-700 mt-2 animate-code-block"><code class="language-{{ owner_content.example.language or 'plaintext' }}">{{ owner_content.example.code }}</code></pre>
+                         {% endif %}
+                    </div>
+                </div>
+                <div id="audience-content-dev" class="aud-content mb-8 hidden fade-in-section">
+                     <div class="bg-gray-700 border border-gray-600 text-gray-200 rounded p-4 shadow-inner">
+                         <h3 class="font-bold text-lg mb-2 text-red-400" id="developer-perspective">Developer Perspective</h3>
+                         {% if developer_content.introduction %}<div class="prose prose-sm max-w-none prose-invert">{{ developer_content.introduction | safe }}</div>{% endif %}
+                         
+                         {# NEW: Loop through general code examples #}
+                         {% if developer_content.code_examples %}
+                         <h4 class="font-semibold mt-3 mb-1" id="developer-code-examples">Code Examples</h4>
+                         {% for example in developer_content.code_examples %}
+                             <h5 class="font-medium mt-2 mb-1 text-gray-400">{{ example.name }}</h5>
+                             <div class="expandable-code-block relative group mt-1">
+                                <div class="code-preview bg-gradient-to-br from-gray-800 to-gray-900 text-gray-100 p-4 rounded-lg overflow-hidden text-sm font-mono shadow-lg border border-gray-700 animate-code-block cursor-pointer transition-all duration-300 hover:border-red-500">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="flex items-center">
+                                            <span class="language-badge bg-red-800 text-red-200 px-2 py-1 rounded text-xs uppercase">{{ example.language or 'plaintext' }}</span>
+                                            <span class="ml-3 text-gray-400 text-xs">Click to expand</span>
+                                        </div>
+                                        <div class="flex space-x-2">
+                                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                        </div>
+                                    </div>
+                                    <div class="code-preview-content line-clamp-3">{{ example.code }}</div>
+                                </div>
+                                <div class="code-full hidden">
+                                    <div class="relative">
+                                        <div class="absolute top-0 right-0 p-2 flex space-x-2 z-10">
+                                            <button class="copy-code-btn bg-gray-600 hover:bg-red-700 text-gray-100 hover:text-white text-xs font-semibold py-1 px-2 rounded transition-colors">Copy</button>
+                                            <button class="collapse-code-btn bg-gray-600 hover:bg-red-700 text-gray-100 hover:text-white text-xs font-semibold py-1 px-2 rounded transition-colors">Collapse</button>
+                                        </div>
+                                        <pre class="bg-gradient-to-br from-gray-800 to-gray-900 text-gray-100 p-4 pt-10 rounded-lg overflow-x-auto text-sm font-mono shadow-lg border border-gray-700 animate-code-block max-h-[600px] overflow-y-auto"><code class="language-{{ example.language or 'plaintext' }}">{{ example.code }}</code></pre>
+                                    </div>
+                                </div>
+                             </div>
+                         {% endfor %}
+                         {% endif %}
+
+                         {# NEW: Loop through query examples #}
+                         {% if developer_content.query_examples %}
+                         <h4 class="font-semibold mt-3 mb-1" id="developer-query-examples">Query Examples</h4>
+                         {% for example in developer_content.query_examples %}
+                             <h5 class="font-medium mt-2 mb-1 text-gray-400">{{ example.name }}</h5>
+                             <div class="expandable-code-block relative group mt-1">
+                                <div class="code-preview bg-gradient-to-br from-gray-800 to-gray-900 text-gray-100 p-4 rounded-lg overflow-hidden text-sm font-mono shadow-lg border border-gray-700 animate-code-block cursor-pointer transition-all duration-300 hover:border-red-500">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="flex items-center">
+                                            <span class="language-badge bg-purple-800 text-purple-200 px-2 py-1 rounded text-xs uppercase">GraphQL</span>
+                                            <span class="ml-3 text-gray-400 text-xs">Click to expand</span>
+                                        </div>
+                                        <div class="flex space-x-2">
+                                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                        </div>
+                                    </div>
+                                    <div class="code-preview-content line-clamp-3">{{ example.code }}</div>
+                                </div>
+                                <div class="code-full hidden">
+                                    <div class="relative">
+                                        <div class="absolute top-0 right-0 p-2 flex space-x-2 z-10">
+                                            <button class="copy-code-btn bg-gray-600 hover:bg-red-700 text-gray-100 hover:text-white text-xs font-semibold py-1 px-2 rounded transition-colors">Copy</button>
+                                            <button class="collapse-code-btn bg-gray-600 hover:bg-red-700 text-gray-100 hover:text-white text-xs font-semibold py-1 px-2 rounded transition-colors">Collapse</button>
+                                        </div>
+                                        <pre class="bg-gradient-to-br from-gray-800 to-gray-900 text-gray-100 p-4 pt-10 rounded-lg overflow-x-auto text-sm font-mono shadow-lg border border-gray-700 animate-code-block max-h-[600px] overflow-y-auto"><code class="language-{{ example.language or 'graphql' }}">{{ example.code }}</code></pre>
+                                    </div>
+                                </div>
+                             </div>
+                         {% endfor %}
+                         {% endif %}
+
+                         {# NEW: Loop through mutation examples #}
+                         {% if developer_content.mutation_examples %}
+                         <h4 class="font-semibold mt-3 mb-1" id="developer-mutation-examples">Mutation Examples</h4>
+                         {% for example in developer_content.mutation_examples %}
+                             <h5 class="font-medium mt-2 mb-1 text-gray-400">{{ example.name }}</h5>
+                             <div class="expandable-code-block relative group mt-1">
+                                <div class="code-preview bg-gradient-to-br from-gray-800 to-gray-900 text-gray-100 p-4 rounded-lg overflow-hidden text-sm font-mono shadow-lg border border-gray-700 animate-code-block cursor-pointer transition-all duration-300 hover:border-red-500">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="flex items-center">
+                                            <span class="language-badge bg-purple-800 text-purple-200 px-2 py-1 rounded text-xs uppercase">GraphQL</span>
+                                            <span class="ml-3 text-gray-400 text-xs">Click to expand</span>
+                                        </div>
+                                        <div class="flex space-x-2">
+                                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                        </div>
+                                    </div>
+                                    <div class="code-preview-content line-clamp-3">{{ example.code }}</div>
+                                </div>
+                                <div class="code-full hidden">
+                                    <div class="relative">
+                                        <div class="absolute top-0 right-0 p-2 flex space-x-2 z-10">
+                                            <button class="copy-code-btn bg-gray-600 hover:bg-red-700 text-gray-100 hover:text-white text-xs font-semibold py-1 px-2 rounded transition-colors">Copy</button>
+                                            <button class="collapse-code-btn bg-gray-600 hover:bg-red-700 text-gray-100 hover:text-white text-xs font-semibold py-1 px-2 rounded transition-colors">Collapse</button>
+                                        </div>
+                                        <pre class="bg-gradient-to-br from-gray-800 to-gray-900 text-gray-100 p-4 pt-10 rounded-lg overflow-x-auto text-sm font-mono shadow-lg border border-gray-700 animate-code-block max-h-[600px] overflow-y-auto"><code class="language-{{ example.language or 'graphql' }}">{{ example.code }}</code></pre>
+                                    </div>
+                                </div>
+                             </div>
+                         {% endfor %}
+                         {% endif %}
+
+                         {# NEW: Loop through response examples #}
+                         {% if developer_content.response_examples %}
+                         <h4 class="font-semibold mt-3 mb-1" id="developer-response-examples">Response Examples</h4>
+                         {% for example in developer_content.response_examples %}
+                             <h5 class="font-medium mt-2 mb-1 text-gray-400">{{ example.name }}</h5>
+                             <div class="expandable-code-block relative group mt-1">
+                                <div class="code-preview bg-gradient-to-br from-gray-800 to-gray-900 text-gray-100 p-4 rounded-lg overflow-hidden text-sm font-mono shadow-lg border border-gray-700 animate-code-block cursor-pointer transition-all duration-300 hover:border-red-500">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="flex items-center">
+                                            <span class="language-badge bg-blue-800 text-blue-200 px-2 py-1 rounded text-xs uppercase">JSON</span>
+                                            <span class="ml-3 text-gray-400 text-xs">Click to expand</span>
+                                        </div>
+                                        <div class="flex space-x-2">
+                                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                        </div>
+                                    </div>
+                                    <div class="code-preview-content line-clamp-3">{{ example.code }}</div>
+                                </div>
+                                <div class="code-full hidden">
+                                    <div class="relative">
+                                        <div class="absolute top-0 right-0 p-2 flex space-x-2 z-10">
+                                            <button class="copy-code-btn bg-gray-600 hover:bg-red-700 text-gray-100 hover:text-white text-xs font-semibold py-1 px-2 rounded transition-colors">Copy</button>
+                                            <button class="collapse-code-btn bg-gray-600 hover:bg-red-700 text-gray-100 hover:text-white text-xs font-semibold py-1 px-2 rounded transition-colors">Collapse</button>
+                                        </div>
+                                        <pre class="bg-gradient-to-br from-gray-800 to-gray-900 text-gray-100 p-4 pt-10 rounded-lg overflow-x-auto text-sm font-mono shadow-lg border border-gray-700 animate-code-block max-h-[600px] overflow-y-auto"><code class="language-{{ example.language or 'json' }}">{{ example.code }}</code></pre>
+                                    </div>
+                                </div>
+                             </div>
+                         {% endfor %}
+                         {% endif %}
+                         
+                         {# --- Existing fields like endpoints, fields, related_links --- #}
+                         {% if developer_content.endpoints %}
+                         <h4 class="font-semibold mt-3 mb-1 text-red-300" id="developer-endpoints">Endpoints</h4>
+                         {# ... existing endpoint rendering ... #}
+                         <ul class="list-none space-y-3">
+                             {% for endpoint in developer_content.endpoints %}
+                             <li class="bg-gray-800 p-3 rounded border border-gray-600">
+                                <strong class="font-mono text-sm bg-red-900 text-red-200 px-2 py-0.5 rounded mr-2">{{ endpoint.method }}</strong> 
+                                <code class="text-sm text-gray-300">{{ endpoint.path }}</code>
+                                <p class="text-xs text-gray-400 mt-1 ml-1">{{ endpoint.description }}</p>
+                            </li>
+                            {% endfor %}
+                         </ul>
+                         {% endif %}
+                         {% if developer_content.response_fields %}
+                         <h4 class="font-semibold mt-3 mb-1 text-red-300" id="developer-response-fields">Response Fields</h4>
+                         {# ... existing response_fields rendering ... #}
+                          <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-600 border border-gray-600 rounded-md shadow-sm">
+                                <thead class="bg-gray-700">
+                                    <tr>
+                                        <th scope="col" class="px-4 py-2 text-left text-xs font-medium text-red-300 uppercase tracking-wider">Field</th>
+                                        <th scope="col" class="px-4 py-2 text-left text-xs font-medium text-red-300 uppercase tracking-wider">Type</th>
+                                        <th scope="col" class="px-4 py-2 text-left text-xs font-medium text-red-300 uppercase tracking-wider">Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-gray-800 divide-y divide-gray-700">
+                                    {% for field in developer_content.response_fields %}
+                                    <tr class="hover:bg-gray-700">
+                                        <td class="px-4 py-2 whitespace-nowrap text-sm font-mono text-gray-300">{{ field.field }}</td>
+                                        <td class="px-4 py-2 whitespace-nowrap text-sm text-gray-400"><code class="text-xs bg-purple-900 text-purple-200 px-1.5 py-0.5 rounded">{{ field.type }}</code></td>
+                                        <td class="px-4 py-2 text-sm text-gray-400">{{ field.description }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                         {% endif %}
+                         {# ... other existing fields ... #}
+                         {% if developer_content.related_links %}
+                         <h4 class="font-semibold mt-3 mb-1 text-red-300" id="developer-related-links">Related Links:</h4>
+                          <ul class="list-disc list-inside ml-4 text-sm">
+                             {% for link in developer_content.related_links %}<li><a href="{{ link.url }}" target="_blank" class="text-red-400 hover:text-red-300 hover:underline">{{ link.text }}</a></li>{% endfor %}
+                          </ul>
+                         {% endif %}
+                     </div>
+                </div>
+
+                {# --- End of Existing Layout --- #}
+
+                {% else %}
+                {# --- Layout for Concept Pages (Using 'sections') --- #}
+                
+                <h1 class="text-3xl font-extrabold mb-4 text-red-400 tracking-tight animate-bounce-in" id="main-title">{{ title | default('Concept Page') }}</h1>
+                
+                {% if description %}
+                <div class="prose prose-sm max-w-none prose-invert mb-6">
+                    {{ description | safe }}
+                </div>
+                {% endif %}
+
+                {% if sections %}
+                <div class="space-y-6">
+                    {% for section in sections %}
+                        <section class="fade-in-section">
+                            <h2 class="text-xl font-semibold mb-2 text-red-300 border-b border-gray-600 pb-1" id="{{ section.heading | lower | replace(' ', '-') }}">{{ section.heading }}</h2>
+                            <div class="prose prose-sm max-w-none prose-invert">
+                                {{ section.content | safe }}
+                            </div>
+                        </section>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {# --- End of Concept Page Layout --- #}
+                {% endif %}
+                {# --- End Conditional Rendering --- #}
+
+            </div> {# End flex-grow #}
+
+             <!-- Right Sidebar (On This Page) - Adjust styles -->
+            {# Conditionally hide right sidebar if not an API page? Or adjust JS to populate based on h2? #}
+            <div class="w-64 hidden lg:block ml-8 sticky top-24 h-screen-minus-header-and-footer overflow-y-auto p-4 border-l border-gray-700 bg-gray-800 rounded-lg">
+                <h3 class="text-lg font-semibold mb-3 pb-2 text-red-400 border-b border-gray-600">On This Page</h3>
+                <ul id="on-this-page-nav" class="space-y-1 text-sm">
+                    <!-- Links will be populated by JS - Styles need dark mode adjustment in JS too -->
+                </ul>
+            </div>
+
+        </div> {# End flex #}
+
+        {# Removed redundant title/description rendering below the main content blocks #}
+
+        {# --- Add Example Product Section --- #}
+        <div class="mt-12 pt-8 border-t border-gray-700">
+            <h2 class="text-2xl font-semibold mb-6 text-red-400">You Might Also Like</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Example Product Component 1 -->
+                <div class="bg-gray-700 border border-gray-600 rounded-lg shadow-md p-4 max-w-xs transform transition-transform duration-200 hover:scale-105 mx-auto sm:mx-0">
+                    <img src="https://via.placeholder.com/300x200/cccccc/111827?text=Related+A" alt="Placeholder Product Image A" class="w-full h-40 object-cover rounded-md mb-3">
+                    <h4 class="text-lg font-semibold text-red-300 mb-1">Smart Watch</h4>
+                    <p class="text-gray-300 mb-3 text-sm">Track fitness and stay connected.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xl font-bold text-white">$199.99</span>
+                        <a href="#" class="bg-red-600 hover:bg-red-700 text-white text-sm font-medium py-1 px-3 rounded-md transition-colors">
+                            View Product
+                        </a>
+                    </div>
+                </div>
+                <!-- Example Product Component 2 -->
+                 <div class="bg-gray-700 border border-gray-600 rounded-lg shadow-md p-4 max-w-xs transform transition-transform duration-200 hover:scale-105 mx-auto sm:mx-0">
+                    <img src="https://via.placeholder.com/300x200/cccccc/111827?text=Related+B" alt="Placeholder Product Image B" class="w-full h-40 object-cover rounded-md mb-3">
+                    <h4 class="text-lg font-semibold text-red-300 mb-1">Running Shoes</h4>
+                    <p class="text-gray-300 mb-3 text-sm">Lightweight and durable for your runs.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xl font-bold text-white">$89.99</span>
+                        <a href="#" class="bg-red-600 hover:bg-red-700 text-white text-sm font-medium py-1 px-3 rounded-md transition-colors">
+                            View Product
+                        </a>
+                    </div>
+                </div>
+                <!-- Example Product Component 3 -->
+                 <div class="bg-gray-700 border border-gray-600 rounded-lg shadow-md p-4 max-w-xs transform transition-transform duration-200 hover:scale-105 mx-auto sm:mx-0">
+                    <img src="https://via.placeholder.com/300x200/cccccc/111827?text=Related+C" alt="Placeholder Product Image C" class="w-full h-40 object-cover rounded-md mb-3">
+                    <h4 class="text-lg font-semibold text-red-300 mb-1">Backpack</h4>
+                    <p class="text-gray-300 mb-3 text-sm">Spacious and stylish for daily use.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xl font-bold text-white">$59.99</span>
+                        <a href="#" class="bg-red-600 hover:bg-red-700 text-white text-sm font-medium py-1 px-3 rounded-md transition-colors">
+                            View Product
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {# --- End Example Product Section --- #}
+
+    </main>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const mainElement = document.querySelector('main[data-dev-content-exists]');
+        const devContentExists = mainElement ? mainElement.dataset.devContentExists === 'true' : false;
+
+        // --- Audience Toggle Logic (Only if developer_content exists) ---
+        if (devContentExists) {
+            const buttons = document.querySelectorAll('.aud-toggle');
+            const contents = document.querySelectorAll('.aud-content');
+            const widget = document.getElementById('contextual-tip-widget');
+            const widgetText = document.getElementById('contextual-tip-text');
+
+            const tips = {
+                user: "Focuses on how end-users interact with this feature in a Dawn of Anarchy store.",
+                owner: "Explains how store owners configure or use this feature in the Dawn of Anarchy Admin.",
+                dev: "Provides technical details, endpoints, and code examples for developers."
+            };
+
+            function setActiveAudience(audience) {
+                buttons.forEach(btn => {
+                    const btnAudience = btn.id.split('-')[1];
+                    if (btnAudience === audience) {
+                        btn.classList.add('bg-red-700', 'text-white', 'font-bold');
+                        btn.classList.remove('bg-gray-800', 'text-gray-200');
+                    } else {
+                        btn.classList.remove('bg-red-700', 'text-white', 'font-bold');
+                        btn.classList.add('bg-gray-800', 'text-gray-200');
+                    }
+                });
+
+                contents.forEach(content => {
+                     const contentAudience = content.id.split('-')[2];
+                     if (contentAudience === audience) {
+                         content.classList.remove('hidden');
+                     } else {
+                         content.classList.add('hidden');
+                     }
+                });
+
+                // Update and show tip widget
+                if (widget && widgetText && tips[audience]) {
+                    widgetText.textContent = tips[audience];
+                     // Trigger reflow before adding class
+                     widget.offsetWidth;
+                    widget.style.opacity = '1'; // Use direct style for fade-in
+                 } else if (widget) {
+                     widget.style.opacity = '0';
+                 }
+
+                // Persist selection
+                 localStorage.setItem('selectedAudience', audience);
+
+                 // Regenerate "On This Page" links for the active content
+                 populateOnThisPage(audience);
+            }
+
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const audience = this.id.split('-')[1];
+                    setActiveAudience(audience);
+                });
+            });
+
+            // Initial setup: check local storage or default to 'user'
+             const savedAudience = localStorage.getItem('selectedAudience') || 'dev'; // Default to dev
+             setActiveAudience(savedAudience);
+
+        } else {
+             // Hide audience toggle buttons if not an API page
+             const toggleGroup = document.querySelector('.inline-flex[role="group"]');
+             if (toggleGroup) toggleGroup.style.display = 'none';
+             // Hide tip widget too
+             const tipWidget = document.getElementById('contextual-tip-widget');
+             if (tipWidget) tipWidget.style.display = 'none';
+             // Generate "On This Page" for the concept sections
+             populateOnThisPage('concept'); // Use a unique identifier for concept pages
+        }
+
+
+        // --- "On This Page" Navigation Logic ---
+        function populateOnThisPage(audience) {
+             const navList = document.getElementById('on-this-page-nav');
+             if (!navList) return;
+             navList.innerHTML = ''; // Clear existing links
+
+             let headers;
+             if (audience === 'concept' && !devContentExists) {
+                 // Find h2 headers within the main content area for concept pages
+                 headers = document.querySelectorAll('main section h2');
+             } else if (devContentExists) {
+                 // Find h3/h4 headers within the *active* audience content block
+                 const activeContent = document.getElementById(`audience-content-${audience}`);
+                 if (activeContent) {
+                     headers = activeContent.querySelectorAll('h3[id], h4[id]');
+                 } else {
+                     headers = []; // No active content found
+                 }
+             } else {
+                 headers = []; // No content to index
+             }
+
+
+            headers.forEach(header => {
+                const listItem = document.createElement('li');
+                const link = document.createElement('a');
+                link.href = `#${header.id}`;
+                link.textContent = header.textContent;
+                // Adjust styling for dark mode
+                 link.className = 'block py-1 px-2 rounded text-gray-400 hover:bg-gray-700 hover:text-red-300 transition-colors duration-150';
+                 // Add indentation for h4
+                 if (header.tagName === 'H4') {
+                     link.classList.add('ml-3');
+                 }
+                 listItem.appendChild(link);
+                 navList.appendChild(listItem);
+            });
+        }
+
+        // Initial population based on determined active content
+         if (devContentExists) {
+            const initialAudience = localStorage.getItem('selectedAudience') || 'dev';
+             populateOnThisPage(initialAudience);
+         } else {
+             populateOnThisPage('concept');
+         }
+
+
+         // --- Expandable Code Blocks
+         document.querySelectorAll('.expandable-code-block').forEach(block => {
+             const preview = block.querySelector('.code-preview');
+             const full = block.querySelector('.code-full');
+             const collapseButtons = block.querySelectorAll('.collapse-code-btn');
+             
+             // Expand code block on click
+             preview.addEventListener('click', function() {
+                 // Expand with animation
+                 preview.style.opacity = '0';
+                 setTimeout(() => {
+                     preview.style.display = 'none';
+                     full.classList.remove('hidden');
+                     full.style.opacity = '0';
+                     full.style.transform = 'translateY(-20px)';
+                     
+                     setTimeout(() => {
+                         full.style.opacity = '1';
+                         full.style.transform = 'translateY(0)';
+                         full.style.transition = 'opacity 0.3s ease-in-out, transform 0.3s ease-in-out';
+                         
+                         // Try to highlight code with Prism.js
+                         if (typeof Prism !== 'undefined') {
+                             Prism.highlightAllUnder(full);
+                         }
+                     }, 10);
+                 }, 300);
+             });
+             
+             // Collapse code block
+             collapseButtons.forEach(button => {
+                 button.addEventListener('click', function(e) {
+                     e.stopPropagation();
+                     
+                     // Collapse with animation
+                     full.style.opacity = '0';
+                     full.style.transform = 'translateY(-20px)';
+                     
+                     setTimeout(() => {
+                         full.classList.add('hidden');
+                         preview.style.display = 'block';
+                         preview.style.opacity = '0';
+                         
+                         setTimeout(() => {
+                             preview.style.opacity = '1';
+                             preview.style.transition = 'opacity 0.3s ease-in-out';
+                         }, 10);
+                     }, 300);
+                 });
+             });
+         });
+
+         // Copy Code Buttons
+         document.querySelectorAll('.copy-code-btn').forEach(button => {
+             button.addEventListener('click', function(e) {
+                 e.stopPropagation();
+                 
+                 // Find the closest code block
+                 const codeElement = this.closest('.expandable-code-block').querySelector('code');
+                 const codeText = codeElement.textContent;
+                 
+                 // Copy to clipboard
+                 navigator.clipboard.writeText(codeText).then(() => {
+                     // Change button text temporarily
+                     const originalText = this.textContent;
+                     this.textContent = 'Copied!';
+                     this.classList.add('bg-green-600');
+                     
+                     // Add a toast notification
+                     if (typeof window.addNotification === 'function') {
+                         window.addNotification('Code Copied', 'The code has been copied to your clipboard.');
+                     }
+                     
+                     // Reset button after delay
+                     setTimeout(() => {
+                         this.textContent = originalText;
+                         this.classList.remove('bg-green-600');
+                     }, 2000);
+                 }).catch(err => {
+                     console.error('Failed to copy code: ', err);
+                     this.textContent = 'Error!';
+                     this.classList.add('bg-red-600');
+                     
+                     setTimeout(() => {
+                         this.textContent = 'Copy';
+                         this.classList.remove('bg-red-600');
+                     }, 2000);
+                 });
+             });
+         });
+
+    });
+</script>
+
+{% endblock %} 
