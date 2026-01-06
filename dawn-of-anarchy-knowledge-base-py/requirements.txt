@@ -3,7 +3,7 @@ werkzeug==2.3.7
 Markdown==3.4.4
 requests==2.31.0
 pathlib==1.0.1
-aiohttp==3.8.5
+aiohttp==3.13.3
 asyncio==3.4.3
 colorama==0.4.6
 Flask-SocketIO==5.3.6
